@@ -23,7 +23,10 @@ return
 
 procedure blocksProc()
 local i := 0
+local ifValue
 if i == 0
 conout("proc")
 endif
+ifValue := i
+conout(ifValue)
 return

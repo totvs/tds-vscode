@@ -1,4 +1,5 @@
 //Este arquivo deve ser trabalhado como CP437 (DOS).
+
 //Não enviar ao repositório se aplicar formatação ou
 //efetuar a conversão.
 

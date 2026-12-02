@@ -32,17 +32,23 @@
         "editor.folding": true
     },
     "advpl.formatter": {
-        "_maxConsecutiveBlankLines": 1,
-        "_alignAssignments": true,
-        "_maxLineLength": 90,
-        "commentReflow": true,
-        "keywordsCase": "upperCamel",
-        "_stringStyle": "single-quotes",
-        "_trimTrailingWhitespace": false,
-        "wrapArguments": false,
+        "maxConsecutiveBlankLines": 0,
+        "maxLineLength": 90,
         "wrapParameters": false,
-        "operatorSpacing": true,
-        "preserveSingleLineBlocks": true
+        "wrapArguments": false,
+        "keywordsCase": "ignore",
+        "stringStyle": "ignore",
+        "operatorSpacing": false,
+        "spaceAfterComma": false,
+        "spaceInsideParentheses": false,
+        "convertSemiGraphicsToChar": false,
+        "alignAssignments": false,
+        "normalizeCalls": false,
+        "preserveSingleLineBlocks": false,
+        "trimFinalNewlines": true,
+        "blankLinesBetweenTopLevelDeclarations": 1,
+        "commentReflow": true,
+        "trimTrailingWhitespace": true
     },
     "totvsLanguageServer.editor.signatureHelp": true,
     "editor.codeLens": true,
@@ -54,11 +60,15 @@
     "totvsLanguageServer.mcp.enable": true,
     "totvsLanguageServer.mcp.log": "verbose",
     "totvsLanguageServer.mcp.logFile": "mcp.log",
-    "totvsLanguageServer.linter.callTreeSitter": true,
+    "totvsLanguageServer.linter.callTreeSitter": false,
     "_files.exclude": {
         "**/.tds": true
     },
     "search.exclude": {
         "**/.tds": true
+    },
+    "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+    "chat.instructionsFilesLocations": {
+        ".github/instructions": true
     }
 }

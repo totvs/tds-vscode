@@ -1,10 +1,5 @@
 #include "protheus.ch"
 
-if .t.
-//
-endif
-
-
 user function indent()
 local n := 1
 
