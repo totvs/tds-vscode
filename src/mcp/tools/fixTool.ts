@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import { z } from "zod";
 import { McpRegistrar } from "../mcpTypes";
-import { toWorkspaceRelativePath } from "../mcpUtils";
+import { formatDiagnosticCode, toWorkspaceRelativePath } from "../mcpUtils";
 import { mcpLog, profiled, ToolProfile } from "../mcpLogger";
 import { errorMessage, ok, resolveTotvsSource, textResult } from "./toolUtils";
 
@@ -11,6 +11,8 @@ type FixOutcome = "applied" | "skipped" | "needs-choice" | "no-fix" | "failed";
 
 type FixReport = {
 	line: number;
+	severity: "E" | "W";
+	code?: string;
 	message: string;
 	outcome: FixOutcome;
 	fix?: string;
@@ -23,6 +25,25 @@ type FixReport = {
  * Não são correções do Language Server e devem ser ignoradas.
  */
 const AI_ACTION_COMMAND = /copilot|chat|inlinechat|inline-chat|editorchat|\bai\b|kiro|assistant|agent/i;
+
+/** Letter of the severity used in the diagnostic code ("C" error, "W" warning, "I" information, "H" hint). */
+function severityLetter(severity: vscode.DiagnosticSeverity): string {
+	switch (severity) {
+		case vscode.DiagnosticSeverity.Error:
+			return "C";
+		case vscode.DiagnosticSeverity.Warning:
+			return "W";
+		case vscode.DiagnosticSeverity.Information:
+			return "I";
+		default:
+			return "H";
+	}
+}
+
+/** Diagnostic code in the compiler format ("W0003", "C2003"), as published by the Language Server. */
+function diagnosticCode(diagnostic: vscode.Diagnostic): string | undefined {
+	return formatDiagnosticCode(diagnostic.code, severityLetter(diagnostic.severity));
+}
 
 /** Indica se a ação tem edições de texto concretas (típico de um quick fix do LS). */
 function hasTextEdits(action: vscode.CodeAction): boolean {
@@ -136,7 +157,7 @@ export const registerFixTool: McpRegistrar = (server) => {
 
 			for (const diagnostic of diagnostics) {
 				const diagLine = diagnostic.range.start.line + 1;
-				const report: FixReport = { line: diagLine, message: diagnostic.message.replace(/\s+/g, " ").trim(), outcome: "no-fix" };
+				const report: FixReport = { line: diagLine, severity: diagnostic.severity === vscode.DiagnosticSeverity.Error ? "E" : "W", code: diagnosticCode(diagnostic), message: diagnostic.message.replace(/\s+/g, " ").trim(), outcome: "no-fix" };
 				reports.push(report);
 
 				try {

@@ -283,3 +283,28 @@ export function isDirectoryUri(uri: vscode.Uri | undefined): boolean {
 	}
 }
 
+/**
+ * Formats a diagnostic code in the compiler format: "<letter><4 digits>" (e.g. "W0003", "C2003").
+ * The Language Server already publishes codes in this format; numeric codes (older Language Servers)
+ * receive the letter of the severity and are zero-padded to 4 digits.
+ * @param code Diagnostic code (string, number or object with `value`).
+ * @param severityLetter Letter used for numeric codes ("C" error, "W" warning, "I" information, "H" hint).
+ * @returns Formatted code, or undefined when the diagnostic has no code.
+ */
+export function formatDiagnosticCode(code: unknown, severityLetter?: string): string | undefined {
+	const value = code !== null && typeof code === "object" ? (code as { value?: unknown }).value : code;
+	if (value === undefined || value === null || value === "") {
+		return undefined;
+	}
+	const text = String(value).trim();
+	if (/^[A-Za-z]\d{4}$/.test(text)) {
+		return text.toUpperCase();
+	}
+	if (/^\d+$/.test(text)) {
+		if (Number(text) === 0) {
+			return undefined;
+		}
+		return `${severityLetter ?? ""}${text.padStart(4, "0")}`;
+	}
+	return text;
+}

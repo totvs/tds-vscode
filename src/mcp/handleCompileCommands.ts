@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { REBUILD_WORKSPACE_COMMAND, isDirectoryUri, MAX_DIAGNOSTICS_TO_SHOW, REBUILD_FILE_COMMAND, REBUILD_OPEN_EDITORS_COMMAND, SYNTAX_ONLY_FILE_COMMAND, FlagOptions, resolveTargetUri, isTotvsSourceUri, isExtensionAllowedUri, notTotvsSourceMessage, toWorkspaceRelativePath } from "./mcpUtils";
+import { REBUILD_WORKSPACE_COMMAND, isDirectoryUri, MAX_DIAGNOSTICS_TO_SHOW, REBUILD_FILE_COMMAND, REBUILD_OPEN_EDITORS_COMMAND, SYNTAX_ONLY_FILE_COMMAND, FlagOptions, resolveTargetUri, isTotvsSourceUri, isExtensionAllowedUri, notTotvsSourceMessage, toWorkspaceRelativePath, formatDiagnosticCode } from "./mcpUtils";
 import type { BuildOutcome } from "../compile/tdsBuild";
 import { mcpLog } from "./mcpLogger";
 import type { CompileInfo } from "../compile/CompileInfo";
@@ -89,14 +89,15 @@ function entriesFromDiagnostics(result: CompileResult, fallbackPath: string): Re
 	const entries: ResultEntry[] = [];
 	const add = (diagnostic: LsDiagnostic, groupFile?: string): void => {
 		const file: string | undefined = diagnostic.uri ?? diagnostic.filePath ?? diagnostic.file ?? groupFile;
-		const code = diagnostic.code && typeof diagnostic.code === "object" ? diagnostic.code.value : diagnostic.code;
+		const severity: ResultSeverity = classifySeverity(diagnostic.severity);
 		const start = diagnostic.range?.start;
 		entries.push({
-			severity: classifySeverity(diagnostic.severity),
+			severity,
 			path: file ? toWorkspaceRelativePath(file) : fallbackPath,
 			line: typeof start?.line === "number" ? start.line + 1 : undefined,
 			column: typeof start?.character === "number" ? start.character + 1 : undefined,
-			code: code !== undefined && code !== null && code !== "" ? String(code) : undefined,
+			// Code in the compiler format ("W0003", "C2003"); numeric codes receive the severity letter.
+			code: formatDiagnosticCode(diagnostic.code, severity === "ERROR" ? "C" : severity === "WARN" ? "W" : undefined),
 			source: diagnostic.source || undefined,
 			message: (diagnostic.message ?? "").replace(/\s+/g, " ").trim()
 		});

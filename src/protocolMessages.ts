@@ -958,6 +958,8 @@ interface CstInfoParams {
 
 type CstReturnInfo = {
   cst: any;
+  // Representacao textual (preenchida somente no format "text"; vazia no "json").
+  text?: string;
   hasErrors: boolean;
 };
 
@@ -980,7 +982,8 @@ export function sendCst(
       (cstReturnInfo: CstReturnInfo) => {
         return {
           sucess: true,
-          cst: cstReturnInfo.cst,
+          // format "text": a arvore vem em `text` (string pronta para gravar).
+          cst: format === "text" ? cstReturnInfo.text ?? "" : cstReturnInfo.cst,
           hasErrors: cstReturnInfo.hasErrors,
         };
       },

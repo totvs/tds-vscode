@@ -228,7 +228,7 @@ export function getModifiedLanguageServerSettings(): any[] {
   ["advpl", "4gl"].forEach((language) => {
     const insertFinalNewline: boolean = vscode.workspace
       .getConfiguration("files", { languageId: language })
-      .get<boolean>("insertFinalNewline", false);
+      .get<boolean>("insertFinalNewline", true);
 
     if (isNewSettings("formatter", `${language}.insertFinalNewline`, insertFinalNewline)) {
       settings.push({
