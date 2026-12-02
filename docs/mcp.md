@@ -56,11 +56,11 @@ Para desligar, volte a configuração para `false`. O servidor é finalizado ime
 
 Acessíveis pela paleta de comandos (`Ctrl+Shift+P`):
 
-| Comando                              | Descrição                                                                     |
-| ------------------------------------ | ----------------------------------------------------------------------------- |
-| `TOTVS: Iniciar servidor MCP`        | Inicia o servidor, se ainda não estiver ativo. Exibe a notificação com a URL. |
-| `TOTVS: Parar servidor MCP`          | Finaliza o servidor.                                                          |
-| `TOTVS: Mostrar log do servidor MCP` | Abre o canal de saída `**TOTVS MCP**`.                                        |
+| Comando                                                          | Descrição                                                                                                                                                                                                                           |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TOTVS: Iniciar servidor MCP`                                    | Inicia o servidor, se ainda não estiver ativo. Exibe a notificação com a URL.                                                                                                                                                       |
+| `TOTVS: Parar servidor MCP`                                      | Finaliza o servidor.                                                                                                                                                                                                                |
+| `TOTVS: Mostrar log do servidor MCP`                             | Abre o canal de saída `**TOTVS MCP**`.                                                                                                                                                                                              |
 | `TOTVS: Reiniciar estado do contexto de IA (instruções e skill)` | Apaga o contexto de IA da área de trabalho (no VS Code: instruções do Copilot; no Kiro: _steering_, _skill_ e a entrada `totvs-mcp` do `mcp.json`) e refaz as perguntas. Veja [Contexto de IA](#contexto-de-ia-instruções-e-skill). |
 
 Normalmente os comandos de iniciar e parar não são necessários: o servidor é iniciado automaticamente, pois a configuração `mcp.enable` vem ligada.
@@ -91,25 +91,25 @@ Os parâmetros são sempre **opcionais**, exceto onde indicado. Nas ferramentas 
 
 > Se o foco estiver no painel do _chat_ e não houver um editor ativo, informe o caminho do fonte explicitamente.
 
-| Ferramenta             | O que faz                                                         | Altera dados?               |
-| ---------------------- | ----------------------------------------------------------------- | --------------------------- |
-| `tds_compile`          | Compila e retorna erros e avisos.                                 | Sim (gera código no RPO)    |
-| `tds_syntax_only`      | Verifica a sintaxe (_linter_), sem gerar código.                  | Não                         |
-| `tds_fix`              | Aplica as correções (_quick fixes_) do LS aos problemas do fonte. | Sim (altera o fonte aberto) |
-| `tds_validate_patch`   | Valida um pacote de atualização contra o RPO atual.               | Não                         |
-| `tds_apply_patch`      | Aplica um pacote de atualização ao RPO atual.                     | Sim (atualiza o RPO)        |
-| `tds_document_symbols` | Estrutura (símbolos) de um fonte, obtida do LS.                   | Não                         |
-| `tds_definition`       | Definição do símbolo em uma posição do fonte.                     | Não                         |
-| `tds_references`       | Referências (usos) do símbolo em uma posição do fonte.            | Não                         |
-| `tds_hover`            | Documentação e tipo do símbolo em uma posição do fonte.           | Não                         |
-| `tds_completion`       | Sugestões de completação em uma posição do fonte.                 | Não                         |
-| `tds_workspace_symbols`| Busca símbolos por nome em toda a área de trabalho.               | Não                         |
-| `tds_signature_help`   | Assinatura e parâmetros da função/método em uma posição.          | Não                         |
-| `tds_code_actions`     | Lista as ações de código (correções e refatorações) de uma linha. | Não                         |
-| `tds_rename_symbol`    | Prévia das edições para renomear um símbolo (não aplica).         | Não                         |
-| `tds_format_document`  | Prévia das edições da formatação do fonte (não aplica).           | Não                         |
-| `tds_help`             | Ajuda com comandos, alvos e opções.                               | Não                         |
-| `tds_ping`             | Verifica se o servidor está ativo.                                | Não                         |
+| Ferramenta              | O que faz                                                         | Altera dados?               |
+| ----------------------- | ----------------------------------------------------------------- | --------------------------- |
+| `tds_compile`           | Compila e retorna erros e avisos.                                 | Sim (gera código no RPO)    |
+| `tds_syntax_only`       | Verifica a sintaxe (_linter_), sem gerar código.                  | Não                         |
+| `tds_fix`               | Aplica as correções (_quick fixes_) do LS aos problemas do fonte. | Sim (altera o fonte aberto) |
+| `tds_validate_patch`    | Valida um pacote de atualização contra o RPO atual.               | Não                         |
+| `tds_apply_patch`       | Aplica um pacote de atualização ao RPO atual.                     | Sim (atualiza o RPO)        |
+| `tds_document_symbols`  | Estrutura (símbolos) de um fonte, obtida do LS.                   | Não                         |
+| `tds_definition`        | Definição do símbolo em uma posição do fonte.                     | Não                         |
+| `tds_references`        | Referências (usos) do símbolo em uma posição do fonte.            | Não                         |
+| `tds_hover`             | Documentação e tipo do símbolo em uma posição do fonte.           | Não                         |
+| `tds_completion`        | Sugestões de completação em uma posição do fonte.                 | Não                         |
+| `tds_workspace_symbols` | Busca símbolos por nome em toda a área de trabalho.               | Não                         |
+| `tds_signature_help`    | Assinatura e parâmetros da função/método em uma posição.          | Não                         |
+| `tds_code_actions`      | Lista as ações de código (correções e refatorações) de uma linha. | Não                         |
+| `tds_rename_symbol`     | Prévia das edições para renomear um símbolo (não aplica).         | Não                         |
+| `tds_format_document`   | Prévia das edições da formatação do fonte (não aplica).           | Não                         |
+| `tds_help`              | Ajuda com comandos, alvos e opções.                               | Não                         |
+| `tds_ping`              | Verifica se o servidor está ativo.                                | Não                         |
 
 ### `tds_compile` e `tds_syntax_only`
 
@@ -178,18 +178,18 @@ Cada símbolo traz `name`, `kind`, `kindName` (ex.: `Function`), `range`, `selec
 
 ### Ferramentas de linguagem
 
-Consultam o LS pelos comandos `vscode.execute*Provider` do VS Code e valem **somente para fontes AdvPL/TLPP/4GL** (os demais são ignorados). Todas são de leitura: renomear e formatar apenas devolvem uma prévia das edições, sem alterar arquivos. Para **aplicar** as correções dos problemas apontados, use `tds_fix`.
+Consultam o LS pelos comandos `vscode.execute*Provider` do VS Code e valem **somente para fontes AdvPL/TLPP** (os demais são ignorados). Todas são de leitura: renomear e formatar apenas devolvem uma prévia das edições, sem alterar arquivos. Para **aplicar** as correções dos problemas apontados, use `tds_fix`.
 
-| Ferramenta | Parâmetros |
-| ---------- | ---------- |
-| `tds_definition`, `tds_hover` | `file` (padrão: editor ativo), `line`, `character` (base 0) |
-| `tds_references` | `file`, `line`, `character`, `max` (padrão 100) |
-| `tds_completion` | `file`, `line`, `character`, `triggerCharacter`, `max` |
-| `tds_signature_help` | `file`, `line`, `character`, `triggerCharacter` |
-| `tds_workspace_symbols` | `query`, `max` |
-| `tds_rename_symbol` | `file`, `line`, `character`, `newName` |
-| `tds_code_actions` | `file`, `line`, `character`, `endLine`, `endCharacter` (sem `character`, considera a linha inteira) |
-| `tds_format_document` | `file`, `tabSize`, `insertSpaces`, `max` |
+| Ferramenta                    | Parâmetros                                                                                          |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| `tds_definition`, `tds_hover` | `file` (padrão: editor ativo), `line`, `character` (base 0)                                         |
+| `tds_references`              | `file`, `line`, `character`, `max` (padrão 100)                                                     |
+| `tds_completion`              | `file`, `line`, `character`, `triggerCharacter`, `max`                                              |
+| `tds_signature_help`          | `file`, `line`, `character`, `triggerCharacter`                                                     |
+| `tds_workspace_symbols`       | `query`, `max`                                                                                      |
+| `tds_rename_symbol`           | `file`, `line`, `character`, `newName`                                                              |
+| `tds_code_actions`            | `file`, `line`, `character`, `endLine`, `endCharacter` (sem `character`, considera a linha inteira) |
+| `tds_format_document`         | `file`, `tabSize`, `insertSpaces`, `max`                                                            |
 
 > As posições (`line` e `character`) começam em 0, como nos resultados de `tds_document_symbols`.
 
@@ -260,12 +260,12 @@ As atividades são registradas na visão `Output`, seleção **TOTVS MCP** (ou c
 
 ### Níveis (`totvsLanguageServer.mcp.log`)
 
-| Nível              | O que registra                                                                                                                                |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `off`              | Somente inicialização e finalização do servidor (inclui a URL).                                                                               |
-| `message` (padrão) | Acrescenta o cabeçalho de cada chamada: pedidos do cliente, início, conclusão (com duração) ou falha de cada ferramenta. Não mostra os dados. |
-| `verbose`          | Acrescenta os dados: parâmetros e resultado das ferramentas e conteúdo dos pedidos. Inclui o _profile_ (tempo em ms de cada etapa, como abrir o fonte, consulta ao LS, compilação ou aplicação, e o total) de cada ferramenta, inclusive quando falha. Linhas com prefixo `[verbose]`.                           |
-| `debug`            | Acrescenta as mensagens técnicas (nomes de métodos e funções internas). Linhas com prefixo `[debug]`.                                         |
+| Nível              | O que registra                                                                                                                                                                                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `off`              | Somente inicialização e finalização do servidor (inclui a URL).                                                                                                                                                                                                                        |
+| `message` (padrão) | Acrescenta o cabeçalho de cada chamada: pedidos do cliente, início, conclusão (com duração) ou falha de cada ferramenta. Não mostra os dados.                                                                                                                                          |
+| `verbose`          | Acrescenta os dados: parâmetros e resultado das ferramentas e conteúdo dos pedidos. Inclui o _profile_ (tempo em ms de cada etapa, como abrir o fonte, consulta ao LS, compilação ou aplicação, e o total) de cada ferramenta, inclusive quando falha. Linhas com prefixo `[verbose]`. |
+| `debug`            | Acrescenta as mensagens técnicas (nomes de métodos e funções internas). Linhas com prefixo `[debug]`.                                                                                                                                                                                  |
 
 Exemplo (`message`):
 
@@ -295,17 +295,17 @@ Quando informado, o arquivo recebe **sempre o log completo** (equivalente a `deb
 
 ## Solução de problemas
 
-| Sintoma                                        | O que verificar                                                                                                                            |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| O servidor `**TOTVS MCP**` não aparece         | `totvsLanguageServer.mcp.enable` está `true`? Recarregue a janela. Veja o canal `**TOTVS MCP**` e o `MCP: List Servers`.                   |
-| As ferramentas não aparecem no _chat_          | O _chat_ está em modo _Agent_? As ferramentas `tds_*` estão marcadas no ícone de ferramentas? Reinicie o servidor em `MCP: List Servers`.  |
-| O modelo não usa a ferramenta                  | Cite o nome da ferramenta no pedido (ex.: "use `tds_document_symbols`"). Se houver outra extensão com ferramenta equivalente, desmarque-a. |
-| `tds_compile` não encontra o fonte             | Informe o caminho em `target`. O editor ativo pode não ser o esperado se o foco estiver no _chat_.                                         |
-| `tds_compile` retorna resultados antigos       | Veja o aviso "Diagnostics were not updated before timeout". Verifique a conexão com o servidor e tente novamente.                          |
-| `tds_fix` informa "No problems found"         | Execute antes `tds_syntax_only` (ou compile) para atualizar `Problemas`.                                                                   |
-| `tds_fix` não oferece correções                | O LS pode não ter correção automática para aquele problema (`no-fix`). Use `apply=false` para listar o que existe.                         |
-| `tds_document_symbols` retorna lista vazia     | O LS ainda pode estar iniciando. Aguarde e tente novamente.                                                                                |
-| Erro `401` no _log_                            | O cliente está usando um _token_ antigo. Reinicie o servidor (`MCP: List Servers`) ou recarregue a janela.                                 |
+| Sintoma                                    | O que verificar                                                                                                                            |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| O servidor `**TOTVS MCP**` não aparece     | `totvsLanguageServer.mcp.enable` está `true`? Recarregue a janela. Veja o canal `**TOTVS MCP**` e o `MCP: List Servers`.                   |
+| As ferramentas não aparecem no _chat_      | O _chat_ está em modo _Agent_? As ferramentas `tds_*` estão marcadas no ícone de ferramentas? Reinicie o servidor em `MCP: List Servers`.  |
+| O modelo não usa a ferramenta              | Cite o nome da ferramenta no pedido (ex.: "use `tds_document_symbols`"). Se houver outra extensão com ferramenta equivalente, desmarque-a. |
+| `tds_compile` não encontra o fonte         | Informe o caminho em `target`. O editor ativo pode não ser o esperado se o foco estiver no _chat_.                                         |
+| `tds_compile` retorna resultados antigos   | Veja o aviso "Diagnostics were not updated before timeout". Verifique a conexão com o servidor e tente novamente.                          |
+| `tds_fix` informa "No problems found"      | Execute antes `tds_syntax_only` (ou compile) para atualizar `Problemas`.                                                                   |
+| `tds_fix` não oferece correções            | O LS pode não ter correção automática para aquele problema (`no-fix`). Use `apply=false` para listar o que existe.                         |
+| `tds_document_symbols` retorna lista vazia | O LS ainda pode estar iniciando. Aguarde e tente novamente.                                                                                |
+| Erro `401` no _log_                        | O cliente está usando um _token_ antigo. Reinicie o servidor (`MCP: List Servers`) ou recarregue a janela.                                 |
 
 Para investigar, ative `"totvsLanguageServer.mcp.log": "debug"` e/ou informe um `mcp.logFile`.
 
@@ -343,11 +343,11 @@ O **Kiro** lê os servidores MCP do arquivo `.kiro/settings/mcp.json` e não con
 
 Ao abrir a área de trabalho, a extensão oferece gravar arquivos de contexto que orientam o assistente de IA a usar o _Language Server_ e o **TOTVS MCP**:
 
-| Editor        | Arquivo gravado                                         |
-| ------------- | ------------------------------------------------------- |
-| **VS Code**   | `.github/instructions/tds-vscode-<versão>.instructions.md` |
-| **Kiro**      | `.kiro/steering/advpl-tlpp-ls-first-<versão>.md`        |
-| **Kiro**      | `.kiro/skills/totvs-mcp-first/SKILL.md`                 |
+| Editor      | Arquivo gravado                                            |
+| ----------- | ---------------------------------------------------------- |
+| **VS Code** | `.github/instructions/tds-vscode-<versão>.instructions.md` |
+| **Kiro**    | `.kiro/steering/advpl-tlpp-ls-first-<versão>.md`           |
+| **Kiro**    | `.kiro/skills/totvs-mcp-first/SKILL.md`                    |
 
 A resposta a cada pergunta (**Sim**, **Agora não** ou **Nunca**) e a versão instalada ficam registradas no estado da área de trabalho. A pergunta é feita quando o arquivo não existe e o usuário não escolheu **Nunca**. Para a _skill_, também quando a extensão traz uma versão mais nova.
 
