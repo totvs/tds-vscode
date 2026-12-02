@@ -57,6 +57,10 @@ Para sobrescrever os valores padrão, acione `Edit in settings.json`.
 
   Controla o tamanho de renderização da tabulação. Se definido como `auto`, o valor será determinado com base no arquivo aberto.
 
+- `"files.insertFinalNewline": true | false`
+
+  Insere uma linha em branco no final do arquivo ao salvar. Padrão: `true`.
+
 - `"files.trimTrailingWhitespace": false | true`
 
   Habilita a remoção de caracteres não significativos ao final da linha.
@@ -100,6 +104,7 @@ Chaves específicas para formatação de fontes 4GL e AdvPL.
     "editor.formatOnSaveMode": "file",
     "editor.tabSize": 4,
     "editor.insertSpaces": false,
+    "files.insertFinalNewline": true,
     "files.trimTrailingWhitespace": false,
   },
   "[4gl]": {
@@ -110,6 +115,7 @@ Chaves específicas para formatação de fontes 4GL e AdvPL.
     "editor.formatOnSaveMode": "file",
     "editor.tabSize": 4,
     "editor.insertSpaces": false,
+    "files.insertFinalNewline": true,
     "files.trimTrailingWhitespace": false,
   },
   "4gl.formatter": {
@@ -549,7 +555,7 @@ bAcao := { |oObj|;
 > Com `true`, a forma de linha única acima é preservada (e uma forma multilinha
 > de comando único é recolhida para uma linha).
 
-### `spaceAfterComma` (`boolean`, padrão `true`)
+### `spaceAfterComma` (`boolean`, padrão `false`)
 
 Remove o espaço antes da vírgula e força exatamente um espaço após ela. Exceção:
 quando a vírgula é seguida de `;` (separador de comandos em _code block_), o
@@ -635,7 +641,7 @@ cSql := "SELECT * FROM "+chr(34)+"SA1"+chr(34)+""
 
 > Com `ignore` (padrão), o delimitador original é mantido.
 
-### `trimFinalNewlines` (`boolean`, padrão `false` no LS)
+### `trimFinalNewlines` (`boolean`, padrão `true`)
 
 Remove as linhas em branco em excesso no final do arquivo.
 
@@ -657,7 +663,7 @@ Depois:
 Return
 ```
 
-### `trimTrailingWhitespace` (`boolean`, padrão `false` no LS)
+### `trimTrailingWhitespace` (`boolean`, padrão `true`)
 
 Remove espaços/tabulações não significativos ao final das linhas durante a
 formatação.
