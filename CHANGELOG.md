@@ -64,6 +64,8 @@ A _skill_ é oferecida novamente quando a extensão traz uma versão mais nova e
 
 O comando `TOTVS: Reiniciar estado do contexto de IA (instruções e skill)` (`totvsLanguageServer.iacontext.reset`), após confirmação, limpa o estado do contexto de IA e, no Kiro, remove o _steering_, a _skill_ e a entrada `totvs-mcp` de `.kiro/settings/mcp.json`, refazendo a verificação em seguida. As instruções do GitHub Copilot (`.github/instructions`) são mantidas. Veja detalhes em [TOTVS MCP](docs/mcp.md).
 
+## Versão [2.1.7]
+
 ### Melhorias
 
 #### Pastas de trabalho
@@ -135,6 +137,10 @@ A dobra (_folding_) de código é controlada pelas configurações nativas do VS
 ### Correções
 
 - Corrigida a queda do LS quando o arquivo-fonte encontrava-se com o atributo _Read Only_ ativado. [GITHUB 1505](https://github.com/totvs/tds-vscode/issues/1505) e [DTCLIENT01-7923](https://jiraproducao.totvs.com.br/browse/DTCLIENT01-7923).
+
+#### Remoção de atraso na inicialização
+
+Removido o atraso que ocorria na inicialização do TDS.
 
 #### Valores padrão de `totvsLanguageServer.editor.linter.behavior` e `totvsLanguageServer.editor.index.cache`
 
