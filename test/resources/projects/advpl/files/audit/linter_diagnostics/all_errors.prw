@@ -9,10 +9,10 @@
 
 Local nOutside := 1                          // C2006: statement outside function (Local fora de funcao)
 
-Static &cName := 1                           // C2015: illegal initializer (macro na inicializacao)
+Static &cName. := 1                          // C2015: illegal initializer (macro na inicializacao)
 
 Class CAllErrors
-	Local nInClass := 1                      // C2021: invalid definition inside CLASS
+	Local nInClass := 1                      // C2006: Local dentro de CLASS (comando fora de funcao)
 	Method New()
 EndClass
 
@@ -29,8 +29,8 @@ Return Nil
 Method Orphan() Class ClasseInexistente      // C2021: missing class definition
 Return Nil
 
-Function Len( x )                            // C2022: redefinition of language function
-Return 0
+Function DToS( dDate )                       // C2022: redefinition of language function
+Return ""
 
 Function 1Invalid()                          // C2091 (comentado no pre-processador): gera C2003
 Return Nil
@@ -78,7 +78,7 @@ Function E2014()
 Return Nil
 
 Function E2021a()
-	::NaoExiste()                            // C2021: unsupported call to ::
+	::NaoExiste()                            // sem erro: "::X()" nao e validado na compilacao
 Return Nil
 
 Function E2024()
@@ -144,8 +144,8 @@ Function E2086()
 	End Sequence
 Return Nil
 
-Function E3033()	Local nA := ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))          // C3033: expression too complex
-Return nA
+// C3033 (expression too complex) fora desta fixture: nao foi possivel reproduzir o erro no compilador e os
+// aninhamentos profundos derrubam o LS no modo tree-sitter (ver testC3033TooComplex).
 
 Function E0004()
 	For nI := 1 To 10                        // C0004: for variable is not Local

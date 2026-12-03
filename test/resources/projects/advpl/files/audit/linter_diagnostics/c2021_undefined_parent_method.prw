@@ -1,15 +1,14 @@
 // Do not submit this file to the repository if any corrections are made.
 #include "protheus.ch"
 
-Class C2021c
+// C2021: o compilador so valida a chamada herdada ":Metodo()" escrita na linha seguinte a declaracao
+// "METHOD ... CLASS ..." (inheritedCallOpt, advpl/advyacc.cpp): com classe pai do binario (TSay)
+// sem o metodo, emite "Undefined inherited parent method". "_Super:X()" e "::X()" no corpo nao sao
+// validados na compilacao.
+Class C2021c From TSay
 	Method New()
-	Method Run()
 EndClass
 
 Method New() Class C2021c
+	:NaoExiste()                             // C2021: Undefined inherited parent method TSAY:NAOEXISTE
 Return Self
-
-Method Run() Class C2021c
-	_Super:Run()
-	::NaoExiste()
-Return Nil
