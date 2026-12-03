@@ -24,12 +24,17 @@
 ![Visual Studio Marketplace Last Updated](https://img.shields.io/visual-studio-marketplace/last-updated/TOTVS.tds-vscode) -->
 
 > Extensão homologada para:
-> - **VS-Code**, a partir da versão `1.107.1`
+>
+> - **VS Code**, a partir da versão `1.107.1`
 > - **Kiro**, a partir da versão `1.5.37`
+
+**Usuários do KIRO.**
+
+> Prefira instalar a extensão [TDS-Kiro](https://open-vsx.org/extension/TOTVS/tds-kiro).
 
 A extensão do **TOTVS Developer Studio for VS Code/Kiro** disponibiliza uma suíte de desenvolvimento para o ecossistema **Protheus/Logix**.
 
-Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP (_Debug Adapter Protocol_), ambos amplamente utilizados e extensíveis à outras _IDEs_ de mercado, como Atom, Visual Studio, Eclipse, Eclipse Theia, Vim e Emacs.
+A extensão utiliza os protocolos de comunicação LSP (_Language Server Protocol_) e DAP (_Debug Adapter Protocol_), ambos amplamente utilizados e extensíveis a outras _IDEs_ de mercado, como Atom, Visual Studio, Eclipse, Eclipse Theia, Vim e Emacs.
 
 > Lista de IDEs com suporte ao [LSP](https://microsoft.github.io/language-server-protocol/implementors/tools) e ao [DAP](https://microsoft.github.io/debug-adapter-protocol/implementors/tools).
 
@@ -66,7 +71,7 @@ As chaves de compilação ou _tokens_ de compilação empregados na construção
 
 ## Interoperabilidade entre sistemas operacionais
 
-Para melhor interoperabilidade do ecosistema **Protheus** (áreas de trabalho, _smartClient_, _appServer_ e demais componentes) entre os sistemas operacionais suportados pelo **TDS-VSCode** e seus componentes, recomenda-se **veementemente** que pastas e arquivos não contenham caracteres especiais e/ou acentuados e sempre em mínusculas.
+Para melhor interoperabilidade do ecossistema **Protheus** (áreas de trabalho, _smartClient_, _appServer_ e demais componentes) entre os sistemas operacionais suportados pelo **TDS-VSCode** e seus componentes, recomenda-se **veementemente** que pastas e arquivos não contenham caracteres especiais e/ou acentuados e sempre em minúsculas.
 
 > Leia [Convenção para nomenclatura de _File System_ em ambiente _Linux_](https://tdn.totvs.com/x/h8BICw).
 
@@ -88,13 +93,13 @@ Ao iniciar o **VS Code/Kiro** com a extensão **TDS-VSCode** instalada, abra (ou
 No primeiro uso da extensão em um projeto, lhe será apresentada as [Boas Vindas](docs/welcome.md) com configurações mínimas necessárias. Faça-as.
 
 - Acione o ícone da `TOTVS` na barra de atividades
-- Registre o servidor de trabalho na visão (Servidores)[docs/servers.md], acionando a ação `+`
-- (Conecte-se)[docs/servers.md] ao servidor recém registrado
+- Registre o servidor de trabalho na visão [Servidores](docs/servers.md), acionando a ação `+`
+- [Conecte-se](docs/servers.md) ao servidor recém registrado
 - Após a conexão, acione na barra de atividades o ícone do `Explorer`
 - Abra (ou crie) o arquivo para edição e faça o desenvolvimento necessário
-- (Compile)[docs/compilation.md] acionando o atalho `ctrl+F9` ou o menu de contexto sobre o arquivo ou recurso
+- [Compile](docs/compilation.md) acionando o atalho `ctrl+F9` ou o menu de contexto sobre o arquivo ou recurso
 - Corrija eventuais erros de compilação apresentados na visão `Problems`
-- (Execute/depure)[docs/debugging.md] o `Smartclient` configurado na página de `Boas vindas` ou direto no arquivo `.vscode\launch.json`
+- [Execute/depure](docs/debugger.md) o `Smartclient` configurado na página de `Boas vindas` ou direto no arquivo `.vscode\launch.json`
 
 > Para detalhes dos processos, acesse as ligações (_links_).\
 > A visualização ou não das `Boas Vindas` pode ser efetuada em `File | Preferences | Settings | Extensions | TOTVS | Welcome Page`.
@@ -112,8 +117,8 @@ Para garantir a compilação é necessário compatibilizar o _encode_ da seguint
 
 - No estado original o fonte será mostrado desta maneira:<br/>
   ![Encoding 1](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding1.png)
-- **Antes de editar/salvar qualquer fonte no VS-Code** entre nas configurações (`Ctrl + ,`).
-- No campo de busca digite `_encode_` e selecione `Windows1252` ou `Windows1251`, se utilizar alfabeto cirílico.
+- **Antes de editar/salvar qualquer fonte no VS Code/Kiro** entre nas configurações (`Ctrl + ,`).
+- No campo de busca digite `encoding` e selecione `Windows1252` ou `Windows1251`, se utilizar alfabeto cirílico.
 - Abra o fonte com o novo _encode_ (reforçando que NÃO DEVE tê-lo salvo antes em UTF8)<br/>
   ![Encoding 3](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding3.png)
 - Compile e/ou recompile o fonte e execute-o.<br/>
@@ -123,7 +128,7 @@ Por padrão, o _TDS-VSCode_ já vem configurado para usar o _encode_ `Windows125
 
 ## Extensões úteis
 
-- [Numbered Bookmarks](https://marketplace.visualstudio.com/items?itemName=alefragnani.numbered-boomarks)
+- [Numbered Bookmarks](https://marketplace.visualstudio.com/items?itemName=alefragnani.numbered-bookmarks)
 
   Permite uso de _bookmarks_ no estilo Delphi numerados de 1 a 9.
 
@@ -133,7 +138,6 @@ Por padrão, o _TDS-VSCode_ já vem configurado para usar o _encode_ `Windows125
 
   Suporte aos recursos e snippets de documentação TOTVS ProtheusDoc para VsCode.
 
-  ![Protheus.DOC](https://github.com/totvs/tds-vscode/raw/master/images/Example3.gif)
 
 ## Extensões com incompatibilidade
 
@@ -163,10 +167,9 @@ Alguns problemas conhecidos e como resolvê-los.
 
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
-| Ocorrência                                        | Solução                   |
-| ----------------------- | ----------------------- |
-| *Aplicação de pacotes de atualização (_patches_)* | |
-Servidores `Lobo Guara`, versão igual ou anterior a `19.3.0.5`, podem apresentar mensagem de erro no processo de validação e mesmo assim aplicá-lo. | Atualizar o servidor para a versão mais recente. |
+| Ocorrência | Solução |
+| --- | --- |
+| *Aplicação de pacotes de atualização (_patches_)*: servidores `Lobo Guara`, versão igual ou anterior a `19.3.0.5`, podem apresentar mensagem de erro no processo de validação e mesmo assim aplicá-lo. | Atualizar o servidor para a versão mais recente. |
 <!-- markdownlint-enable -->
 <!-- prettier-ignore-end -->
 
@@ -174,12 +177,12 @@ Se não conseguir resolvê-los, abra um [chamado](https://github.com/totvs/tds-v
 
 ## Melhorias
 
-Se você sentiu a falta de alguma funcionalidade deixe sua idéia [registrada](https://github.com/totvs/tds-vscode/issues/new?assignees=&labels=&template=feature_request.md&title=).
+Se você sentiu a falta de alguma funcionalidade deixe sua ideia [registrada](https://github.com/totvs/tds-vscode/issues/new?assignees=&labels=&template=feature_request.md&title=).
 Ou se preferir colabore conosco e faça você mesmo. Veja como colaborar a seguir.
 
 ## Desenvolvimento Colaborativo
 
-Para contribuir com o desenvolvimento da extensão, acesse [Git Hub TDS-VSCODE](https://github.com/totvs/tds-vscode), faça um _fork_ do projeto, crie um chamado "_Pull Request_" que iremos analisar!
+Para contribuir com o desenvolvimento da extensão, acesse [GitHub TDS-VSCode](https://github.com/totvs/tds-vscode), faça um _fork_ do projeto, crie um chamado "_Pull Request_" que iremos analisar!
 
 > [TOTVS - TDS-VSCode - Desenvolvimento colaborativo](https://www.youtube.com/watch?v=IGWh5ejxhHU)<br/>
 
