@@ -1,6 +1,6 @@
 # Changelog
 
-## Versão [2.2.X]
+## Versão [2.2.0]
 
 ### Depreciado
 

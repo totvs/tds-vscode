@@ -23,9 +23,9 @@
 ![Rating](https://img.shields.io/visual-studio-marketplace/stars/TOTVS.tds-vscode)
 ![Visual Studio Marketplace Last Updated](https://img.shields.io/visual-studio-marketplace/last-updated/TOTVS.tds-vscode) -->
 
-> Extensão homolgada para:
-> - **VS-Code**, a partir da versão
-> - **Kiro**, a partir da vsersão
+> Extensão homologada para:
+> - **VS-Code**, a partir da versão `1.107.1`
+> - **Kiro**, a partir da versão `1.5.37`
 
 A extensão do **TOTVS Developer Studio for VS Code/Kiro** disponibiliza uma suíte de desenvolvimento para o ecossistema **Protheus/Logix**.
 
