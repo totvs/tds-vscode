@@ -132,12 +132,9 @@ Por padrão, o _TDS-VSCode_ já vem configurado para usar o _encode_ `Windows125
 
   Permite uso de _bookmarks_ no estilo Delphi numerados de 1 a 9.
 
-  ![Toggle](https://github.com/alefragnani/vscode-numbered-bookmarks/raw/master/images/numbered-bookmarks-toggle.png)
-
 - [Protheus.DOC](https://github.com/totvs/tds-vscode)
 
   Suporte aos recursos e snippets de documentação TOTVS ProtheusDoc para VsCode.
-
 
 ## Extensões com incompatibilidade
 
