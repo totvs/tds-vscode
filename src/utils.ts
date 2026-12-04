@@ -1622,16 +1622,21 @@ export class LaunchConfig {
  */
 function getLaunchConfig() {
   let config: any;
-  let exist = fs.existsSync(LaunchConfig.getLaunchConfigFile());
+  const launchConfigFile = LaunchConfig.getLaunchConfigFile();
+  const exist = fs.existsSync(launchConfigFile);
   if (exist) {
-    let json = fs.readFileSync(LaunchConfig.getLaunchConfigFile()).toString();
+    const json = fs.readFileSync(launchConfigFile).toString();
     if (json) {
       try {
         config = JSON.parse(stripJsonComments(json));
       } catch (e) {
         console.error(e);
-        throw e;
-        //return {};
+        vscode.window.showWarningMessage(
+          vscode.l10n.t(
+            "Could not read launch.json. Check the file for syntax errors (e.g. a trailing comma). Launcher and debug settings will not be loaded or saved until it is fixed."
+          )
+        );
+        config = undefined;
       }
     }
   }
