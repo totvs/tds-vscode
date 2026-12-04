@@ -1,4 +1,5 @@
 {
+  "Could not read launch.json. Check the file for syntax errors (e.g. a trailing comma). Launcher and debug settings will not be loaded or saved until it is fixed.": "Não foi possível ler o launch.json. Verifique erros de sintaxe no arquivo (ex.: vírgula extra). As configurações de launcher e debug não serão carregadas nem salvas até corrigir.",
   "Available commands:": "Comandos disponíveis:",
   "- /{0}: compiles the target (default: current editor).": "- /{0}: compila o alvo (padrão: editor atual).",
   "- /{0}: compiles the target using syntax-only mode.": "- /{0}: compila o alvo usando o modo somente-sintaxe.",
