@@ -21,7 +21,7 @@
 }
 ```
 
-O bloco `[4gl]` (ou `[advpl]`), são configurações ligadas a ativação dos processos pelo _VS-Code_ associadas ao editor da linguagem e `[4gl.formatter]` (ou `[advpl.formatter]`), são as opções de formatação específicas.
+O bloco `[4gl]` (ou `[advpl]`), são configurações ligadas a ativação dos processos pelo _VS Code_ associadas ao editor da linguagem e `[4gl.formatter]` (ou `[advpl.formatter]`), são as opções de formatação específicas.
 
 Para sobrescrever os valores padrão, acione `Edit in settings.json`.
 

@@ -1,6 +1,6 @@
 # Servidor **TOTVS MCP**
 
-A extensão **TDS-VSCode** possui um servidor MCP embutido, o **TOTVS MCP**. Com ele, o assistente de IA pode, usando linguagem natural, **compilar** fontes, **corrigir** problemas, **validar e aplicar** pacotes de atualização e **consultar a estrutura** dos fontes, sempre sobre o ambiente que você já tem conectado no **VS Code/Kiro**.
+A extensão **TDS-VSCode** possui um servidor _Model Context Protocol_ (Protocolo de Contexto de Modelo, do inglês) embutido, o **TOTVS MCP**. Com ele, o assistente de IA pode, usando linguagem natural, **compilar** fontes, **corrigir** problemas, **validar e aplicar** pacotes de atualização e **consultar a estrutura** dos fontes, sempre sobre o ambiente que você já tem conectado no **VS Code/Kiro**.
 
 > O **TOTVS MCP** é **experimental** (`**TOTVS MCP** (Exp)`). Ferramentas, parâmetros e mensagens podem mudar em versões futuras.
 
@@ -28,9 +28,20 @@ Assim como os protocolos **LSP** (_Language Server Protocol_) e **DAP** (_Debug 
 - O servidor **vem ligado** (`totvsLanguageServer.mcp.enable` = `true`). A extensão se registra no VS Code como um provedor de servidores MCP (`**TOTVS MCP**`) e o servidor é iniciado quando o VS Code consulta os servidores disponíveis. No Kiro, o servidor é iniciado ao abrir a área de trabalho (veja [Kiro](#kiro)). Nesse momento é exibida a notificação `**TOTVS MCP** iniciado em http://127.0.0.1:<porta>/mcp`.
 - As ferramentas operam sobre o **servidor/ambiente atualmente conectado** e sobre o _Language Server_ (LS) da extensão. Portanto, para compilar ou aplicar _patch_, conecte-se antes a um servidor, como faria normalmente.
 
+Fluxo básico:
+
+```mermaid
+flowchart TD
+    A["Assistente de IA<br/>(Copilot, Kiro)"] -- "HTTP /mcp<br/>Bearer token" --> B["TOTVS MCP<br/>(extension host)"]
+    B --> C["Language Server (LS)"]
+    C <--> D["Servidor Protheus<br/>conectado"]
+    B -. "resultado da ferramenta (tds_*)" .-> A
+```
+
 ## Requisitos
 
-- **VSCode 1.107.1** (11/2025) ou superior. Em versões anteriores, o suporte a servidores MCP fornecidos por extensões pode não estar disponível.
+- **VS Code 1.107.1** (11/2025) ou superior. A extensão não é instalada em versões anteriores.
+- **Kiro 1.5.37** ou superior.
 - Um assistente de IA com suporte a MCP, como o **GitHub Copilot Chat** (modo _Agent_) ou o **Kiro**.
 - Para compilar, corrigir e aplicar _patch_: um servidor _Protheus_ conectado e o LS em execução.
 
@@ -315,7 +326,7 @@ Além do _**TOTVS MCP**_, é possível usar extensões "ponte" (_bridge_) que ex
 
 ### GitHub Copilot
 
-Recomenda-se o **VSCode 1.107.1 (11/2025)** ou superior. Em versões anteriores, também é obrigatória a instalação das extensões:
+Recomenda-se o **VS Code 1.107.1 (11/2025)** ou superior. Em versões anteriores, também é obrigatória a instalação das extensões:
 
 - [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)
 - [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat)

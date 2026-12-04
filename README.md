@@ -134,11 +134,11 @@ Por padrão, o _TDS-VSCode_ já vem configurado para usar o _encode_ `Windows125
 
 - [Protheus.DOC](https://github.com/totvs/tds-vscode)
 
-  Suporte aos recursos e snippets de documentação TOTVS ProtheusDoc para VsCode.
+  Suporte aos recursos e snippets de documentação TOTVS ProtheusDoc para VS Code.
 
 ## Extensões com incompatibilidade
 
-As extensões abaixo não devem ser utilizadas junto com o _TDS-VS-Code_ porque podem causar mal funcionamento.
+As extensões abaixo não devem ser utilizadas junto com o _TDS-VSCode_ porque podem causar mal funcionamento.
 
 - [4gl Outline Dxc](https://www.vsixhub.com/vsix/14295/)
 - [advpl-vscode](https://github.com/totvs/advpl-vscode)

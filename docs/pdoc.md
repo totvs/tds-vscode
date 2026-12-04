@@ -162,7 +162,7 @@ As marcações aceitas pelo **ProtheusDOC**, são:
 
 ## Extensões recomendadas
 
-- [Protheus.DOC para VS-Code](https://github.com/AlencarGabriel/ProtheusDoc-VsCode)
+- [Protheus.DOC para VS Code](https://github.com/AlencarGabriel/ProtheusDoc-VsCode)
 
   Suporte aos recursos e amostras (*snippets*) de documentação **Protheus.Doc**.
 

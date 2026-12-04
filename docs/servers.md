@@ -149,7 +149,7 @@ O **TDS-VSCode**, suporta um sistema simples de privilégios, baseada em configu
 
 > Quando a conexão é local (_localhost_), não há restrições (sessão `[TDS]` é ignorada).
 
-> Modificações na sessão `[TDS]` requer **reconexão** do _VS-Code_.
+> Modificações na sessão `[TDS]` requer **reconexão** do _VS Code_.
 
 > Para manter o mesmo comportamento de ambientes com versões mais antigas, todas as operações vem liberadas por padrão na ausência da sessão `[TDS]` ou da chave da operação.
 

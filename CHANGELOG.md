@@ -264,12 +264,12 @@ Exemplo:
 
 A integração do TDS-Code com o Copilot é utilizada para ajudar a IA a compreender melhor sua área de trabalho, tornando-a mais assertiva e rápida em questões relacionadas aos seus fontes.
 
-Recomenda-se o uso do VSCode versão 1.107.1 (11/2025) ou superior. Em versões anteriores, é obrigatório a instalação das extensões:
+Recomenda-se o uso do VS Code versão 1.107.1 (11/2025) ou superior. Em versões anteriores, é obrigatório a instalação das extensões:
 
 - [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)
 - [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat)
 
-Em qualquer versão do VSCode, instale também a extensão:
+Em qualquer versão do VS Code, instale também a extensão:
 
 - [Language Server tools for Copilot](https://marketplace.visualstudio.com/items?itemName=sehejjain.lsp-mcp-bridge)
 
@@ -455,7 +455,7 @@ Após a validação do patch a ação de aplicar o patch não estava sendo liber
 
 #### Aplicação de pacote de atualização(_patchs_) e outros (#1283 e outros)
 
-A versão **1.95** do **VS-Code**, gerou efeitos colaterais em todos os processos que envolvam seleção de arquivo/diretório. Os processos foram revisados de forma a atender essa necessidade.
+A versão **1.95** do **VS Code**, gerou efeitos colaterais em todos os processos que envolvam seleção de arquivo/diretório. Os processos foram revisados de forma a atender essa necessidade.
 
 #### Mac Sequoia: apresenta erro `SIGSEGV` (#1270)
 
