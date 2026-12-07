@@ -44,7 +44,7 @@ A extensão utiliza os protocolos de comunicação LSP (_Language Server Protoco
 
 - Sintaxe destacada
 - Comunicação baseada nos protocolos LSP/DAP
-- [Linter](docs/linter.md) para análise de código estático, com novo motor baseado no [_Tree-sitter_](docs/linter.md#análise-com-motor-tree-sitter) (experimental, ativado por padrão)
+- [Linter](docs/linter.md) para análise de código estático
 - [Correção rápida](docs/fix.md) (_quick fixes_) para problemas apontados pelo _Linter_
 - [Console](docs/console.md) informativo e notificações
 - [Edição](docs/edition.md), [Formatação](docs/formatter/format_config.md) e [Navegação](docs/dss.md) de arquivos fontes (AdvPL, TLPP, 4GL e variantes)

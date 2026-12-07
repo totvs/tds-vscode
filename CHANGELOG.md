@@ -27,26 +27,6 @@ Foram incorporadas as ferramentas de linguagem `tds_definition`, `tds_references
 
 > **Kiro:** o Kiro lê os servidores MCP de `.kiro/settings/mcp.json`. Com `totvsLanguageServer.mcp.enable` ligado (padrão), a extensão inicia o servidor (porta livre) e grava a entrada `totvs-mcp` nesse arquivo, com a URL e o _token_ atuais, removendo-a ao parar o servidor. O arquivo contém o _token_: não o versione. Veja [TOTVS MCP](docs/mcp.md#kiro).
 
-#### `Linter` com _Tree-sitter_
-
-Troca do motor do `linter`, que passa a utilizar o [_Tree-sitter_](https://tree-sitter.github.io/) e proporciona diversas melhorias.
-
-Alguns ganhos:
-
-- Performance e consumo de recursos (CPU/Memória).
-- Indica vários erros em única passagem.
-- Tratamento de erros com correta visualização do código em `Problemas`.
-- Dobra de código (_folding_) mais assertiva.
-
-> **Recurso experimental, ativado por padrão.** Caso apresente problemas (por exemplo, na visão `Estrutura`, na navegação ou no `hover` em símbolos), abra um chamado relatando o ocorrido e desligue o _Tree-sitter_ definindo no `settings.json`:
-
-```json
-{
-  ...,
-  "totvsLanguageServer.linter.callTreeSitter": false
-}
-```
-
 #### Correção rápida (_quick fix_)
 
 Adicionada [correção rápida](docs/fix.md) para diversos erros de compilação. Veja detalhes na documentação associada.

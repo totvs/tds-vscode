@@ -24,7 +24,7 @@ As correções alteram somente o fonte aberto no editor e não o salvam. Use _De
 | `Method 'x' is implemented for class 'C' but not declared in the class.` | 5008   | Declarar na classe; remover ou comentar a implementação |
 | `File not found 'x'`                                                | 5001         | Trocar por include de nome parecido; remover ou comentar o `#include` |
 
-> Os códigos entre parênteses são os equivalentes do compilador. Com o _Tree-sitter_ desligado (`totvsLanguageServer.linter.callTreeSitter: false`), as mesmas correções atendem aos avisos do compilador, localizando a declaração pelo texto da linha.
+> Os códigos entre parênteses são os equivalentes do compilador.
 
 ## Variável não utilizada
 
@@ -81,7 +81,7 @@ O problema `Missing '...'`, que usa o mesmo código, não recebe correção, poi
 
 ## Comando sem efeito
 
-Aviso `Command has no effect` (código 1, W0001), emitido pelo compilador (_Tree-sitter_ desligado).
+Aviso `Command has no effect` (código 1, W0001), emitido pelo compilador.
 
 Correções oferecidas:
 
@@ -94,7 +94,7 @@ Correções oferecidas:
 
 ## Método declarado e não implementado
 
-Aviso `Method 'x' is declared in class 'C' but not implemented.` (código 5007, _Tree-sitter_): o método consta na definição da classe (`CLASS ... ENDCLASS`), mas não há `METHOD x() CLASS C` no fonte.
+Aviso `Method 'x' is declared in class 'C' but not implemented.` (código 5007): o método consta na definição da classe (`CLASS ... ENDCLASS`), mas não há `METHOD x() CLASS C` no fonte.
 
 Correções oferecidas:
 
@@ -113,7 +113,7 @@ Nenhuma correção é oferecida para declaração com continuação de linha (`;
 
 ## Método implementado e não declarado
 
-Aviso `Method 'x' is implemented for class 'C' but not declared in the class.` (código 5008, _Tree-sitter_): existe `METHOD x() CLASS C`, mas o método não consta na definição da classe.
+Aviso `Method 'x' is implemented for class 'C' but not declared in the class.` (código 5008): existe `METHOD x() CLASS C`, mas o método não consta na definição da classe.
 
 A implementação vai da linha do aviso até a última linha não vazia antes da próxima rotina (`METHOD`, `FUNCTION`, `STATIC FUNCTION`, `USER FUNCTION`, `CLASS` etc.), diretiva (`#`) ou bloco de comentário na coluna 0 (por exemplo, o _Protheus.doc_ da rotina seguinte).
 
@@ -125,7 +125,7 @@ Correções oferecidas:
 
 ## Include não encontrado
 
-Erro `File not found 'x'` (código 5001, _Tree-sitter_): o arquivo do `#include` não foi encontrado na pasta do fonte nem nas pastas de include configuradas (procuradas nesta ordem).
+Erro `File not found 'x'` (código 5001): o arquivo do `#include` não foi encontrado na pasta do fonte nem nas pastas de include configuradas (procuradas nesta ordem).
 
 Correções oferecidas:
 

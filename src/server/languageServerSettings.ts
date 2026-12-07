@@ -121,15 +121,6 @@ export function getModifiedLanguageServerSettings(): any[] {
     });
   }
 
-  const callTreeSitter = configTls.get("linter.callTreeSitter");
-  if (isNewSettings("linter", "callTreeSitter", callTreeSitter)) {
-    settings.push({
-      scope: "linter",
-      key: "callTreeSitter",
-      value: String(callTreeSitter)
-    });
-  }
-
   const hover: string = configTls.get("editor.hover");
   if (isNewSettings("editor", "hoverMode", hover)) {
     settings.push({
