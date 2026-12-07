@@ -10,16 +10,6 @@ As ferramentas de modelo de linguagem (_LM Tools_) foram removidas devido à des
 
 ### Novidades
 
-#### Servidor TOTVS MCP
-
-Implementação do _TOTVS MCP_, um servidor [MCP](docs/mcp.md) (_Model Context Protocol_) embutido na extensão, que permite aos assistentes de IA (GitHub Copilot, Kiro etc.) operar sobre os fontes e o ambiente conectado, usando linguagem natural.
-
-O servidor vem ligado por padrão (`"totvsLanguageServer.mcp.enable": true`) e se apresenta com a versão da extensão, a mesma devolvida pela ferramenta `tds_ping`.
-
-Foram incorporadas as ferramentas de linguagem `tds_definition`, `tds_references`, `tds_hover`, `tds_completion`, `tds_workspace_symbols`, `tds_signature_help`, `tds_code_actions`, `tds_rename_symbol` (prévia) e `tds_format_document` (prévia), que se somam à `tds_document_symbols`. Elas valem somente para fontes AdvPL/TLPP/4GL. Veja detalhes em [TOTVS MCP](docs/mcp.md).
-
-> **Kiro:** o Kiro lê os servidores MCP de `.kiro/settings/mcp.json`. Com `totvsLanguageServer.mcp.enable` ligado (padrão), a extensão inicia o servidor (porta livre) e grava a entrada `totvs-mcp` nesse arquivo, com a URL e o _token_ atuais, removendo-a ao parar o servidor. O arquivo contém o _token_: não o versione. Veja [TOTVS MCP](docs/mcp.md#kiro).
-
 #### `Linter` com _Tree-sitter_
 
 Troca do motor do `linter`, que passa a utilizar o [_Tree-sitter_](https://tree-sitter.github.io/) e proporciona diversas melhorias.
