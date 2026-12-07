@@ -171,7 +171,7 @@ export function generatePpo(filePath: string, options?: any): Promise<string> {
 
 /**
  * Result of a build request: the Language Server response or the reason why it failed/was not executed.
- * Returned by the build commands so that callers (ex.: TOTVS MCP) can use the LS result.
+ * Returned by the build commands so that callers can use the LS result.
  */
 export interface BuildOutcome {
   result?: CompileResult;

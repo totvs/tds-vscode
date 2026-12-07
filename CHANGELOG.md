@@ -6,26 +6,9 @@
 
 #### Ferramentas para _chat_ `@tds`
 
-As ferramentas de modelo de linguagem (_LM Tools_) foram removidas devido a descontinuação por parte da _Microsoft_. Em seu lugar, foi implementado o [_TOTVS MCP_](#servidor-totvs-mcp) que efetua as mesmas operações usando linguagem natural.
-
-#### Uso de extensões de terceiros descontinuada
-
-- VS Code: [Language Server tools for Copilot](https://marketplace.visualstudio.com/items?itemName=sehejjain.lsp-mcp-bridge) (`sehejjain.lsp-mcp-bridge`)
-- Kiro: [Kiro LSP MCP](https://open-vsx.org/extension/Rapdog/kiro-lsp-mcp) (`sehejjain.lsp-mcp-bridge`)
-
-Essas extensões não são mais necessária e seu uso foi descontinuado, pois suas funcionalidades agora fazem parte do _TOTVS MCP_. Caso a tenha instalado, desinstale-as (ou desabilite) para evitar ferramentas duplicadas no _chat_.
+As ferramentas de modelo de linguagem (_LM Tools_) foram removidas devido à descontinuação por parte da _Microsoft_.
 
 ### Novidades
-
-#### Servidor TOTVS MCP
-
-Implementação do _TOTVS MCP_, um servidor [MCP](docs/mcp.md) (_Model Context Protocol_) embutido na extensão, que permite aos assistentes de IA (GitHub Copilot, Kiro etc.) operar sobre os fontes e o ambiente conectado, usando linguagem natural.
-
-O servidor vem ligado por padrão (`"totvsLanguageServer.mcp.enable": true`) e se apresenta com a versão da extensão, a mesma devolvida pela ferramenta `tds_ping`.
-
-Foram incorporadas as ferramentas de linguagem `tds_definition`, `tds_references`, `tds_hover`, `tds_completion`, `tds_workspace_symbols`, `tds_signature_help`, `tds_code_actions`, `tds_rename_symbol` (prévia) e `tds_format_document` (prévia), que se somam à `tds_document_symbols`. Elas valem somente para fontes AdvPL/TLPP/4GL. Veja detalhes em [TOTVS MCP](docs/mcp.md).
-
-> **Kiro:** o Kiro lê os servidores MCP de `.kiro/settings/mcp.json`. Com `totvsLanguageServer.mcp.enable` ligado (padrão), a extensão inicia o servidor (porta livre) e grava a entrada `totvs-mcp` nesse arquivo, com a URL e o _token_ atuais, removendo-a ao parar o servidor. O arquivo contém o _token_: não o versione. Veja [TOTVS MCP](docs/mcp.md#kiro).
 
 #### `Linter` com _Tree-sitter_
 
@@ -52,17 +35,6 @@ Alguns ganhos:
 Adicionada [correção rápida](docs/fix.md) para diversos erros de compilação. Veja detalhes na documentação associada.
 
 As correções podem ser aplicadas no problema sob o cursor ou [em todo o fonte](docs/fix.md#aplicar-em-todo-o-fonte), para os problemas do mesmo tipo.
-
-#### Contexto de IA (instruções e _skill_)
-
-No Kiro, a extensão oferece a configuração do contexto de IA da área de trabalho:
-
-- instruções (_steering_) em `.kiro/steering/advpl-tlpp-ls-first-<versão>.md`;
-- _skill_ `totvs-mcp-first` em `.kiro/skills/totvs-mcp-first/SKILL.md`, que orienta o assistente a usar primeiro as ferramentas do _TOTVS MCP_.
-
-A _skill_ é oferecida novamente quando a extensão traz uma versão mais nova e nunca é sobrescrita sem confirmação. A opção "Nunca" é lembrada.
-
-O comando `TOTVS: Reiniciar estado do contexto de IA (instruções e skill)` (`totvsLanguageServer.iacontext.reset`), após confirmação, limpa o estado do contexto de IA e, no Kiro, remove o _steering_, a _skill_ e a entrada `totvs-mcp` de `.kiro/settings/mcp.json`, refazendo a verificação em seguida. As instruções do GitHub Copilot (`.github/instructions`) são mantidas. Veja detalhes em [TOTVS MCP](docs/mcp.md).
 
 ## Versão [2.1.7]
 
