@@ -30,8 +30,8 @@ Extensões permitidas padrão:
 
 | Configuração                       | Tipo   | Padrão | Descrição                                                                                          |
 | ---------------------------------- | ------ | ------ | -------------------------------------------------------------------------------------------------- |
-| `totvsLanguageServer.trace.server` | string | `off`  | Rastreia a comunicação entre o VS Code e o Language Server. Valores: `off`, `messages`, `verbose`. |
-| `totvsLanguageServer.trace.debug`  | string | `off`  | Rastreia a comunicação entre o VS Code e o Debug Adapter. Valores: `off`, `messages`, `verbose`.   |
+| `totvsLanguageServer.trace.server` | string | `off`  | Rastreia a comunicação entre o **VS Code/Kiro** e o Language Server. Valores: `off`, `messages`, `verbose`. |
+| `totvsLanguageServer.trace.debug`  | string | `off`  | Rastreia a comunicação entre o **VS Code/Kiro** e o Debug Adapter. Valores: `off`, `messages`, `verbose`.   |
 
 ### Interface e notificações
 
@@ -74,14 +74,52 @@ Extensões permitidas padrão:
 | `totvsLanguageServer.editor.signatureHelp`     | boolean | `true`                | Controla a ativação da ajuda de assinatura.                                                                                                  |
 | `totvsLanguageServer.editor.codeLens`          | boolean | `true`                | Controla a ativação do CodeLens.                                                                                                             |
 | `totvsLanguageServer.editor.linter.behavior`   | string  | `enableOnlyOpenFiles` | Habilitar o Linter. Valores: `enable` (todos os arquivos da área de trabalho), `enableOnlyOpenFiles` (apenas arquivos em edição), `disable`. |
-| `totvsLanguageServer.editor.linter.includes`   | string  | `""`                  | Não edite. Pode ser sobrescrito.                                                                                                             |
-| `totvsLanguageServer.editor.index.cache`       | string  | `off`                 | Persistência do cache de navegação. Valores: `off` (alguns recursos de DSS podem ficar indisponíveis), `onMemory`, `onDisk`.                 |
+| `totvsLanguageServer.editor.index.cache`       | string  | `onMemory`            | Persistência do cache de navegação. Valores: `off` (alguns recursos de DSS podem ficar indisponíveis), `onMemory`, `onDisk`.                 |
 
 ### Formatação
 
 | Configuração                             | Tipo   | Padrão      | Descrição                                                          |
 | ---------------------------------------- | ------ | ----------- | ------------------------------------------------------------------ |
-| `totvsLanguageServer.formatter.provider` | string | `extension` | Provedor de formatação. Valores: `ls`, `extension` (experimental). |
+| `totvsLanguageServer.formatter.provider` | string | `ls`        | Provedor de formatação. Valores: `ls`, `extension` (experimental). |
+
+### Dobra de código (*folding*)
+
+A Dobra de código (*folding*) em fontes AdvPL/TLPP/4GL é controlado pelas configurações **nativas do VS Code/Kiro** (não há chave `totvsLanguageServer` específica para isso). As principais são:
+
+| Configuração               | Tipo    | Padrão        | Descrição                                                                                                                      |
+| -------------------------- | ------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `editor.folding`           | boolean | `true`        | Liga/desliga o _folding_ no editor. Com `false`, os controles de dobra desaparecem e nada pode ser dobrado.                     |
+| `editor.foldingStrategy`   | string  | `auto`        | Origem das regiões. `auto`: usa o provedor da linguagem (ex.: o do Language Server) se existir, senão a indentação — **experimental** para AdvPL/TLPP/4GL. `indentation`: usa apenas a indentação (ignora provedores). |
+
+Ambas podem ser globais ou  por linguagem:
+
+```json
+{
+  "editor.folding": true,
+  "editor.foldingStrategy": "indentation",
+  "[advpl]": {
+    "editor.foldingStrategy": "auto"
+  }
+}
+```
+
+> Observações:
+>
+> - Com `editor.folding: false`, não há _folding_, independentemente de qualquer provedor.
+> - Com `editor.foldingStrategy: "indentation"`, eventuais regiões fornecidas pelo Language Server são ignoradas; vale apenas a indentação.
+> - **O uso de `editor.foldingStrategy: "auto"` (folding provido pelo Language Server) é _experimental_ para AdvPL/TLPP/4GL.** Caso observe regiões incorretas, use `"indentation"`.
+> - Para AdvPL, sem provedor da linguagem ativo, o **VS Code/Kiro** aplica o _folding_ por indentação, _brackets_ e comentários. Em 4GL há também marcadores de `FUNCTION`/`MAIN`/`#region` na configuração de linguagem.
+> - Configurações relacionadas: `editor.showFoldingControls` (`always`/`mouseover`/`never`), `editor.foldingHighlight`, `editor.foldingImportsByDefault`.
+
+### Servidor MCP
+
+Veja detalhes em [TOTVS MCP](./mcp.md#configura%C3%A7%C3%B5es).
+
+| Configuração                      | Tipo    | Padrão    | Descrição                                                                                                     |
+| --------------------------------- | ------- | --------- | ------------------------------------------------------------------------------------------------------------- |
+| `totvsLanguageServer.mcp.enable`  | boolean | `true`    | Habilita o servidor MCP embutido (somente _loopback_, com _token_). **Experimental.**                         |
+| `totvsLanguageServer.mcp.log`     | string  | `message` | Nível de _log_ do canal de saída `TOTVS MCP`. Valores: `off`, `message`, `verbose`, `debug`.                    |
+| `totvsLanguageServer.mcp.logFile` | string  | `""`      | Arquivo para gravar o _log_ completo (nível `verbose`). Se informar só o nome, usa a pasta raiz do projeto. Vazio desativa. |
 
 ### Sistema de arquivos
 
@@ -95,6 +133,22 @@ Extensões permitidas padrão:
 | ------------------------------------------- | ------- | ------- | ---------------------------------------------------------------- |
 | `totvsLanguageServer.workspaceServerConfig` | boolean | `false` | Usa a área de trabalho para manter as configurações do servidor. |
 | `totvsLanguageServer.usageInfoConfig`       | boolean | `false` | Alterna a indicação de uso (telemetria).                         |
+
+## Precedência das configurações
+
+O mesmo valor pode ser definido em mais de um lugar. Vale o de maior precedência (a lista abaixo vai da menor para a maior):
+
+1. Valor padrão da extensão (coluna **Padrão** das tabelas acima).
+2. **Usuário** (`settings.json` global, comando `Preferences: Open User Settings (JSON)`).
+3. **Remoto** (`settings.json` do ambiente remoto, em SSH, WSL ou _container_).
+4. **Área de trabalho** (`.vscode/settings.json` da pasta ou o arquivo `.code-workspace`).
+5. **Pasta da área de trabalho** (`.vscode/settings.json` de cada pasta, em áreas _multi-root_).
+
+Políticas definidas pelo administrador prevalecem sobre todas as anteriores. Dentro de um mesmo nível, a configuração por linguagem (por exemplo, `"[advpl]": { ... }`) prevalece sobre a geral.
+
+> Configurações com escopo `window` (a maioria das chaves `totvsLanguageServer`) são lidas somente nos níveis usuário, remoto e área de trabalho. Em áreas _multi-root_, o valor definido no `settings.json` de uma pasta é ignorado. Somente chaves de escopo `resource`, como `totvsLanguageServer.folder.extensionsAllowed`, aceitam valor por pasta.
+
+Detalhes na documentação do VS Code: [Settings precedence](https://code.visualstudio.com/docs/configure/settings#_settings-precedence).
 
 ## Exemplo com valores padrão
 
@@ -148,9 +202,11 @@ O bloco abaixo reproduz todas as configurações `totvsLanguageServer` com seus 
   "totvsLanguageServer.editor.signatureHelp": true,
   "totvsLanguageServer.editor.codeLens": true,
   "totvsLanguageServer.editor.linter.behavior": "enableOnlyOpenFiles",
-  "totvsLanguageServer.editor.linter.includes": "",
-  "totvsLanguageServer.editor.index.cache": "off",
-  "totvsLanguageServer.formatter.provider": "extension",
+  "totvsLanguageServer.editor.index.cache": "onMemory",
+  "totvsLanguageServer.formatter.provider": "ls",
+  "totvsLanguageServer.mcp.enable": true,
+  "totvsLanguageServer.mcp.log": "message",
+  "totvsLanguageServer.mcp.logFile": "",
   "totvsLanguageServer.filesystem.encoding": "cp1252",
   "totvsLanguageServer.workspaceServerConfig": false,
   "totvsLanguageServer.usageInfoConfig": false

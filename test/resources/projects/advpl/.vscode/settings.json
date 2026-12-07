@@ -8,7 +8,6 @@
         "--log-file=totvsls.log",
         "--verbose",
         "--wait-for-attach=30",
-        "--wait-for-attach=90",
         "--debug-ls",
         "--trace-compile",
         "--log-file-append=totvsls2.log"
@@ -18,27 +17,57 @@
     "totvsLanguageServer.editor.autocomplete": "Off",
     "totvsLanguageServer.workspaceServerConfig": false,
     "totvsLanguageServer.editor.codeLens": false,
-    "totvsLanguageServer.editor.index.cache": "onMemory",
-    "totvsLanguageServer.compilation.generatePpoFile": false,
-    "totvsLanguageServer.editor.hover": "off",
     "editor.formatOnSave": false,
     "editor.formatOnPaste": false,
-    "advpl.formatter": {
-        "_maxConsecutiveBlankLines": 1,
-        "_alignAssignments": true,
-        "_maxLineLength": 90,
-        "commentReflow": true,
-        "keywordsCase": "upperCamel",
-        "_stringStyle": "single-quotes",
-        "_trimTrailingWhitespace": false,
-        "wrapArguments": false,
-        "wrapParameters": false,
-        "operatorSpacing": true,
-        "preserveSingleLineBlocks": true
+    "editor.formatOnType": false,
+    "editor.folding": true,
+    "editor.foldingStrategy": "auto",
+    "[advpl]": {
+        "files.encoding": "windows1252",
+        "files.insertFinalNewline": true,
+        "files.eol": "\r\n",
+        "editor.formatOnSaveMode": "file",
+        "editor.semanticHighlighting.enabled": true,
+        "editor.foldingStrategy": "auto",
+        "editor.folding": true
     },
-    "totvsLanguageServer.editor.signatureHelp": false,
+    "advpl.formatter": {
+        "maxConsecutiveBlankLines": 0,
+        "maxLineLength": 90,
+        "wrapParameters": false,
+        "wrapArguments": false,
+        "keywordsCase": "ignore",
+        "stringStyle": "ignore",
+        "operatorSpacing": false,
+        "spaceAfterComma": false,
+        "spaceInsideParentheses": false,
+        "convertSemiGraphicsToChar": false,
+        "alignAssignments": false,
+        "normalizeCalls": false,
+        "preserveSingleLineBlocks": false,
+        "trimFinalNewlines": true,
+        "blankLinesBetweenTopLevelDeclarations": 1,
+        "commentReflow": true,
+        "trimTrailingWhitespace": true
+    },
+    "totvsLanguageServer.editor.signatureHelp": true,
     "editor.codeLens": true,
     "totvsLanguageServer.formatter.provider": "ls",
+    "totvsLanguageServer.editor.linter.behavior": "enableOnlyOpenFiles",
+    "totvsLanguageServer.editor.index.cache": "onDisk",
     "editor.signatureHelp.enabled": true,
-    "totvsLanguageServer.editor.codeActions": false
+    "totvsLanguageServer.editor.codeActions": false,
+    "totvsLanguageServer.mcp.enable": true,
+    "totvsLanguageServer.mcp.log": "verbose",
+    "totvsLanguageServer.mcp.logFile": "mcp.log",
+    "_files.exclude": {
+        "**/.tds": true
+    },
+    "search.exclude": {
+        "**/.tds": true
+    },
+    "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+    "chat.instructionsFilesLocations": {
+        ".github/instructions": true
+    }
 }

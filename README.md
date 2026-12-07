@@ -1,5 +1,4 @@
-
-# TOTVS Developer Studio para VSCode
+# TOTVS Developer Studio para VS Code/Kiro
 
 <!--[![GitHub stars](https://img.shields.io/github/stars/totvs/tds-vscode?style=plastic)](https://github.com/totvs/tds-vscode/stargazers)
 ![GitHub top language](https://img.shields.io/github/languages/top/totvs/tds-vscode)
@@ -12,7 +11,7 @@
 [![GitHub forks](https://img.shields.io/github/forks/totvs/tds-vscode?style=plastic)](https://github.com/totvs/tds-vscode/network)
 <!-- markdownlint-disable -->
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-16-orange.svg)](#contributors-)
+[![All Contributors](https://img.shields.io/badge/all_contributors-16-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 <!-- markdownlint-enabled -->
 <!-- prettier-ignore-end -->
@@ -24,9 +23,18 @@
 ![Rating](https://img.shields.io/visual-studio-marketplace/stars/TOTVS.tds-vscode)
 ![Visual Studio Marketplace Last Updated](https://img.shields.io/visual-studio-marketplace/last-updated/TOTVS.tds-vscode) -->
 
-A extensão do **TOTVS Developer Studio for VS Code** disponibiliza uma suíte de desenvolvimento para o ecossistema **Protheus/Logix**.
+> Extensão homologada para:
+>
+> - **VS Code**, a partir da versão `1.107.1`
+> - **Kiro**, a partir da versão `1.5.37`
 
-Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP (_Debug Adapter Protocol_), ambos amplamente utilizados e extensíveis à outras _IDEs_ de mercado, como Atom, Visual Studio, Eclipse, Eclipse Theia, Vim e Emacs.
+**Usuários do KIRO.**
+
+> Prefira instalar a extensão [TDS-Kiro](https://open-vsx.org/extension/TOTVS/tds-kiro).
+
+A extensão do **TOTVS Developer Studio for VS Code/Kiro** disponibiliza uma suíte de desenvolvimento para o ecossistema **Protheus/Logix**.
+
+A extensão utiliza os protocolos de comunicação LSP (_Language Server Protocol_) e DAP (_Debug Adapter Protocol_), ambos amplamente utilizados e extensíveis a outras _IDEs_ de mercado, como Atom, Visual Studio, Eclipse, Eclipse Theia, Vim e Emacs.
 
 > Lista de IDEs com suporte ao [LSP](https://microsoft.github.io/language-server-protocol/implementors/tools) e ao [DAP](https://microsoft.github.io/debug-adapter-protocol/implementors/tools).
 
@@ -37,6 +45,7 @@ Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP
 - Sintaxe destacada
 - Comunicação baseada nos protocolos LSP/DAP
 - [Linter](docs/linter.md) para análise de código estático
+- [Correção rápida](docs/fix.md) (_quick fixes_) para problemas apontados pelo _Linter_
 - [Console](docs/console.md) informativo e notificações
 - [Edição](docs/edition.md), [Formatação](docs/formatter/format_config.md) e [Navegação](docs/dss.md) de arquivos fontes (AdvPL, TLPP, 4GL e variantes)
 - [Compilação](docs/compilation.md) de fontes, pastas e da área de trabalho
@@ -47,11 +56,12 @@ Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP
 - [Inspeção](docs/rpo-inspector.md) do _RPO_
 - [Geração de cliente de serviço web](docs/ws-client-generation.md) (_Web Service_)
 - [Monitoramento](docs/monitor.md) de servidores
-- [RPO Seguro](docs/rpo.md#Token_de_RPO)
-- [TDS-Cli](https://github.com/totvs/tds-ls/blob/master/TDS-CLi.md) compilação por linha de comando. Da mesma forma que o Eclipse, essa extensão do VSCode possui uma ferramenta de compilação em linha de comando.
+- [RPO Seguro](docs/rpo.md#token-de-rpo)
+- [TDS-Cli](https://github.com/totvs/tds-ls/blob/master/TDS-CLi.md) compilação por linha de comando. Da mesma forma que o Eclipse, essa extensão do **VS Code/Kiro** possui uma ferramenta de compilação em linha de comando.
 - [Navegação em código](docs/dss.md)
 - [Configurações](docs/configuration.md) da extensão (chaves `totvsLanguageServer`)
 - [API](docs/api.md)
+- [TOTVS MCP](docs/mcp.md)
 
 ## SOBRE O USO DE CHAVES E TOKENS DE COMPILAÇÃO
 
@@ -61,34 +71,35 @@ As chaves de compilação ou _tokens_ de compilação empregados na construção
 
 ## Interoperabilidade entre sistemas operacionais
 
-Para melhor interoperabilidade do ecosistema **Protheus** (áreas de trabalho, _smartClient_, _appServer_ e demais componentes) entre os sistemas operacionais suportados pelo **TDS-VSCode** e seus componentes, recomenda-se **veementemente** que pastas e arquivos não contenham caracteres especiais e/ou acentuados e sempre em mínusculas.
+Para melhor interoperabilidade do ecossistema **Protheus** (áreas de trabalho, _smartClient_, _appServer_ e demais componentes) entre os sistemas operacionais suportados pelo **TDS-VSCode** e seus componentes, recomenda-se **veementemente** que pastas e arquivos não contenham caracteres especiais e/ou acentuados e sempre em minúsculas.
 
 > Leia [Convenção para nomenclatura de _File System_ em ambiente _Linux_](https://tdn.totvs.com/x/h8BICw).
 
 ## Guia rápido
 
-> O **VS Code** pode apresentar problemas em suas funcionalidades em sistemas operacionais da linha **Windows Server**.
-> Veja os requisitos para uso do **VS Code** em [Requirements](https://code.visualstudio.com/docs/supporting/requirements).
+> O **VS Code/Kiro** pode apresentar problemas em suas funcionalidades em sistemas operacionais da linha **Windows Server**.
+> Veja os requisitos para uso do **VS Code/Kiro** em [Requirements](https://code.visualstudio.com/docs/supporting/requirements).
 
-> **Nunca usei o VS Code**: Recomendamos a leitura de:
+> **Nunca usei o VS Code/Kiro**: Recomendamos a leitura de:
+>
 > - [User Interface](https://code.visualstudio.com/docs/getstarted/userinterface)
 > - [Multi-root Workspaces](https://code.visualstudio.com/docs/editor/multi-root-workspaces)
 > - [Settings](https://code.visualstudio.com/docs/getstarted/settings)
 > - [Basic Edition](https://code.visualstudio.com/docs/editor/codebasics)
 > - [Marketplace](https://code.visualstudio.com/docs/editor/extension-gallery)
 
-Ao iniciar o **VS Code** com a extensão **TDS-VSCode** instalada, abra (ou crie) a pasta principal que contém (ou conterá) seus arquivos fontes e de recursos. Essa pasta é denominada genericamente de `projeto`.
+Ao iniciar o **VS Code/Kiro** com a extensão **TDS-VSCode** instalada, abra (ou crie) a pasta principal que contém (ou conterá) seus arquivos fontes e de recursos. Essa pasta é denominada genericamente de `projeto`.
 
 No primeiro uso da extensão em um projeto, lhe será apresentada as [Boas Vindas](docs/welcome.md) com configurações mínimas necessárias. Faça-as.
 
 - Acione o ícone da `TOTVS` na barra de atividades
-- Registre o servidor de trabalho na visão (Servidores)[docs/servers.md], acionando a ação `+`
-- (Conecte-se)[docs/servers.md] ao servidor recém registrado
+- Registre o servidor de trabalho na visão [Servidores](docs/servers.md), acionando a ação `+`
+- [Conecte-se](docs/servers.md) ao servidor recém registrado
 - Após a conexão, acione na barra de atividades o ícone do `Explorer`
 - Abra (ou crie) o arquivo para edição e faça o desenvolvimento necessário
-- (Compile)[docs/compilation.md] acionando o atalho `ctrl+F9` ou o menu de contexto sobre o arquivo ou recurso
+- [Compile](docs/compilation.md) acionando o atalho `ctrl+F9` ou o menu de contexto sobre o arquivo ou recurso
 - Corrija eventuais erros de compilação apresentados na visão `Problems`
-- (Execute/depure)[docs/debugging.md] o `Smartclient` configurado na página de `Boas vindas` ou direto no arquivo `.vscode\launch.json`
+- [Execute/depure](docs/debugger.md) o `Smartclient` configurado na página de `Boas vindas` ou direto no arquivo `.vscode\launch.json`
 
 > Para detalhes dos processos, acesse as ligações (_links_).\
 > A visualização ou não das `Boas Vindas` pode ser efetuada em `File | Preferences | Settings | Extensions | TOTVS | Welcome Page`.
@@ -101,13 +112,13 @@ No primeiro uso da extensão em um projeto, lhe será apresentada as [Boas Vinda
 
 ### Acentuação e caracteres especiais nos códigos fontes
 
-Tivemos notificações de problemas de _encode_ abrindo fontes antes salvos no *TDS*, isso ocorre porque o _encode_ original do VSCode é UTF8 e o do **TDS-VSCode** é outro.
+Tivemos notificações de problemas de _encode_ abrindo fontes antes salvos no _TDS_, isso ocorre porque o _encode_ original do **VS Code/Kiro** é UTF8 e o do **TDS-VSCode** é outro.
 Para garantir a compilação é necessário compatibilizar o _encode_ da seguinte maneira:
 
 - No estado original o fonte será mostrado desta maneira:<br/>
   ![Encoding 1](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding1.png)
-- **Antes de editar/salvar qualquer fonte no VS-Code** entre nas configurações (`Ctrl + ,`).
-- No campo de busca digite `_encode_` e selecione `Windows1252` ou `Windows1251`, se utilizar alfabeto cirílico.
+- **Antes de editar/salvar qualquer fonte no VS Code/Kiro** entre nas configurações (`Ctrl + ,`).
+- No campo de busca digite `encoding` e selecione `Windows1252` ou `Windows1251`, se utilizar alfabeto cirílico.
 - Abra o fonte com o novo _encode_ (reforçando que NÃO DEVE tê-lo salvo antes em UTF8)<br/>
   ![Encoding 3](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding3.png)
 - Compile e/ou recompile o fonte e execute-o.<br/>
@@ -115,27 +126,19 @@ Para garantir a compilação é necessário compatibilizar o _encode_ da seguint
 
 Por padrão, o _TDS-VSCode_ já vem configurado para usar o _encode_ `Windows1252 (cp1252)`.
 
-### Desenvolvimento Colaborativo
+## Extensões úteis
 
-- Se deseja contribuir com o desenvolvimento do plugin, acesse [Git Hub TDS-VSCODE](https://github.com/totvs/tds-vscode), faça seu commit que iremos analisar!
-
-## Extensões recomendadas
-
-- [Numbered Bookmarks](https://marketplace.visualstudio.com/items?itemName=alefragnani.numbered-boomarks)
+- [Numbered Bookmarks](https://marketplace.visualstudio.com/items?itemName=alefragnani.numbered-bookmarks)
 
   Permite uso de _bookmarks_ no estilo Delphi numerados de 1 a 9.
 
-  ![Toggle](https://github.com/alefragnani/vscode-numbered-bookmarks/raw/master/images/numbered-bookmarks-toggle.png)
-
 - [Protheus.DOC](https://github.com/totvs/tds-vscode)
 
-  Suporte aos recursos e snippets de documentação TOTVS ProtheusDoc para VsCode.
-
-  ![Protheus.DOC](https://github.com/totvs/tds-vscode/raw/master/images/Example3.gif)
+  Suporte aos recursos e snippets de documentação TOTVS ProtheusDoc para VS Code.
 
 ## Extensões com incompatibilidade
 
-As extensões abaixo não devem ser utilizadas junto com o _TDS-VS-Code_ porque podem causar mal funcionamento.
+As extensões abaixo não devem ser utilizadas junto com o _TDS-VSCode_ porque podem causar mal funcionamento.
 
 - [4gl Outline Dxc](https://www.vsixhub.com/vsix/14295/)
 - [advpl-vscode](https://github.com/totvs/advpl-vscode)
@@ -161,10 +164,9 @@ Alguns problemas conhecidos e como resolvê-los.
 
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
-| Ocorrência                                        | Solução                   |
-| ----------------------- | ----------------------- |
-| *Aplicação de pacotes de atualização (_patches_)* | |
-Servidores `Lobo Guara`, versão igual ou anterior a `19.3.0.5`, podem apresentar mensagem de erro no processo de validação e mesmo assim aplicá-lo. | Atualizar o servidor para a versão mais recente. |
+| Ocorrência | Solução |
+| --- | --- |
+| *Aplicação de pacotes de atualização (_patches_)*: servidores `Lobo Guara`, versão igual ou anterior a `19.3.0.5`, podem apresentar mensagem de erro no processo de validação e mesmo assim aplicá-lo. | Atualizar o servidor para a versão mais recente. |
 <!-- markdownlint-enable -->
 <!-- prettier-ignore-end -->
 
@@ -172,12 +174,12 @@ Se não conseguir resolvê-los, abra um [chamado](https://github.com/totvs/tds-v
 
 ## Melhorias
 
-Se você sentiu a falta de alguma funcionalidade deixe sua idéia [registrada](https://github.com/totvs/tds-vscode/issues/new?assignees=&labels=&template=feature_request.md&title=).
+Se você sentiu a falta de alguma funcionalidade deixe sua ideia [registrada](https://github.com/totvs/tds-vscode/issues/new?assignees=&labels=&template=feature_request.md&title=).
 Ou se preferir colabore conosco e faça você mesmo. Veja como colaborar a seguir.
 
 ## Desenvolvimento Colaborativo
 
-Para contribuir com o desenvolvimento da extensão, acesse [Git Hub TDS-VSCODE](https://github.com/totvs/tds-vscode), faça um _fork_ do projeto, crie um chamado "_Pull Request_" que iremos analisar!
+Para contribuir com o desenvolvimento da extensão, acesse [GitHub TDS-VSCode](https://github.com/totvs/tds-vscode), faça um _fork_ do projeto, crie um chamado "_Pull Request_" que iremos analisar!
 
 > [TOTVS - TDS-VSCode - Desenvolvimento colaborativo](https://www.youtube.com/watch?v=IGWh5ejxhHU)<br/>
 
@@ -195,28 +197,30 @@ Para contribuir com o desenvolvimento da extensão, acesse [Git Hub TDS-VSCODE](
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
 <table>
-  <tr>
-    <td align="center"><a href="https://github.com/brodao2"><img src="https://avatars0.githubusercontent.com/u/949914?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Alan Cândido</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=brodao2" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=brodao2" title="Documentation">📖</a></td>
-    <td align="center"><a href="https://github.com/lwtnb-wrk"><img src="https://avatars1.githubusercontent.com/u/49563478?v=4?s=50" width="50px;" alt=""/><br /><sub><b>lwtnb-wrk</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=lwtnb-wrk" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=lwtnb-wrk" title="Documentation">📖</a></td>
-    <td align="center"><a href="https://github.com/DanielYampolschi"><img src="https://avatars1.githubusercontent.com/u/10711513?v=4?s=50" width="50px;" alt=""/><br /><sub><b>DanielYampolschi</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=DanielYampolschi" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=DanielYampolschi" title="Documentation">📖</a></td>
-    <td align="center"><a href="https://github.com/matheus-sales"><img src="https://avatars2.githubusercontent.com/u/11618741?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Matheus Sales</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=matheus-sales" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=matheus-sales" title="Documentation">📖</a></td>
-    <td align="center"><a href="http://youtube.com/user/MansanoRicardo"><img src="https://avatars1.githubusercontent.com/u/33813921?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Mansano</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=ricardomansano" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=ricardomansano" title="Documentation">📖</a></td>
-    <td align="center"><a href="https://github.com/acacioegas"><img src="https://avatars0.githubusercontent.com/u/369099?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Acacio Egas</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=acacioegas" title="Code">💻</a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/danielbolognani"><img src="https://avatars1.githubusercontent.com/u/25229827?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Daniel Otto Bolognani</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=danielbolognani" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/leowww"><img src="https://avatars0.githubusercontent.com/u/4183539?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Leo Watanabe</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=leowww" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=leowww" title="Documentation">📖</a></td>
-    <td align="center"><a href="https://github.com/rogeriorc"><img src="https://avatars1.githubusercontent.com/u/2599798?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Rogério Ribeiro da Cruz</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=rogeriorc" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/robsonwilliam"><img src="https://avatars3.githubusercontent.com/u/11349311?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Robson William</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=robsonwilliam" title="Tests">⚠️</a></td>
-    <td align="center"><a href="https://github.com/caiadofelipe"><img src="https://avatars3.githubusercontent.com/u/49681823?v=4?s=50" width="50px;" alt=""/><br /><sub><b>FELIPE CAIADO ALMEIDA</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/issues?q=author%3Acaiadofelipe" title="Bug reports">🐛</a></td>
-    <td align="center"><a href="https://github.com/isaquerochak"><img src="https://avatars0.githubusercontent.com/u/19375217?v=4?s=50" width="50px;" alt=""/><br /><sub><b>isaquerochak</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/issues?q=author%3Aisaquerochak" title="Bug reports">🐛</a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/rodrigopg"><img src="https://avatars0.githubusercontent.com/u/5282959?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Rodrigo Gonçalves</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/issues?q=author%3Arodrigopg" title="Bug reports">🐛</a></td>
-    <td align="center"><a href="https://www.linkedin.com/in/ramorais/"><img src="https://avatars0.githubusercontent.com/u/9218184?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Rogério A. Morais</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=ramorais" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/alexmmartins"><img src="https://avatars0.githubusercontent.com/u/24897997?v=4?s=50" width="50px;" alt=""/><br /><sub><b>alexmmartins</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=alexmmartins" title="Documentation">📖</a></td>
-    <td align="center"><a href="https://github.com/bigois"><img src="https://avatars2.githubusercontent.com/u/22408258?v=4?s=50" width="50px;" alt=""/><br /><sub><b>Guilherme Bigois</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=bigois" title="Documentation">📖</a></td>
-  </tr>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/brodao2"><img src="https://avatars0.githubusercontent.com/u/949914?v=4?s=50" width="50px;" alt="Alan Cândido"/><br /><sub><b>Alan Cândido</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=brodao2" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=brodao2" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/lwtnb-wrk"><img src="https://avatars1.githubusercontent.com/u/49563478?v=4?s=50" width="50px;" alt="lwtnb-wrk"/><br /><sub><b>lwtnb-wrk</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=lwtnb-wrk" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=lwtnb-wrk" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/DanielYampolschi"><img src="https://avatars1.githubusercontent.com/u/10711513?v=4?s=50" width="50px;" alt="DanielYampolschi"/><br /><sub><b>DanielYampolschi</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=DanielYampolschi" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=DanielYampolschi" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/matheus-sales"><img src="https://avatars2.githubusercontent.com/u/11618741?v=4?s=50" width="50px;" alt="Matheus Sales"/><br /><sub><b>Matheus Sales</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=matheus-sales" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=matheus-sales" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="http://youtube.com/user/MansanoRicardo"><img src="https://avatars1.githubusercontent.com/u/33813921?v=4?s=50" width="50px;" alt="Mansano"/><br /><sub><b>Mansano</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=ricardomansano" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=ricardomansano" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/acacioegas"><img src="https://avatars0.githubusercontent.com/u/369099?v=4?s=50" width="50px;" alt="Acacio Egas"/><br /><sub><b>Acacio Egas</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=acacioegas" title="Code">💻</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/danielbolognani"><img src="https://avatars1.githubusercontent.com/u/25229827?v=4?s=50" width="50px;" alt="Daniel Otto Bolognani"/><br /><sub><b>Daniel Otto Bolognani</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=danielbolognani" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/leowww"><img src="https://avatars0.githubusercontent.com/u/4183539?v=4?s=50" width="50px;" alt="Leo Watanabe"/><br /><sub><b>Leo Watanabe</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=leowww" title="Code">💻</a> <a href="https://github.com/totvs/tds-vscode/commits?author=leowww" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/rogeriorc"><img src="https://avatars1.githubusercontent.com/u/2599798?v=4?s=50" width="50px;" alt="Rogério Ribeiro da Cruz"/><br /><sub><b>Rogério Ribeiro da Cruz</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=rogeriorc" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/robsonwilliam"><img src="https://avatars3.githubusercontent.com/u/11349311?v=4?s=50" width="50px;" alt="Robson William"/><br /><sub><b>Robson William</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=robsonwilliam" title="Tests">⚠️</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/caiadofelipe"><img src="https://avatars3.githubusercontent.com/u/49681823?v=4?s=50" width="50px;" alt="FELIPE CAIADO ALMEIDA"/><br /><sub><b>FELIPE CAIADO ALMEIDA</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/issues?q=author%3Acaiadofelipe" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/isaquerochak"><img src="https://avatars0.githubusercontent.com/u/19375217?v=4?s=50" width="50px;" alt="isaquerochak"/><br /><sub><b>isaquerochak</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/issues?q=author%3Aisaquerochak" title="Bug reports">🐛</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/rodrigopg"><img src="https://avatars0.githubusercontent.com/u/5282959?v=4?s=50" width="50px;" alt="Rodrigo Gonçalves"/><br /><sub><b>Rodrigo Gonçalves</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/issues?q=author%3Arodrigopg" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://www.linkedin.com/in/ramorais/"><img src="https://avatars0.githubusercontent.com/u/9218184?v=4?s=50" width="50px;" alt="Rogério A. Morais"/><br /><sub><b>Rogério A. Morais</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=ramorais" title="Code">💻</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/alexmmartins"><img src="https://avatars0.githubusercontent.com/u/24897997?v=4?s=50" width="50px;" alt="alexmmartins"/><br /><sub><b>alexmmartins</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=alexmmartins" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="16.66%"><a href="https://github.com/guilhermebigois"><img src="https://avatars2.githubusercontent.com/u/22408258?v=4?s=50" width="50px;" alt="Guilherme Bigois"/><br /><sub><b>Guilherme Bigois</b></sub></a><br /><a href="https://github.com/totvs/tds-vscode/commits?author=guilhermebigois" title="Documentation">📖</a></td>
+    </tr>
+  </tbody>
 </table>
 
 <!-- markdownlint-restore -->

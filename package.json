@@ -1,8 +1,8 @@
 {
   "name": "tds-vscode",
-  "displayName": "TOTVS Developer Studio for VSCode (AdvPL, TLPP e 4GL)",
+  "displayName": "%tds.package.displayName%",
   "description": "%tds.package.description%",
-  "version": "2.1.7",
+  "version": "2.2.0",
   "publisher": "TOTVS",
   "preview": true,
   "author": {
@@ -39,7 +39,7 @@
     "url": "https://github.com/totvs/tds-vscode/issues"
   },
   "scripts": {
-    "clean2": "npx rimraf out node_modukes",
+    "clean2": "npx rimraf out node_modules",
     "clean": "gulp clean",
     "clean-logs": "npx rimraf ./**/*.log ./**/*.dmp --verbose",
     "compile": "npm-run-all compile:*",
@@ -72,7 +72,7 @@
     "l10n:format": "prettier --write \"./l10n/*.json\"",
     "l10n": "npm-run-all l10n:export l10n:format",
     "---RELEASE---": "",
-    "release": "npx -y standard-version --skip.changelog --release-as 2.1.0",
+    "release": "npx -y standard-version --skip.changelog --release-as 3.0.0",
     "tag": "git push --follow-tags origin dev2",
     "package": "gulp package",
     "package-prerelease": "gulp package-prerelease",
@@ -82,6 +82,11 @@
     "---MISC---": "",
     "all-contributors:generate": "all-contributors generate",
     "all-contributors:check": "all-contributors check"
+  },
+  "allowScripts": {
+    "keytar": true,
+    "esbuild": true,
+    "@vscode/vsce-sign": true
   },
   "dependencies": {
     "@material-ui/core": "4.12.4",
@@ -95,6 +100,7 @@
     "@types/vscode": "^1.97.2",
     "@vscode/debugadapter": "^1.51.1",
     "@vscode/l10n": "^0.0.16",
+    "zod": "4.6.2",
     "@vscode/webview-ui-toolkit": "^1.2.1",
     "cheerio": "1.0.0-rc.10",
     "core-js": "^3.25.2",
@@ -164,91 +170,13 @@
   "l10n": "./l10n",
   "activationEvents": [
     "workspaceContains:**/*.pr[wgx]",
-    "workspaceContains:**/*.tlpp",
-    "onLanguageModelTool:tds-lm-tools",
-    "onChatParticipant:tds-vscode.tools"
+    "workspaceContains:**/*.tlpp"
   ],
   "contributes": {
-    "languageModelTools": [
+    "mcpServerDefinitionProviders": [
       {
-        "name": "tds-lm-tools",
-        "toolReferenceName": "tds",
-        "displayName": "TDS Tools",
-        "icon": "icons/totvs24x24.png",
-        "modelDescription": "Triggers compilation, patch validation/application, and help commands.",
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "command": {
-              "type": "string",
-              "enum": [
-                "compiler",
-                "syntax-only",
-                "validate-patch",
-                "apply-patch",
-                "help"
-              ],
-              "description": "Tool command to execute."
-            },
-            "target": {
-              "type": "string",
-              "description": "Target alias/path for compile commands or patch file path for patch commands."
-            },
-            "flags": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "pattern": "^(syntaxOnly=(true|false)|applyOld=(true|false)|only=(all|error|warning)|max=\\d+|source=.+|sort=(none|file|severity)|format=(markdown|json))$"
-              },
-              "description": "Text flags for command options and diagnostic output.",
-              "examples": [
-                "syntaxOnly=true",
-                "applyOld=true",
-                "only=all",
-                "only=error",
-                "only=warning",
-                "max=20",
-                "source=advpl",
-                "sort=none",
-                "sort=file",
-                "sort=severity",
-                "format=markdown",
-                "format=json"
-              ]
-            }
-          }
-        }
-      }
-    ],
-    "chatParticipants": [
-      {
-        "id": "tds-vscode.tools",
-        "name": "tds",
-        "fullName": "TDS-VSCode Tools",
-        "description": "TDS-VSCode tools for use in chatbots.",
-        "isSticky": true,
-        "commands": [
-          {
-            "name": "compiler",
-            "description": "Compiles the current or informed context."
-          },
-          {
-            "name": "syntax-only",
-            "description": "Checks the syntax of the current or informed context."
-          },
-          {
-            "name": "validate-patch",
-            "description": "Validates a patch file (.ptm, .zip, .upd) against the RPO of the current server."
-          },
-          {
-            "name": "apply-patch",
-            "description": "Applies a patch file (.ptm, .zip, .upd) to the RPO of the current server."
-          },
-          {
-            "name": "help",
-            "description": "Provides help information for the TDS-VSCode tools."
-          }
-        ]
+        "id": "tds-vscode.mcp",
+        "label": "TOTVS MCP"
       }
     ],
     "iconThemes": [
@@ -267,7 +195,7 @@
     "customEditors": [
       {
         "viewType": "tds.patchView",
-        "displayName": "Patch file",
+        "displayName": "%tds.package.customEditor.patch%",
         "selector": [
           {
             "filenamePattern": "*.ptm"
@@ -278,7 +206,7 @@
     "colors": [
       {
         "id": "terminal.ansiBlack",
-        "description": "Cor de texto apresentado no console de depuração.",
+        "description": "%tds.package.colors.debugConsole.text%",
         "defaults": {
           "dark": "#CCCCCC",
           "light": "#555555",
@@ -287,7 +215,7 @@
       },
       {
         "id": "terminal.ansiGreen",
-        "description": "Cor da identificação do nível de mensagem 'Informação'.",
+        "description": "%tds.package.colors.debugConsole.info%",
         "defaults": {
           "dark": "#5aa85a",
           "light": "#5aa85a",
@@ -296,7 +224,7 @@
       },
       {
         "id": "terminal.ansiYellow",
-        "description": "Cor da identificação do nível de mensagem 'Aviso'.",
+        "description": "%tds.package.colors.debugConsole.warning%",
         "defaults": {
           "dark": "#d8d53c",
           "light": "#d8d53c",
@@ -305,7 +233,7 @@
       },
       {
         "id": "terminal.ansiRed",
-        "description": "Cor da identificação do nível de mensagem 'Erro'.",
+        "description": "%tds.package.colors.debugConsole.error%",
         "defaults": {
           "dark": "#eb1313",
           "light": "#eb1313",
@@ -314,7 +242,7 @@
       },
       {
         "id": "terminal.ansiCyan",
-        "description": "Cor da identificação da hora do evento.",
+        "description": "%tds.package.colors.debugConsole.time%",
         "defaults": {
           "dark": "#11c9cf",
           "light": "#11c9cf",
@@ -496,6 +424,32 @@
       "type": "object",
       "title": "TOTVS",
       "properties": {
+        "totvsLanguageServer.mcp.enable": {
+          "scope": "window",
+          "type": "boolean",
+          "default": true,
+          "tags": ["experimental"],
+          "description": "%tds.package.mcp.enable%"
+        },
+        "totvsLanguageServer.mcp.log": {
+          "scope": "window",
+          "type": "string",
+          "enum": ["off", "message", "verbose", "debug"],
+          "enumDescriptions": [
+            "%tds.package.mcp.log.off%",
+            "%tds.package.mcp.log.message%",
+            "%tds.package.mcp.log.verbose%",
+            "%tds.package.mcp.log.debug%"
+          ],
+          "default": "message",
+          "description": "%tds.package.mcp.log%"
+        },
+        "totvsLanguageServer.mcp.logFile": {
+          "scope": "window",
+          "type": "string",
+          "default": "",
+          "description": "%tds.package.mcp.logFile%"
+        },
         "totvsLanguageServer.launch.args": {
           "type": "array",
           "default": [],
@@ -731,7 +685,7 @@
             "%tds.package.formatter.provider.ls%",
             "%tds.package.formatter.provider.extension%"
           ],
-          "default": "extension",
+          "default": "ls",
           "description": "%tds.package.formatter.provider%"
         },
         "totvsLanguageServer.workspaceServerConfig": {
@@ -753,9 +707,9 @@
             "disable"
           ],
           "enumDescriptions": [
-            "Applies to all files on the workspace.",
-            "Applies only to files being edited.",
-            "Disable the process."
+            "%tds.package.editor.linter.behavior.enable%",
+            "%tds.package.editor.linter.behavior.enableOnlyOpenFiles%",
+            "%tds.package.editor.linter.behavior.disable%"
           ],
           "default": "enableOnlyOpenFiles",
           "description": "%tds.package.editor.linter%"
@@ -764,7 +718,8 @@
           "scope": "window",
           "type": "string",
           "default": "",
-          "description": "(Don't edit. It can be overwritten.)"
+          "description": "",
+          "markdownDeprecationMessage": "%tds.package.dontEdit%"
         },
         "totvsLanguageServer.editor.index.cache": {
           "scope": "window",
@@ -794,14 +749,14 @@
         },
         "4gl.formatter": {
           "type": "object",
-          "description": "Formatação 4GL",
+          "description": "%tds.package.formatter.4gl%",
           "properties": {
             "maxConsecutiveBlankLines": {
               "type": "number",
               "default": 0,
               "minimum": 0,
               "maximum": 5,
-              "description": "Máximo de linhas em branco em sequência. Valores aceitos: de 0 (ignora) a 5."
+              "description": "%tds.package.formatter.maxConsecutiveBlankLines%"
             },
             "maxLineLength": {
               "type": "number",
@@ -809,14 +764,14 @@
               "oneOf": [
                 {
                   "const": 0,
-                  "description": "0 ignora o limite de largura de linha."
+                  "description": "%tds.package.formatter.maxLineLength.zero%"
                 },
                 {
                   "minimum": 30,
                   "maximum": 120
                 }
               ],
-              "description": "Largura máxima de linha para aplicar quebra automática. Valores aceitos: 0 (ignorar) ou de 30 a 120."
+              "description": "%tds.package.formatter.maxLineLength%"
             },
             "wrapParameters": {
               "type": [
@@ -829,7 +784,7 @@
                 false
               ],
               "default": false,
-              "description": "Controla quebra de linha de parâmetros."
+              "description": "%tds.package.formatter.wrapParameters%"
             },
             "wrapArguments": {
               "type": [
@@ -842,7 +797,7 @@
                 false
               ],
               "default": false,
-              "description": "Controla quebra de linha de argumentos."
+              "description": "%tds.package.formatter.wrapArguments%"
             },
             "keywordsCase": {
               "type": "string",
@@ -853,13 +808,13 @@
                 "ignore"
               ],
               "enumDescriptions": [
-                "Em maiúsculas",
-                "Em minúsculas",
-                "Em maiúsculas a primeira letra, demais em minúsculas",
-                "Manter original"
+                "%tds.package.formatter.case.upper%",
+                "%tds.package.formatter.case.lower%",
+                "%tds.package.formatter.case.capitalize%",
+                "%tds.package.formatter.keepOriginal%"
               ],
               "default": "upper",
-              "description": "Coloca as palavras chaves da linguagem na caixa indicada"
+              "description": "%tds.package.formatter.keywordsCase%"
             },
             "stringStyle": {
               "type": "string",
@@ -869,80 +824,80 @@
                 "ignore"
               ],
               "enumDescriptions": [
-                "Aspas duplas",
-                "Aspas Simples",
-                "Manter original"
+                "%tds.package.formatter.quotes.double%",
+                "%tds.package.formatter.quotes.single%",
+                "%tds.package.formatter.keepOriginal%"
               ],
               "default": "ignore",
-              "description": "Indica como as _strings_ devem ser informadas."
+              "description": "%tds.package.formatter.stringStyle%"
             },
             "operatorSpacing": {
               "type": "boolean",
               "default": false,
-              "description": "Normaliza espaçamento em operadores."
+              "description": "%tds.package.formatter.operatorSpacing%"
             },
             "spaceAfterComma": {
               "type": "boolean",
               "default": false,
-              "description": "Garante espaço após vírgulas."
+              "description": "%tds.package.formatter.spaceAfterComma%"
             },
             "spaceInsideParentheses": {
               "type": "boolean",
               "default": false,
-              "description": "Controla espaços dentro de parênteses."
+              "description": "%tds.package.formatter.spaceInsideParentheses%"
             },
             "convertSemiGraphicsToChar": {
               "type": "boolean",
               "default": false,
-              "description": "Converte caracteres semi-gráficos (CP437) em caracteres ASCII equivalentes durante a formatação."
+              "description": "%tds.package.formatter.convertSemiGraphicsToChar%"
             },
             "alignAssignments": {
               "type": "boolean",
               "default": false,
-              "description": "Alinha operadores de atribuição em blocos."
+              "description": "%tds.package.formatter.alignAssignments%"
             },
             "normalizeCalls": {
               "type": "boolean",
               "default": false,
-              "description": "Normaliza chamadas removendo espaço entre identificador e parêntese de abertura."
+              "description": "%tds.package.formatter.normalizeCalls%"
             },
             "preserveSingleLineBlocks": {
               "type": "boolean",
               "default": false,
-              "description": "Preserva blocos de uma única linha."
+              "description": "%tds.package.formatter.preserveSingleLineBlocks%"
             },
             "trimFinalNewlines": {
               "type": "boolean",
               "default": true,
-              "description": "Remove linhas em branco no final do arquivo."
+              "description": "%tds.package.formatter.trimFinalNewlines%"
             },
             "blankLinesBetweenTopLevelDeclarations": {
               "type": "number",
               "default": 1,
-              "description": "Quantidade de linhas em branco entre declarações de topo."
+              "description": "%tds.package.formatter.blankLinesBetweenTopLevelDeclarations%"
             },
             "commentReflow": {
               "type": "boolean",
               "default": false,
-              "description": "Permite reorganizar comentários longos."
+              "description": "%tds.package.formatter.commentReflow%"
             },
             "trimTrailingWhitespace": {
               "type": "boolean",
               "default": true,
-              "description": "Remove espaços em branco no final da linha."
+              "description": "%tds.package.formatter.trimTrailingWhitespace%"
             }
           }
         },
         "advpl.formatter": {
           "type": "object",
-          "description": "Formatação AdvPL",
+          "description": "%tds.package.formatter.advpl%",
           "properties": {
             "maxConsecutiveBlankLines": {
               "type": "number",
               "default": 0,
               "minimum": 0,
               "maximum": 5,
-              "description": "Máximo de linhas em branco em sequência. Valores aceitos: de 0 (ignora) a 5."
+              "description": "%tds.package.formatter.maxConsecutiveBlankLines%"
             },
             "maxLineLength": {
               "type": "number",
@@ -950,14 +905,14 @@
               "oneOf": [
                 {
                   "const": 0,
-                  "description": "0 ignora o limite de largura de linha."
+                  "description": "%tds.package.formatter.maxLineLength.zero%"
                 },
                 {
                   "minimum": 30,
                   "maximum": 120
                 }
               ],
-              "description": "Largura máxima de linha para aplicar quebra automática. Valores aceitos: 0 (ignorar) ou de 30 a 120."
+              "description": "%tds.package.formatter.maxLineLength%"
             },
             "wrapParameters": {
               "type": [
@@ -970,7 +925,7 @@
                 false
               ],
               "default": false,
-              "description": "Controla quebra de linha de parâmetros."
+              "description": "%tds.package.formatter.wrapParameters%"
             },
             "wrapArguments": {
               "type": [
@@ -983,7 +938,7 @@
                 false
               ],
               "default": false,
-              "description": "Controla quebra de linha de argumentos."
+              "description": "%tds.package.formatter.wrapArguments%"
             },
             "keywordsCase": {
               "type": "string",
@@ -994,13 +949,13 @@
                 "ignore"
               ],
               "enumDescriptions": [
-                "Em maiúsculas",
-                "Em minúsculas",
-                "Em maiúsculas a primeira letra, demais em minúsculas",
-                "Manter original"
+                "%tds.package.formatter.case.upper%",
+                "%tds.package.formatter.case.lower%",
+                "%tds.package.formatter.case.capitalize%",
+                "%tds.package.formatter.keepOriginal%"
               ],
               "default": "ignore",
-              "description": "Coloca as palavras chaves da linguagem na caixa indicada"
+              "description": "%tds.package.formatter.keywordsCase%"
             },
             "stringStyle": {
               "type": "string",
@@ -1010,73 +965,106 @@
                 "ignore"
               ],
               "enumDescriptions": [
-                "Aspas duplas",
-                "Aspas Simples",
-                "Manter original"
+                "%tds.package.formatter.quotes.double%",
+                "%tds.package.formatter.quotes.single%",
+                "%tds.package.formatter.keepOriginal%"
               ],
               "default": "ignore",
-              "description": "Indica como as _strings_ devem ser informadas."
+              "description": "%tds.package.formatter.stringStyle%"
             },
             "operatorSpacing": {
               "type": "boolean",
               "default": false,
-              "description": "Normaliza espaçamento em operadores."
+              "description": "%tds.package.formatter.operatorSpacing%"
             },
             "spaceAfterComma": {
               "type": "boolean",
               "default": false,
-              "description": "Garante espaço após vírgulas."
+              "description": "%tds.package.formatter.spaceAfterComma%"
             },
             "spaceInsideParentheses": {
               "type": "boolean",
               "default": false,
-              "description": "Controla espaços dentro de parênteses."
+              "description": "%tds.package.formatter.spaceInsideParentheses%"
             },
             "convertSemiGraphicsToChar": {
               "type": "boolean",
               "default": false,
-              "description": "Converte caracteres semi-gráficos (CP437) em caracteres ASCII equivalentes durante a formatação."
+              "description": "%tds.package.formatter.convertSemiGraphicsToChar%"
             },
             "alignAssignments": {
               "type": "boolean",
               "default": false,
-              "description": "Alinha operadores de atribuição em blocos."
+              "description": "%tds.package.formatter.alignAssignments%"
             },
             "normalizeCalls": {
               "type": "boolean",
               "default": false,
-              "description": "Normaliza chamadas removendo espaço entre identificador e parêntese de abertura."
+              "description": "%tds.package.formatter.normalizeCalls%"
             },
             "preserveSingleLineBlocks": {
               "type": "boolean",
               "default": false,
-              "description": "Preserva blocos de uma única linha."
+              "description": "%tds.package.formatter.preserveSingleLineBlocks%"
             },
             "trimFinalNewlines": {
               "type": "boolean",
               "default": true,
-              "description": "Remove linhas em branco no final do arquivo."
+              "description": "%tds.package.formatter.trimFinalNewlines%"
             },
             "blankLinesBetweenTopLevelDeclarations": {
               "type": "number",
               "default": 1,
-              "description": "Quantidade de linhas em branco entre declarações de topo."
+              "description": "%tds.package.formatter.blankLinesBetweenTopLevelDeclarations%"
             },
             "commentReflow": {
               "type": "boolean",
               "default": false,
-              "description": "Permite reorganizar comentários longos."
+              "description": "%tds.package.formatter.commentReflow%"
             },
             "trimTrailingWhitespace": {
               "type": "boolean",
               "default": true,
-              "description": "Remove espaços em branco no final da linha."
+              "description": "%tds.package.formatter.trimTrailingWhitespace%"
             }
           }
         }
       }
     },
     "commands": [
+      {
+        "command": "totvs-developer-studio.mcp.start",
+        "title": "%tds.package.mcp.start%",
+        "category": "TOTVS"
+      },
+      {
+        "command": "totvs-developer-studio.mcp.showLog",
+        "title": "%tds.package.mcp.showLog%",
+        "category": "TOTVS"
+      },
+      {
+        "command": "totvs-developer-studio.mcp.stop",
+        "title": "%tds.package.mcp.stop%",
+        "category": "TOTVS"
+      },
+      {
+        "command": "totvs-developer-studio.cst.sendSource.grapho",
+        "title": "Graphic",
+        "description": "Sends the active editor content to CST analysis",
+        "category": "TOTVS"
+      },
+      {
+        "command": "totvs-developer-studio.cst.sendSource.json",
+        "title": "JSON",
+        "description": "Sends the active editor content to CST analysis",
+        "category": "TOTVS"
+      },
+      {
+        "command": "totvs-developer-studio.cst.sendSource.text",
+        "title": "Text",
+        "description": "Sends the active editor content to CST analysis",
+        "category": "TOTVS"
+      },
       {
         "command": "totvs-developer-studio.poc-login-oidc",
         "title": "POC Login OIDC",
@@ -1085,8 +1073,8 @@
       },
       {
         "command": "totvs-developer-studio.clear-oidc-token",
-        "title": "Limpar Token Totvs Identity",
-        "description": "Remove o token OIDC armazenado para o servidor.",
+        "title": "%tds.package.oidc.clearToken%",
+        "description": "%tds.package.oidc.clearToken.description%",
         "category": "TOTVS"
       },
       {
@@ -1096,7 +1084,7 @@
       {
         "command": "totvs-developer-studio.inspectorFunctions",
         "title": "%tds.package.inspector.function.title%",
-        "description": "tds.package.inspector.function.description",
+        "description": "%tds.package.inspector.function.description%",
         "category": "TOTVS"
       },
       {
@@ -1190,8 +1178,8 @@
       },
       {
         "command": "totvs-developer-studio.getProgramArguments",
-        "title": "Argumentos",
-        "description": "Argumentos a serem repassados ao programa que será executado"
+        "title": "%tds.package.getProgramArguments%",
+        "description": "%tds.package.getProgramArguments.description%"
       },
       {
         "command": "totvs-developer-studio.connect",
@@ -1381,6 +1369,11 @@
         "category": "TOTVS"
       },
       {
+        "command": "totvsLanguageServer.iacontext.reset",
+        "title": "%tds.package.iacontext.reset%",
+        "category": "TOTVS"
+      },
+      {
         "command": "totvs-developer-studio.include",
         "title": "%tds.package.include%",
         "category": "TOTVS"
@@ -1402,7 +1395,7 @@
       },
       {
         "command": "totvs-developer-studio.run.formatter",
-        "title": "Format",
+        "title": "%tds.package.run.formatter%",
         "description": "%tds.package.apply.formatting%",
         "category": "TOTVS",
         "icon": {
@@ -1570,7 +1563,7 @@
               },
               "programArguments": {
                 "type": "array",
-                "description": "Arguments that will be passed to the called program/function (through key -A)",
+                "description": "%tds.package.debug.programArguments%",
                 "default": "${command:AskForProgramArguments}"
               },
               "extraParameters": {
@@ -1614,7 +1607,7 @@
         "configurationSnippets": [
           {
             "label": "%tds.package.totvs_language_debug%",
-            "description": "Configuration for debugging a user selected AdvPL/4GL file using _SmartClient_.",
+            "description": "%tds.package.debug.snippet.selectedFile%",
             "body": {
               "type": "totvs_language_debug",
               "request": "launch",
@@ -1631,7 +1624,7 @@
           },
           {
             "label": "%tds.package.totvs_language_debug_with_arguments%",
-            "description": "Configuration for debugging a fixed AdvPL/4GL file and user arguments using _SmartClient_.",
+            "description": "%tds.package.debug.snippet.fixedFile%",
             "body": {
               "type": "totvs_language_debug",
               "request": "launch",
@@ -1667,7 +1660,7 @@
               },
               "tdsReplayFile": {
                 "type": "string",
-                "description": "The TDS Replay File recorder by the server.",
+                "description": "%tds.package.tdsreplay.file%",
                 "default": ""
               },
               "ignoreSourcesNotFound": {
@@ -1677,22 +1670,22 @@
               },
               "password": {
                 "type": "string",
-                "description": "The password of the TDS Replay File",
+                "description": "%tds.package.tdsreplay.password%",
                 "default": ""
               },
               "includeSources": {
                 "type": "string",
-                "description": "The sources that must be included when importing the information. WildCards (*) can be used.",
+                "description": "%tds.package.tdsreplay.includeSources%",
                 "default": "*"
               },
               "excludeSources": {
                 "type": "string",
-                "description": "The sources that must be excluded when importing the information. WildCards (*) can be used.",
+                "description": "%tds.package.tdsreplay.excludeSources%",
                 "default": ""
               },
               "selectedSources": {
                 "type": "array",
-                "description": "Source filter to be applied to the timeline.",
+                "description": "%tds.package.tdsreplay.selectedSources%",
                 "default": [],
                 "item": "string"
               },
@@ -1735,7 +1728,7 @@
         "configurationSnippets": [
           {
             "label": "%tds.package.tdsreplay.debug%",
-            "description": "A new configuration for debugging a TDS Replay file.",
+            "description": "%tds.package.tdsreplay.snippet%",
             "body": {
               "type": "totvs_tdsreplay_debug",
               "request": "launch",
@@ -1773,7 +1766,7 @@
                 "type": "string",
                 "description": "%tds.package.properties.smartclientUrl.description%",
                 "default": "http://localhost:8080/webapp/",
-                "deprecationMessage": "Enter only under guidance. Upon not informed, the URL will be assembled using the current server connection parameters."
+                "deprecationMessage": "%tds.package.debug.smartclientUrl.deprecation%"
               },
               "cwb": {
                 "type": "string",
@@ -1849,12 +1842,12 @@
               },
               "ignoreFiles": {
                 "type": "boolean",
-                "description": "Make the debugger ignore break events in files not found in WorkSpace",
+                "description": "%tds.package.debug.ignoreFiles%",
                 "default": false
               },
               "programArguments": {
                 "type": "array",
-                "description": "Arguments that will be passed to the called program / function (key -A)",
+                "description": "%tds.package.debug.programArguments%",
                 "default": [
                   "${command:AskForProgramArguments}"
                 ]
@@ -1930,6 +1923,12 @@
         }
       ]
     },
+    "submenus": [
+      {
+        "id": "totvs-developer-studio.cst.submenu",
+        "label": "Get CST"
+      }
+    ],
     "menus": {
       "explorer/context": [
         {
@@ -1991,6 +1990,28 @@
           "when": "resourceLangId == 4gl",
           "command": "totvs-developer-studio.run.formatter",
           "group": "totvsSource@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "when": "resourceLangId == advpl || resourceLangId == 4gl",
+          "submenu": "totvs-developer-studio.cst.submenu",
+          "group": "totvsSource@1"
+        }
+      ],
+      "totvs-developer-studio.cst.submenu": [
+        {
+          "command": "totvs-developer-studio.cst.sendSource.grapho",
+          "group": "cst@1"
+        },
+        {
+          "command": "totvs-developer-studio.cst.sendSource.json",
+          "group": "cst@2"
+        },
+        {
+          "command": "totvs-developer-studio.cst.sendSource.text",
+          "when": "resourceLangId == advpl",
+          "group": "cst@3"
         }
       ],
       "view/item/context": [

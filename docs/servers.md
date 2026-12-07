@@ -21,7 +21,7 @@
 ## Conexão com servidores
 
 - Após executar o cadastro de ao menos um servidor.
-- Vá para visão de servidores (Acesso pelo ícone da TOTVS na lateral esquerda do VSCode).
+- Vá para visão de servidores (Acesso pelo ícone da TOTVS na lateral esquerda do **VS Code/Kiro**).
 - Clique com o botão direito e selecione a opção `Connect`.
 - Informe `ambiente`, `usuário` e `senha` (pode ser "em branco") para prosseguir.
 - Aguarde o termino da conexão.
@@ -96,7 +96,7 @@ Pode-se acessá-lo acionando o ícone semelhante a uma engrenagem.
 | --------------------- | --------------------------------------------------------------------------------------- |
 | `version`             | Versão do arquivo. Não editar.                                                          |
 | `includes`           | Lista de pastas global para busca de arquivos de definição. |
-|                       | Utilizada quando não informada na definição do servidor e para o [linter](docs/linter). |
+|                       | Utilizada quando não informada na definição do servidor e para o [linter](./linter.md). |
 | `permissions`        | Lista de permissões.                                                                    |
 | `authorizationtoken`  | Chave de compilação com as permissões.                                                  |
 | `configurations`     | Configurações de servidores registrados para uso.                                       |
@@ -149,7 +149,7 @@ O **TDS-VSCode**, suporta um sistema simples de privilégios, baseada em configu
 
 > Quando a conexão é local (_localhost_), não há restrições (sessão `[TDS]` é ignorada).
 
-> Modificações na sessão `[TDS]` requer **reconexão** do _VS-Code_.
+> Modificações na sessão `[TDS]` requer **reconexão** do _VS Code_.
 
 > Para manter o mesmo comportamento de ambientes com versões mais antigas, todas as operações vem liberadas por padrão na ausência da sessão `[TDS]` ou da chave da operação.
 

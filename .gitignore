@@ -25,11 +25,22 @@ test/**/.vscode
 .vscode/settings.json
 .vscode/.advpl/**
 .vscode/.cache
+.tds/
 !resources/.github/**/*
 !resources/.kiro/**/*
-/test/resources/projects/advpl0
 /test/resources/projects/**/.kiro
 /test/resources/projects/**/.github
+!/test/resources/projects/advpl/.github/
+!/test/resources/projects/advpl/.github/skills/
+!/test/resources/projects/advpl/.github/skills/totvs-mcp/
+!/test/resources/projects/advpl/.github/skills/totvs-mcp/SKILL.md
 .vscode/settings.json
-/test/resources/projects/advpl/files/poc-advpl
+# Não permite pastas que não devem ser publicas
+/test/resources/projects/advpl0/
+/test/resources/projects/**/files/poc-advpl
+/test/resources/projects/**/instructions
 /plans
+/test/resources/projects/**/Adm
+
+# Kiro MCP (contem o token de acesso do TOTVS MCP)
+.kiro/settings/mcp.json

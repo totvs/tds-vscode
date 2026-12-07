@@ -13,7 +13,7 @@ Por exemplo, para testar a compilação de fontes, iniciamos o processo com o re
 
 Saiba um pouquinho mais em [A Evolução dos testes E2E no Zé Delivery](https://rezenha.ze.delivery/a-evolu%C3%A7%C3%A3o-dos-testes-e2e-no-z%C3%A9-delivery-894ac3781bbf)(Fev/22) e [A Pirâmide de teste e os Testes end-to-end](https://medium.com/gtsw/a-pir%C3%A2mide-de-teste-e-os-testes-end-to-end-38f77ad3d137)(Fev/22).
 
-Os testes foram elaborados usando [VSCode Extension Tester](https://github.com/redhat-developer/vscode-extension-tester), desenvolvida pela [RedHat Developer](https://github.com/redhat-developer), cujo foco é testar o [VS-Code](https://code.visualstudio.com/), desenvolvido pela [Microsoft](https://www.microsoft.com).
+Os testes foram elaborados usando [VSCode Extension Tester](https://github.com/redhat-developer/vscode-extension-tester), desenvolvida pela [RedHat Developer](https://github.com/redhat-developer), cujo foco é testar o [VS Code](https://code.visualstudio.com/), desenvolvido pela [Microsoft](https://www.microsoft.com).
 
 Os testes da extensão são em _TypeScript_ usando alguns pacotes [npm](https://www.npmjs.com/), sendo os principais [Mocha](https://mochajs.org/api/mocha) e [chai](https://www.chaijs.com/), e usando conceitos de [_Value Object_](https://imasters.com.br/back-end/padroes-de-projeto-value-object), [_Page Object_](https://medium.com/automa%C3%A7%C3%A3o-com-batista/como-utilizar-page-objects-nos-testes-automatizados-com-appium-723468df5bf4) e [_Scenario_](#scenario).
 
@@ -56,7 +56,7 @@ As pastas (_common_, _logix_, _protheus_ e _tec_) contém os testes propriamente
 2. Na linha de comando e na pasta principal do projeto, execute ``npm i``  ou ``npm ci``.
    Os pacotes _npm_ necessários já estão identificados nas sessões de dependências e serão instalados, junto com demais depedências.
 3. Execute o _script npm_ ``test-setup``.
-   Serão baixados alguns pacotes, inclusive a última versão do _VSCode_, na pasta ``../temp``.
+   Serão baixados alguns pacotes, inclusive a última versão do _VS Code_, na pasta ``../temp``.
    Também será gerado e instalado um _visx_ usando as configurações e fontes da extensão.
 
 > Ao efetuar modificações nos fontes da extensão, faz-se necessário reexecuar a configuração do ambiente ou gerar um novo _vsix_ e instalá-lo (``extest install-vsix``).
@@ -70,7 +70,7 @@ As pastas (_common_, _logix_, _protheus_ e _tec_) contém os testes propriamente
    Para sistemas operacionais _*nix*_, defina o cenário a ser executado via comando ``export`` no lugar de ``set``
 
 > As alterações na pasta ``test`` e suas sub-pastas, são compiladas antes de qualquer teste.
-> Ao executar os testes, as vezes este não é iniciado devido a demora em o _VSCode_ "organizar" _caches_ (ou algo similitar). Caso ocorra, execute mais vezes, principalmente em máquinas mais lentas.
+> Ao executar os testes, as vezes este não é iniciado devido a demora em o _VS Code_ "organizar" _caches_ (ou algo similitar). Caso ocorra, execute mais vezes, principalmente em máquinas mais lentas.
 
 ## Limitações
 
@@ -94,7 +94,7 @@ describe.only("Debug primitive variables", async () => {
   ...
 ```
 
-<a href="scenario>"# Cenário: como funciona?
+# <a name="scenario"></a>Cenário: como funciona?
 
 _Scenario_, no contexto dos testes do **TDS-VSCode**, são configurações efetuadas para identificar o servidor alvo, ou pela sua versão (P13, LG, Harpia) ou tipo (Protheus, Logix) e alguns comportamentos. Sua estrutura pode ser vista em [scenario.schema.json](../schema/scenario.schema.json).
 

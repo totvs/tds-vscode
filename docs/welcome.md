@@ -1,6 +1,6 @@
 ## Boas Vindas
 
-No primeiro uso da extensão em um projeto, lhe será apresentada as [Boas Vindas](docs/welcome.md) com configurações mínimas necessárias para a localização do _SmartClient_ e dos diretórios de buscas de arquivos de definição (_includes_) que serão utilizados durante a compilação dos códigos fontes.
+No primeiro uso da extensão em um projeto, lhe será apresentada as [Boas Vindas](./welcome.md) com configurações mínimas necessárias para a localização do _SmartClient_ e dos diretórios de buscas de arquivos de definição (_includes_) que serão utilizados durante a compilação dos códigos fontes.
 
 ![Welcome Page](./gifs/Welcome.gif)
 

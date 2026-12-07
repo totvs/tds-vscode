@@ -10,7 +10,7 @@
 
 Saiba todas as opções disponíveis em [Code Navigation](https://code.visualstudio.com/docs/editor/editingevolved) e aqui, breve documentação das opções suportadas em projetos baseados nas linguagens **TOTVS**.
 
-> As opções de acionamento citadas são as configurações padrão do **VS-Code**, podendo ser diferentes em função de reconfiguração efetuada pelo usuário ou outras extensões.
+> As opções de acionamento citadas são as configurações padrão do **VS Code**, podendo ser diferentes em função de reconfiguração efetuada pelo usuário ou outras extensões.
 > Algumas operações  de navegação também pode ser acionadas via menu de contexto do editor.
 
 |        | Funcionalidades futuras |
@@ -89,13 +89,13 @@ hover-show-symbol
 
 **Acionamento:** Automático ao acionar ``(`` após um identificador de função/método ou ``ctrl+shitf+space``, na lista de argumentos.
 
-![Signatture Help](./dss/signature-help.gif)
+![Signatture Help](./dss/signarure-help.gif)
 
 > Funciona apenas para funções/métodos, cujo fonte esteja no seu projeto ou para funções/métodos AdvPL binários (definidas no núcleo da linguagem).
 
 ## [Informação/Referências (_Reference information_)](https://code.visualstudio.com/docs/editor/editingevolved#_reference-information)
 
-![References Information](./dss/reference-information.gif)
+![References Information](./dss/reference.gif)
 
 > Em **métodos** o valor apresentado pode não ser preciso.
 
@@ -103,9 +103,9 @@ hover-show-symbol
 
 > Para configurar somente para fontes **TOTVS**, use a configuração [``totvsLanguageServer.editor.codeLens``](configuration.md#editor).
 
-## (#cache)</a>Cache de navegação
+## <a name="cache"></a>Cache de navegação
 
-> Usuários ``Git``, ``SVN``, ``CVS`` e similares: O conteúdo da pasta ``.vscode/.advpl`` é inicializado a cada sessão do **VS-Code**, portanto, recomenda-se ignorar essa pasta nos processos de versionamento.
+> Usuários ``Git``, ``SVN``, ``CVS`` e similares: O conteúdo da pasta ``.vscode/.advpl`` é inicializado a cada sessão do **VS Code**, portanto, recomenda-se ignorar essa pasta nos processos de versionamento.
 
 Por padrão, a extensão utiliza um _cache_ em memória, que é gerado na inicialização da extensão.
 Em alguns casos, pode ser interessante manter esse _cache_ entre sessões, ou seja, ter um _cache_ persistente.
@@ -115,10 +115,10 @@ Para ajustar o comportamento acesse ``File > Preference > Settings``, filtre por
 | Opção | Comportamento |
 | ----- | ------------- |
 | `off` | O _cache_  desligado. |
-| `onMemory` | O _cache_ ligado e em memória. |
+| `onMemory` | O _cache_ ligado e em memória (padrão). |
 | `onDisk` | O _cache_ é armazenado em disco, para uso nas próximas sessões. |
 
-A opção ``off``, atuará somente nos fontes abertos para edição e o **DSS** terá  limitações em suas funcionalidades. A ``onMemory``, o _cache_ é mantido em memória, sendo recriado a cada nova sessão de uso do **VS-Code**, com o  **DSS** totalmente funcional, incluindo arquivos não abertos para edição. A opção ``onDisk``, persiste o _cache_ em disco, em diversos blocos (arquivos), procurando distribuir o custo de leitura/gravação (I/O) em disco e minimizando eventuais corrupções do _cache_.
+A opção ``off``, atuará somente nos fontes abertos para edição e o **DSS** terá  limitações em suas funcionalidades. A ``onMemory``, o _cache_ é mantido em memória, sendo recriado a cada nova sessão de uso do **VS Code**, com o  **DSS** totalmente funcional, incluindo arquivos não abertos para edição. A opção ``onDisk``, persiste o _cache_ em disco, em diversos blocos (arquivos), procurando distribuir o custo de leitura/gravação (I/O) em disco e minimizando eventuais corrupções do _cache_.
 
 > Devido ao escopo de atuação da opção ``off`` em relação as demais opções, os resultados das ações de navegações e de informação, podem variar para o mesmo fonte e elemento.
 

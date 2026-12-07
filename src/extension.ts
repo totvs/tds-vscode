@@ -49,9 +49,8 @@ import { patchValidates } from "./patch/patchValidate";
 import { register4glOutline } from "./outline";
 import {
   documentFormatting,
-  registerAdvplFormatting,
-  register4glFormatting,
 } from "./formatter";
+import { applyFormattingMode } from "./dynamic_register";
 import { registerDebug, _debugEvent } from "./debug";
 import { openRpoInfoView } from "./rpoInfo/rpoInfoLoader";
 import { initStatusBarItems } from "./statusBar";
@@ -65,43 +64,17 @@ import { commandShowBuildTableResult } from "./compile/buildResult";
 import { ServerItem } from "./serverItem";
 import serverProvider from "./serverItemProvider";
 import { registerWorkspace } from "./workspace";
-import { sendTelemetry } from "./protocolMessages";
+import { sendTelemetry, sendCst } from "./protocolMessages";
+import { showCstGraphView } from "./cst/cstGraphView";
+import { saveAndShowCst } from "./cst/cstFile";
 import { registerXRef } from "./xreferences";
 import { tlppTools } from "./tlpp-tools/tlppTools";
 import { openWebMonitor } from "./monitor/monitorLoader";
 import { activate as activateOidcAuth } from "./oidcauth/OIDCAuthHandler";
-import { registerChatTools } from "./chat/chatTools";
+import { registerMcpServer, resetKiroMcpEntry } from "./mcp";
 import { checkWhatsNew } from "./whatsNew";
 
 export let languageClient: TotvsLanguageClientA;
-
-let extensionFormatters: vscode.Disposable | undefined;
-
-/**
- * Aplica o modo de formatação configurado em
- * `totvsLanguageServer.formatter.provider` (ls | extension).
- *
- * Garante exclusividade: os providers de formatação da extensão só são
- * registrados no modo `extension`. No modo `ls` eles são
- * desregistrados (o LS decide dinamicamente se anuncia a capability de
- * formatação via register/unregisterCapability).
- */
-export function applyFormattingMode(context: ExtensionContext) {
-  const mode = vscode.workspace
-    .getConfiguration("totvsLanguageServer")
-    .get<string>("formatter.provider", "ls");
-
-  extensionFormatters?.dispose();
-  extensionFormatters = undefined;
-
-  if (mode === "extension") {
-    extensionFormatters = vscode.Disposable.from(
-      registerAdvplFormatting(),
-      register4glFormatting()
-    );
-    context.subscriptions.push(extensionFormatters);
-  }
-}
 
 export function parseUri(u): Uri {
   return Uri.parse(u);
@@ -114,7 +87,11 @@ export async function activate(context: ExtensionContext) {
     vscode.l10n.t('Congratulations, your extension "totvs-developer-studio" is now active!')
   );
 
-  prepareInstructions(context);
+  prepareInstructions(context).then(() => prepareSkill(context));
+
+  context.subscriptions.push(
+    commands.registerCommand("totvsLanguageServer.iacontext.reset", () => resetIAContextState(context))
+  );
 
   ServersConfig.createServerConfig();
   LaunchConfig.createLaunchConfig(undefined);
@@ -204,21 +181,30 @@ export async function activate(context: ExtensionContext) {
   context.subscriptions.push(
     commands.registerCommand(
       "totvs-developer-studio.build.file",
-      (args, files) => commandBuildFile(args, false, files)
+      (args, files) => {
+        console.log(args);
+        return commandBuildFile(false, files);
+      }
     )
   );
   //Verifica somente a sintaxe dos fontes/recursos selecionados
   context.subscriptions.push(
     commands.registerCommand(
       "totvs-developer-studio.syntax-only.file",
-      (args, files) => commandSyntaxOnlyFile(args, files)
+      (args, files) => {
+        console.log(args);
+        return commandSyntaxOnlyFile(files);
+      }
     )
   );
   //Recompila os fontes/recursos selecionados
   context.subscriptions.push(
     commands.registerCommand(
       "totvs-developer-studio.rebuild.file",
-      (args, files) => commandBuildFile(args, true, files)
+      (args, files) => {
+        console.log(args);
+        return commandBuildFile(true, files);
+      }
     )
   );
 
@@ -535,13 +521,162 @@ export async function activate(context: ExtensionContext) {
 
   // Inicialização da formatação (LS x extensão) conforme configuração
   applyFormattingMode(context);
+
+  // Inicialização do "outline"
   context.subscriptions.push(register4glOutline());
 
-  // Registro de ferramentas de chat para o modelo de linguagem
-  context.subscriptions.push(...registerChatTools(context));
+  // Servidor MCP embutido (habilitado por totvsLanguageServer.mcp.enable)
+  context.subscriptions.push(...registerMcpServer(context));
 
   // Register custom editor for patch files
   context.subscriptions.push(PatchEditorProvider.register(context));
+
+  // Envia o conteúdo do editor ativo para análise CST e exibe grafo
+  context.subscriptions.push(
+    commands.registerCommand("totvs-developer-studio.cst.sendSource.grapho", async () => {
+      const editor = vscode.window.activeTextEditor;
+      if (!editor) {
+        vscode.window.showWarningMessage(
+          vscode.l10n.t("No active editor found.")
+        );
+        return;
+      }
+
+      const source = editor.document.getText();
+      if (!source || source.trim().length === 0) {
+        vscode.window.showWarningMessage(
+          vscode.l10n.t("The active editor is empty.")
+        );
+        return;
+      }
+
+      const fileName = editor.document.fileName
+        ? editor.document.fileName.replace(/^.*[\\/]/, "")
+        : "untitled";
+
+      try {
+        await vscode.window.withProgress(
+          {
+            location: vscode.ProgressLocation.Window,
+            title: `$(sync~spin) ${vscode.l10n.t("Generating CST for {0}...", fileName)}`,
+            cancellable: false,
+          },
+          async () => {
+            const result = await sendCst(fileName, source, "json");
+            if (result.sucess) {
+              showCstGraphView(result.ast, result.hasErrors, fileName);
+            } else {
+              vscode.window.showErrorMessage(
+                vscode.l10n.t("Failed to generate CST.")
+              );
+            }
+          }
+        );
+      } catch (error) {
+        vscode.window.showErrorMessage(
+          vscode.l10n.t("Error generating CST: {0}", error.message || String(error))
+        );
+      }
+    })
+  );
+
+  // Envia o conteúdo do editor ativo para análise AST e exibe JSON
+  context.subscriptions.push(
+    commands.registerCommand("totvs-developer-studio.cst.sendSource.json", async () => {
+
+      const editor = vscode.window.activeTextEditor;
+      if (!editor) {
+        vscode.window.showWarningMessage(
+          vscode.l10n.t("No active editor found.")
+        );
+        return;
+      }
+
+      const source = editor.document.getText();
+      if (!source || source.trim().length === 0) {
+        vscode.window.showWarningMessage(
+          vscode.l10n.t("The active editor is empty.")
+        );
+        return;
+      }
+
+      const fileName = editor.document.fileName
+        ? editor.document.fileName.replace(/^.*[\\/]/, "")
+        : "untitled";
+
+      try {
+        await vscode.window.withProgress(
+          {
+            location: vscode.ProgressLocation.Window,
+            title: `$(sync~spin) ${vscode.l10n.t("Generating CST for {0}...", fileName)}`,
+            cancellable: false,
+          },
+          async () => {
+            const result = await sendCst(fileName, source, "json");
+            if (result.sucess) {
+              await saveAndShowCst(editor.document, result.cst, "json");
+            } else {
+              vscode.window.showErrorMessage(
+                vscode.l10n.t("Failed to generate CST.")
+              );
+            }
+          }
+        );
+      } catch (error) {
+        vscode.window.showErrorMessage(
+          vscode.l10n.t("Error generating CST: {0}", error.message || String(error))
+        );
+      }
+    })
+  );
+
+  context.subscriptions.push(
+    commands.registerCommand("totvs-developer-studio.cst.sendSource.text", async () => {
+      const editor = vscode.window.activeTextEditor;
+      if (!editor) {
+        vscode.window.showWarningMessage(
+          vscode.l10n.t("No active editor found.")
+        );
+        return;
+      }
+
+      const source = editor.document.getText();
+      if (!source || source.trim().length === 0) {
+        vscode.window.showWarningMessage(
+          vscode.l10n.t("The active editor is empty.")
+        );
+        return;
+      }
+
+      const fileName = editor.document.fileName
+        ? editor.document.fileName.replace(/^.*[\\/]/, "")
+        : "untitled";
+
+      try {
+        await vscode.window.withProgress(
+          {
+            location: vscode.ProgressLocation.Window,
+            title: `$(sync~spin) ${vscode.l10n.t("Generating CST for {0}...", fileName)}`,
+            cancellable: false,
+          },
+          async () => {
+            const result = await sendCst(fileName, source, "text");
+            if (result.sucess) {
+              await saveAndShowCst(editor.document, result.cst, "txt");
+            } else {
+              vscode.window.showErrorMessage(
+                vscode.l10n.t("Failed to generate CST.")
+              );
+            }
+          }
+        );
+      } catch (error) {
+        vscode.window.showErrorMessage(
+          vscode.l10n.t("Error generating CST: {0}", error.message || String(error))
+        );
+      }
+    })
+  );
 
   blockBuildCommands(false);
   showBanner();
@@ -707,9 +842,8 @@ export function canDebug(): boolean {
 //  Desenvolvedores Protheus:
 //      Este arquivo de instruções foi gerado automaticamente.
 //      Alterações são mantidas, pois este é gerado somente se não existir.
-//      Caso não queira usá-lo, mantenha-o na pasta mas vazio.
-
-// Desenvolvedores da extensão:
+//      Caso não queira usá - lo, mantenha - o na pasta mas vazio.
+//  Desenvolvedores da extensão:
 //      Manter a extensão `.md.txt` a fim de evitar a sua carga no desenvolvimento
 //      da extensão, que caso ocorra pode interferir no ambiente.
 async function prepareInstructions(context: vscode.ExtensionContext) {
@@ -730,63 +864,80 @@ async function prepareInstructions(context: vscode.ExtensionContext) {
   let templateDefaultUri = vscode.Uri.joinPath(context.extensionUri, 'resources', templateFolder, `tds-vscode-${version}-en.instructions.md.txt`);
 
   if (vscode.env.appName.toLowerCase() == "kiro") {
-    templateFolder = ".kiro";
+    templateFolder = ".kiro/steering";
     version = getLatestTemplateVersion(
       vscode.Uri.joinPath(context.extensionUri, 'resources', templateFolder).fsPath,
-      /^advpl-tlpp-ls-first-(\d+-\d+-\d+)-.+\.steering\.md\.txt$/,
-      "1-0-0"
+      /^advpl-tlpp-ls-first-(\d+-\d+-\d+)-.+\.md\.txt$/,
+      "1-0-3"
     );
     targetFolderUri = vscode.Uri.joinPath(rootPath, '.kiro', "steering");
     targetFileUri = vscode.Uri.joinPath(targetFolderUri, `advpl-tlpp-ls-first-${version}.md`);
-    templateFile = `advpl-tlpp-ls-first-${version}-${language}.steering.md.txt`;
-    templateDefaultUri = vscode.Uri.joinPath(context.extensionUri, 'resources', templateFolder, `advpl-tlpp-ls-first-${version}-en.steering.md.txt`);
+    templateFile = `advpl-tlpp-ls-first-${version}-${language}.md.txt`;
+    templateDefaultUri = vscode.Uri.joinPath(context.extensionUri, 'resources', templateFolder, `advpl-tlpp-ls-first-${version}-en.md.txt`);
   }
 
-  if (!fse.existsSync(targetFileUri.fsPath)) {
-    const question: string = vscode.l10n.t("Do you want to configure AI instructions for this workspace (improves accuracy)?")
-    const yes: string = vscode.l10n.t("Yes")
-    const notNow: string = vscode.l10n.t("Not now")
-    const never: string = vscode.l10n.t("Never (don't ask again)")
+  // Estado (workspaceState) + existência do arquivo: o estado sozinho não basta
+  // (o arquivo pode ter sido apagado) e o arquivo sozinho também não ("Nunca").
+  const stateKey: string = "tds.instructions." + (templateFolder === ".github" ? "copilot" : "kiro");
+  const installed: string | undefined = context.workspaceState.get<string>(stateKey);
+  const exists: boolean = fse.existsSync(targetFileUri.fsPath);
 
-    const selection: string = await vscode.window.showInformationMessage(
-      question,
-      { modal: true },
-      yes,
-      notNow,
-      never
-    );
+  if (installed === "never") return;
+  if (exists) {
+    // Arquivo da versão atual já presente (inclusive criado antes do controle por estado).
+    // Arquivo vazio é o "Nunca" gravado pelas versões anteriores da extensão.
+    const current: string = fse.statSync(targetFileUri.fsPath).size === 0 ? "never" : version;
+    if (installed !== current) {
+      await context.workspaceState.update(stateKey, current);
+    }
+    return;
+  }
 
-    if ((selection === yes) || (selection === never)) {
-      try {
-        let templateData: Uint8Array;
+  const question: string = vscode.l10n.t("Do you want to configure AI instructions for this workspace (improves accuracy)?")
+  const yes: string = vscode.l10n.t("Yes")
+  const notNow: string = vscode.l10n.t("Not now")
+  const never: string = vscode.l10n.t("Never (don't ask again)")
 
-        if (selection === yes) {
-          let templateUri: vscode.Uri = vscode.Uri.joinPath(
-            context.extensionUri, 'resources',
-            templateFolder,
-            templateFile);
+  const selection: string = await vscode.window.showInformationMessage(
+    question,
+    { modal: true },
+    yes,
+    notNow,
+    never
+  );
 
-          if (!fse.existsSync(templateUri.fsPath)) {
-            templateUri = templateDefaultUri;
-          }
+  if ((selection === yes) || (selection === never)) {
+    try {
+      let templateData: Uint8Array;
 
-          templateData = await vscode.workspace.fs.readFile(templateUri);
-          templateData = new TextEncoder().encode(removeHtmlComments(new TextDecoder().decode(templateData)));
-        } else { // Se o usuário escolher "Nunca", é criado um arquivo vazio para evitar futuras perguntas
-          templateData = new Uint8Array();
+      if (selection === yes) {
+        let templateUri: vscode.Uri = vscode.Uri.joinPath(
+          context.extensionUri, 'resources',
+          templateFolder,
+          templateFile);
+
+        if (!fse.existsSync(templateUri.fsPath)) {
+          templateUri = templateDefaultUri;
         }
 
-        await vscode.workspace.fs.createDirectory(targetFolderUri);
-        await removeInstructionsOldVersions(targetFolderUri);
-        await vscode.workspace.fs.writeFile(targetFileUri, templateData);
-
-        if (selection === yes) {
-          vscode.window.showInformationMessage(vscode.l10n.t("TOTVS LS context enabled for AI."));
-        }
-      } catch (err) {
-        console.error("Erro ao ler o template ou salvar instruções:", err);
-        vscode.window.showErrorMessage(vscode.l10n.t("Failed to configure the TOTVS LS context for AI. See the console for details."));
+        templateData = await vscode.workspace.fs.readFile(templateUri);
+        templateData = new TextEncoder().encode(removeHtmlComments(new TextDecoder().decode(templateData)));
+      } else { // Se o usuário escolher "Nunca", é criado um arquivo vazio para evitar futuras perguntas
+        templateData = new Uint8Array();
       }
+
+      await vscode.workspace.fs.createDirectory(targetFolderUri);
+      await removeInstructionsOldVersions(targetFolderUri);
+      await vscode.workspace.fs.writeFile(targetFileUri, templateData);
+
+      await context.workspaceState.update(stateKey, selection === yes ? version : "never");
+
+      if (selection === yes) {
+        vscode.window.showInformationMessage(vscode.l10n.t("TOTVS LS context enabled for AI."));
+      }
+    } catch (err) {
+      console.error("Erro ao ler o template ou salvar instruções:", err);
+      vscode.window.showErrorMessage(vscode.l10n.t("Failed to configure the TOTVS LS context for AI. See the console for details."));
     }
   }
 }
@@ -826,62 +977,153 @@ function getLatestTemplateVersion(folderPath: string, pattern: RegExp, fallback:
   return latest ? latest.join("-") : fallback;
 }
 
-async function prepareSteering(context: vscode.ExtensionContext) {
+/** Chaves (workspaceState) das instruções e da skill de IA. */
+const IA_CONTEXT_STATE_KEYS: string[] = [
+  "tds.instructions.copilot",
+  "tds.instructions.kiro",
+  "tds.kiro.skill.totvs-mcp-first"
+];
+
+// Comando `totvsLanguageServer.iacontext.reset`: após confirmação, remove o estado das
+// instruções e da skill de IA, os arquivos de steering e da skill do Kiro e a entrada
+// `totvs-mcp` de .kiro/settings/mcp.json. No VS Code, remove as instruções do Copilot
+// (.github/instructions/tds-vscode-*.instructions.md). Em seguida refaz a verificação na
+// hora (mesmo fluxo da inicialização).
+async function resetIAContextState(context: vscode.ExtensionContext): Promise<void> {
   const workspaceFolders = vscode.workspace.workspaceFolders;
   if (!workspaceFolders) return;
 
-  const version: string = "1-0-0";
-  const rootPath: vscode.Uri = workspaceFolders[0].uri;
-  const kiroFolderUri: vscode.Uri = vscode.Uri.joinPath(rootPath, '.kiro', "steering");
-  const targetFileUri: vscode.Uri = vscode.Uri.joinPath(kiroFolderUri, `advpl-tlpp-ls-first-${version}.md`);
+  const isKiro: boolean = vscode.env.appName.toLowerCase() == "kiro";
+  const yes: string = vscode.l10n.t("Yes");
+  const detail: string = isKiro
+    ? vscode.l10n.t("Removes .kiro/steering/advpl-tlpp-ls-first-*.md, .kiro/skills/totvs-mcp-first/SKILL.md and the totvs-mcp entry of .kiro/settings/mcp.json, then asks again.")
+    : vscode.l10n.t("Removes .github/instructions/tds-vscode-*.instructions.md, then asks again.");
+  const selection: string | undefined = await vscode.window.showWarningMessage(
+    vscode.l10n.t("Reset the AI context of this workspace?"),
+    { modal: true, detail: detail },
+    yes
+  );
+  if (selection !== yes) return;
 
-  if (!fse.existsSync(targetFileUri.fsPath)) {
-    const question: string = vscode.l10n.t("Do you want to configure AI instructions for this workspace (improves accuracy)?")
-    const yes: string = vscode.l10n.t("Yes")
-    const notNow: string = vscode.l10n.t("Not now")
-    const never: string = vscode.l10n.t("Never (don't ask again)")
+  for (const key of IA_CONTEXT_STATE_KEYS) {
+    await context.workspaceState.update(key, undefined);
+  }
+
+  if (isKiro) {
+    const rootUri: vscode.Uri = workspaceFolders[0].uri;
+    const steeringUri: vscode.Uri = vscode.Uri.joinPath(rootUri, ".kiro", "steering");
+    if (fse.existsSync(steeringUri.fsPath)) {
+      await removeInstructionsOldVersions(steeringUri);
+    }
+
+    const skillFolderUri: vscode.Uri = vscode.Uri.joinPath(rootUri, ".kiro", "skills", "totvs-mcp-first");
+    const skillFileUri: vscode.Uri = vscode.Uri.joinPath(skillFolderUri, "SKILL.md");
+    try {
+      if (fse.existsSync(skillFileUri.fsPath)) {
+        await vscode.workspace.fs.delete(skillFileUri);
+      }
+      if (fse.existsSync(skillFolderUri.fsPath) && fse.readdirSync(skillFolderUri.fsPath).length === 0) {
+        await vscode.workspace.fs.delete(skillFolderUri);
+      }
+    } catch (err) {
+      console.error("Erro ao remover a skill:", err);
+    }
+  } else {
+    const instructionsUri: vscode.Uri = vscode.Uri.joinPath(workspaceFolders[0].uri, ".github", "instructions");
+    if (fse.existsSync(instructionsUri.fsPath)) {
+      await removeInstructionsOldVersions(instructionsUri);
+    }
+  }
+
+  await prepareInstructions(context);
+  await prepareSkill(context);
+
+  // Por último: com o servidor ativo, a entrada é regravada e a pergunta de liberação das
+  // ferramentas é refeita (evita duas perguntas modais ao mesmo tempo).
+  if (isKiro) {
+    await resetKiroMcpEntry();
+  }
+}
+
+// Instala a skill `totvs-mcp-first` (Kiro exige pasta própria com SKILL.md).
+// A skill é atualizada quando a extensão traz uma versão mais nova.
+async function prepareSkill(context: vscode.ExtensionContext) {
+  if (vscode.env.appName.toLowerCase() != "kiro") return;
+
+  const workspaceFolders = vscode.workspace.workspaceFolders;
+  if (!workspaceFolders) return;
+
+  const skillName: string = "totvs-mcp-first";
+  const stateKey: string = "tds.kiro.skill." + skillName;
+  const language: string = vscode.env.language;
+  const templateFolderUri: vscode.Uri = vscode.Uri.joinPath(context.extensionUri, 'resources', '.kiro', 'skills', skillName);
+  const version: string = getLatestTemplateVersion(
+    templateFolderUri.fsPath,
+    /^totvs-mcp-first-(\d+-\d+-\d+)-.+\.md\.txt$/,
+    "1-0-3"
+  );
+  const targetFolderUri: vscode.Uri = vscode.Uri.joinPath(workspaceFolders[0].uri, '.kiro', 'skills', skillName);
+  const targetFileUri: vscode.Uri = vscode.Uri.joinPath(targetFolderUri, "SKILL.md");
+  const installed: string | undefined = context.workspaceState.get<string>(stateKey);
+
+  // O estado só vale se o arquivo ainda existir: se o SKILL.md foi apagado, oferece de novo.
+  if (installed === version && fse.existsSync(targetFileUri.fsPath)) return;
+
+  const yes: string = vscode.l10n.t("Yes")
+  const notNow: string = vscode.l10n.t("Not now")
+
+  if (fse.existsSync(targetFileUri.fsPath)) {
+    // Arquivo existente: nunca sobrescreve sem perguntar. Arquivo vazio, ou sem versão
+    // registrada (criado pelo usuário), é respeitado e não é alterado.
+    if (fse.statSync(targetFileUri.fsPath).size === 0) return;
+    if (installed === undefined || installed === "never") return;
 
     const selection: string = await vscode.window.showInformationMessage(
-      question,
+      vscode.l10n.t("A newer version of the TOTVS LS skill for AI is available. Do you want to update it (replaces .kiro/skills/{0}/SKILL.md)?", skillName),
+      { modal: true },
+      yes,
+      notNow
+    );
+    if (selection !== yes) return;
+  } else {
+    // Diferente do steering (que grava um arquivo vazio), o "Never" da skill fica no
+    // workspaceState para não deixar um SKILL.md vazio e inválido para o Kiro.
+    if (installed === "never") return;
+
+    const never: string = vscode.l10n.t("Never (don't ask again)")
+    const selection: string = await vscode.window.showInformationMessage(
+      vscode.l10n.t("Do you want to configure AI instructions for this workspace (improves accuracy)?"),
       { modal: true },
       yes,
       notNow,
       never
     );
 
-    if ((selection === yes) || (selection === never)) {
-      try {
-        let templateData: Uint8Array;
-
-        if (selection === yes) {
-          const language: string = vscode.env.language;
-          let templateUri: vscode.Uri = vscode.Uri.joinPath(context.extensionUri, 'resources', ".github", `tds-vscode-${version}-${language}.instructions.md.txt`);
-
-          if (!fse.existsSync(templateUri.fsPath)) {
-            templateUri = vscode.Uri.joinPath(context.extensionUri, 'resources', ".github", `tds-vscode-${version}-en.instructions.md.txt`);
-          }
-
-          templateData = await vscode.workspace.fs.readFile(templateUri);
-          templateData = new TextEncoder().encode(removeHtmlComments(new TextDecoder().decode(templateData)));
-        } else { // Se o usuário escolher "Nunca", é criado um arquivo vazio para evitar futuras perguntas
-          templateData = new Uint8Array();
-        }
-
-        await vscode.workspace.fs.createDirectory(kiroFolderUri);
-        await removeInstructionsOldVersions(kiroFolderUri);
-        await vscode.workspace.fs.writeFile(targetFileUri, templateData);
-
-        if (selection === yes) {
-          vscode.window.showInformationMessage(vscode.l10n.t("TOTVS LS context enabled for AI."));
-        }
-      } catch (err) {
-        console.error("Erro ao ler o template ou salvar instruções:", err);
-        vscode.window.showErrorMessage(vscode.l10n.t("Failed to configure the TOTVS LS context for AI. See the console for details."));
-      }
+    if (selection === never) {
+      await context.workspaceState.update(stateKey, "never");
     }
+    if (selection !== yes) return;
+  }
+
+  try {
+    let templateUri: vscode.Uri = vscode.Uri.joinPath(templateFolderUri, `totvs-mcp-first-${version}-${language}.md.txt`);
+
+    if (!fse.existsSync(templateUri.fsPath)) {
+      templateUri = vscode.Uri.joinPath(templateFolderUri, `totvs-mcp-first-${version}-en.md.txt`);
+    }
+
+    const templateData: Uint8Array = await vscode.workspace.fs.readFile(templateUri);
+
+    await vscode.workspace.fs.createDirectory(targetFolderUri);
+    await vscode.workspace.fs.writeFile(targetFileUri, templateData);
+    await context.workspaceState.update(stateKey, version);
+
+    vscode.window.showInformationMessage(vscode.l10n.t("TOTVS LS context enabled for AI."));
+  } catch (err) {
+    console.error("Erro ao ler o template ou salvar a skill:", err);
+    vscode.window.showErrorMessage(vscode.l10n.t("Failed to configure the TOTVS LS context for AI. See the console for details."));
   }
 }
-
 /**
  * Remove arquivos que correspondem ao padrão tds-vscode*.md de uma pasta.
  * @param folderUri O caminho da pasta de onde remover os arquivos.

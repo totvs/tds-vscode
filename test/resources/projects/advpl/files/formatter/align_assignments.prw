@@ -9,6 +9,11 @@ local n := 1
 n := 10
 	total := 20
 	x := 30
+	
+		x += 30
+	xVal /= 30
+	x -= 30
+			x *= 30
 
 conout("For encoding validation: não, é, ção")
 

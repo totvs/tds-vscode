@@ -1,0 +1,69 @@
+---
+applyTo: "**/*.{prw,prx,prg,ppx,ppp,tlpp,apw,aph,apl,ahu,th,4gl}"
+name: "AdvPL/TLPP MCP-First"
+description: "Prioridade ao TOTVS MCP e encoding Windows-1252"
+version: "1.0.5"
+---
+
+# Instruções
+
+- Responda em português do Brasil, de forma objetiva.
+- Para tarefas com fontes AdvPL/TLPP/4GL neste repositório, use a ferramenta apropriada do TOTVS MCP (`tds_*`) como primeira ação. Para corrigir diagnósticos, use `tds_fix` antes de considerar a edição manual do fonte.
+- Não comece com busca textual, leitura manual ou edição manual quando uma ferramenta `tds_*` cobrir a necessidade. Nenhuma ferramenta `tds_*` retorna o corpo do fonte; após localizar um símbolo com `tds_definition` ou `tds_workspace_symbols`, `read_file` é permitido somente no trecho localizado.
+- Se não souber quais ferramentas estão disponíveis, use `tds_help`. Se a ferramenta MCP estiver indisponível, falhar, retornar resultado vazio ou não cobrir a operação, explique o motivo antes de usar uma alternativa: "TOTVS MCP indisponível ou sem cobertura (`<ferramenta>`: `<erro>`); seguindo com `<alternativa>`."
+- Antes do resultado, informe quais ferramentas `tds_*` foram usadas e o que retornaram. Se o MCP não foi usado primeiro sem justificativa válida, corrija a abordagem na mesma resposta.
+
+## Ferramentas e fluxo
+
+| Necessidade | Ferramenta |
+| --- | --- |
+| Verificar a conexão com o MCP | `tds_ping` |
+| Localizar um símbolo no workspace | `tds_workspace_symbols` |
+| Listar os símbolos de um arquivo | `tds_document_symbols` |
+| Ir para uma definição | `tds_definition` |
+| Mapear usos e impacto | `tds_references` |
+| Consultar tipo, assinatura ou documentação | `tds_hover`, `tds_signature_help`, `tds_completion` |
+| Verificar sintaxe sem gerar RPO | `tds_syntax_only` |
+| Compilar | `tds_compile` |
+| Listar ou aplicar correções de um diagnóstico | `tds_fix` (`apply=false` apenas lista as correções) |
+| Visualizar previamente as edições de renomeação ou formatação | `tds_rename_symbol`, `tds_format_document` |
+| Validar e aplicar um patch | `tds_validate_patch`, depois `tds_apply_patch` |
+
+- Para investigar, prefira `tds_workspace_symbols`, `tds_definition` e `tds_references`. Use `tds_document_symbols` quando precisar da estrutura de um arquivo.
+- Para corrigir um diagnóstico, obtenha-o com `tds_syntax_only` antes de chamar `tds_fix`; `tds_fix` atua somente sobre diagnósticos existentes.
+- Se algum problema retornar `needs-choice`, interrompa o fluxo: pergunte explicitamente no chat qual opção o usuário deseja, listando as opções exatamente como retornadas e identificando a linha. Não escolha por conta própria, não encerre a resposta nem prossiga para outra validação antes de receber a escolha do usuário. Depois, chame `tds_fix` novamente com o mesmo arquivo, `line` e `choice` (número da opção a partir de 1). Se houver opções pendentes em várias linhas, pergunte a escolha para cada linha e aplique cada uma com sua chamada correspondente.
+- `tds_rename_symbol` e `tds_format_document` retornam prévias e não alteram arquivos. Aplique suas edições usando o procedimento de encoding abaixo.
+- Após aplicar `tds_fix`, `tds_apply_patch` ou edições manuais (inclusive prévias de renomeação e formatação), execute `tds_syntax_only` e informe o resultado. Se a validação falhar, corrija e valide novamente, no máximo três vezes; depois informe os diagnósticos restantes.
+- `tds_compile` e `tds_syntax_only` salvam todos os arquivos abertos com alterações pendentes. Avise o usuário antes de executá-los se outros arquivos puderem ter alterações não salvas e informe quais arquivos foram salvos.
+- `tds_compile` exige um servidor conectado. Sem conexão, informe o usuário e use `tds_syntax_only`.
+- Edite fontes manualmente somente se a ferramenta TOTVS correspondente retornar erro, resultado vazio ou não suportar a operação. Explique o motivo antes de usar uma alternativa de edição manual e informe que as opções de correção do MCP não foram consultadas e por quê.
+
+## Encoding
+
+- Os fontes AdvPL/TLPP/4GL usam Windows-1252 (cp1252). Nunca os salve como UTF-8.
+- Não use `str_replace`, `fs_write` nem `fs_append` nesses fontes: podem corromper caracteres acentuados ou regravar o arquivo como UTF-8. `tds_fix` é seguro porque edita o buffer do editor, que preserva a codificação configurada para o arquivo.
+- Para edições manuais, leia e grave o arquivo explicitamente como cp1252 no PowerShell:
+
+```powershell
+$p = '<caminho absoluto>'
+$enc = [Text.Encoding]::GetEncoding(1252)
+$s = $enc.GetString([IO.File]::ReadAllBytes($p))
+$old = '<texto antigo>'
+if (-not $s.Contains($old)) { throw 'texto antigo não encontrado' }
+$s = $s.Replace($old, '<texto novo>')
+[IO.File]::WriteAllBytes($p, $enc.GetBytes($s))
+```
+
+- Escreva o texto novo somente com ASCII. Para acentos inevitáveis, use códigos de caracteres, por exemplo `[char]0xE7` para `ç`. Preserve as quebras de linha existentes.
+- Após cada edição manual, verifique os bytes:
+
+```powershell
+$h = [BitConverter]::ToString([IO.File]::ReadAllBytes($p))
+$h -match 'EF-BF-BD|C3-[89AB][0-9A-F]'
+```
+
+`True` indica U+FFFD ou sequências de acentos UTF-8; restaure o arquivo e informe o usuário.
+
+## Antes de concluir
+
+Informe as ferramentas `tds_*` usadas e seus resultados, o resultado final de `tds_syntax_only`, eventuais falhas e alternativas utilizadas, escolhas do usuário entre correções e quais arquivos foram salvos ou permaneceram sem salvar.
