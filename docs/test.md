@@ -94,7 +94,7 @@ describe.only("Debug primitive variables", async () => {
   ...
 ```
 
-<a href="scenario>"# Cenário: como funciona?
+# <a name="scenario"></a>Cenário: como funciona?
 
 _Scenario_, no contexto dos testes do **TDS-VSCode**, são configurações efetuadas para identificar o servidor alvo, ou pela sua versão (P13, LG, Harpia) ou tipo (Protheus, Logix) e alguns comportamentos. Sua estrutura pode ser vista em [scenario.schema.json](../schema/scenario.schema.json).
 

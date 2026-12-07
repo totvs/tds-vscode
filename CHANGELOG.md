@@ -566,7 +566,7 @@ Demais funcionalidades continuam funcionando normalmente.
 
 Variáveis do tipo _character_ (_string_), podem conter dados nos formatos CP1252/CP1251 ou UTF8, que podem ser diferenciadas pelo prefixo `UTF8` em seus valores nas visões `Variables` e `Watches` e ao passar o mouse sobre a variável. Também foi modificado a forma de apresentação.
 
-Leia [Recursos Estendidos de Depuração](../docs/debugger.md#funcionalidades_estendidas_de_depuração) para maiores detalhes e como ativar/desativar.
+Leia [Recursos Estendidos de Depuração](docs/debugger.md#funcionalidades-estendidas-de-depuração) para maiores detalhes e como ativar/desativar.
 
 ## Versão [2.0.3]
 
@@ -670,7 +670,7 @@ Detalhes da implementação em [# TDS: Developer Support Subsystem](docs/dss.md#
 Efetuado a implementação de navegação em fontes, passagem de mouse e referências.
 Detalhes da implementação em [TDS: Developer Support Subsystem](docs/dss.md).
 
-> Os recursos aqui apresentados, podem ser influenciados devido ao _linter_ ignorar o processamento de fontes configurado em [TDS: Linter -> Ignorar pastas e arquivos](docs/linter.md#tdsignore).
+> Os recursos aqui apresentados, podem ser influenciados devido ao _linter_ ignorar o processamento de fontes configurado em [TDS: Linter -> Ignorar pastas e arquivos](docs/dss.md#ignorar-pastas-e-arquivos).
 > As informações sobre navegação, podem ou não ficar em [_cache_](docs/dss.md#cache).
 
 #### Visão _Estrutura_

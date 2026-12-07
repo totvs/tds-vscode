@@ -89,13 +89,13 @@ hover-show-symbol
 
 **Acionamento:** Automático ao acionar ``(`` após um identificador de função/método ou ``ctrl+shitf+space``, na lista de argumentos.
 
-![Signatture Help](./dss/signature-help.gif)
+![Signatture Help](./dss/signarure-help.gif)
 
 > Funciona apenas para funções/métodos, cujo fonte esteja no seu projeto ou para funções/métodos AdvPL binários (definidas no núcleo da linguagem).
 
 ## [Informação/Referências (_Reference information_)](https://code.visualstudio.com/docs/editor/editingevolved#_reference-information)
 
-![References Information](./dss/reference-information.gif)
+![References Information](./dss/reference.gif)
 
 > Em **métodos** o valor apresentado pode não ser preciso.
 
@@ -103,7 +103,7 @@ hover-show-symbol
 
 > Para configurar somente para fontes **TOTVS**, use a configuração [``totvsLanguageServer.editor.codeLens``](configuration.md#editor).
 
-## (#cache)</a>Cache de navegação
+## <a name="cache"></a>Cache de navegação
 
 > Usuários ``Git``, ``SVN``, ``CVS`` e similares: O conteúdo da pasta ``.vscode/.advpl`` é inicializado a cada sessão do **VS Code**, portanto, recomenda-se ignorar essa pasta nos processos de versionamento.
 

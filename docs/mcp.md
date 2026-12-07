@@ -2,7 +2,7 @@
 
 A extensão **TDS-VSCode** possui um servidor _Model Context Protocol_ (Protocolo de Contexto de Modelo, do inglês) embutido, o **TOTVS MCP**. Com ele, o assistente de IA pode, usando linguagem natural, **compilar** fontes, **corrigir** problemas, **validar e aplicar** pacotes de atualização e **consultar a estrutura** dos fontes, sempre sobre o ambiente que você já tem conectado no **VS Code/Kiro**.
 
-> O **TOTVS MCP** é **experimental** (`**TOTVS MCP** (Exp)`). Ferramentas, parâmetros e mensagens podem mudar em versões futuras.
+> O **TOTVS MCP** é **experimental** (`TOTVS MCP (Exp)`). Ferramentas, parâmetros e mensagens podem mudar em versões futuras.
 
 ## MCP (Model Context Protocol)
 
@@ -25,7 +25,7 @@ Assim como os protocolos **LSP** (_Language Server Protocol_) e **DAP** (_Debug 
 - O servidor roda dentro da própria extensão (_extension host_) e usa o transporte **HTTP (_Streamable HTTP_)**, no endereço `http://127.0.0.1:<porta>/mcp`.
 - A porta é livre e escolhida a cada início. Cada janela do **VS Code/Kiro** possui o seu próprio servidor.
 - Atende **somente a máquina local** (_loopback_) e exige um **_token_** (`Authorization: Bearer ...`), gerado a cada início e entregue automaticamente ao **VS Code/Kiro**. O _token_ nunca é gravado no _log_.
-- O servidor **vem ligado** (`totvsLanguageServer.mcp.enable` = `true`). A extensão se registra no VS Code como um provedor de servidores MCP (`**TOTVS MCP**`) e o servidor é iniciado quando o VS Code consulta os servidores disponíveis. No Kiro, o servidor é iniciado ao abrir a área de trabalho (veja [Kiro](#kiro)). Nesse momento é exibida a notificação `**TOTVS MCP** iniciado em http://127.0.0.1:<porta>/mcp`.
+- O servidor **vem ligado** (`totvsLanguageServer.mcp.enable` = `true`). A extensão se registra no VS Code como um provedor de servidores MCP (`TOTVS MCP`) e o servidor é iniciado quando o VS Code consulta os servidores disponíveis. No Kiro, o servidor é iniciado ao abrir a área de trabalho (veja [Kiro](#kiro)). Nesse momento é exibida a notificação `TOTVS MCP iniciado em http://127.0.0.1:<porta>/mcp`.
 - As ferramentas operam sobre o **servidor/ambiente atualmente conectado** e sobre o _Language Server_ (LS) da extensão. Portanto, para compilar ou aplicar _patch_, conecte-se antes a um servidor, como faria normalmente.
 
 Fluxo básico:
@@ -55,13 +55,13 @@ flowchart TD
    }
    ```
 
-2. Abra o _chat_ do assistente de IA. O servidor `**TOTVS MCP**` passa a constar na lista de servidores MCP (comando `MCP: List Servers`).
+2. Abra o _chat_ do assistente de IA. O servidor `TOTVS MCP` passa a constar na lista de servidores MCP (comando `MCP: List Servers`).
 3. Na primeira utilização, o VS Code pede para **confiar** no servidor. Confirme.
 4. Verifique as ferramentas disponíveis no ícone de ferramentas do _chat_ (devem constar as `tds_*`).
 
 Para desligar, volte a configuração para `false`. O servidor é finalizado imediatamente.
 
-> **Dica**: se o servidor não aparecer, recarregue a janela (`Developer: Reload Window`) e consulte o canal de saída `**TOTVS MCP**` (veja [Registro de atividades](#registro-de-atividades-log)).
+> **Dica**: se o servidor não aparecer, recarregue a janela (`Developer: Reload Window`) e consulte o canal de saída `TOTVS MCP` (veja [Registro de atividades](#registro-de-atividades-log)).
 
 ## Comandos
 
@@ -71,7 +71,7 @@ Acessíveis pela paleta de comandos (`Ctrl+Shift+P`):
 | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `TOTVS: Iniciar servidor MCP`                                    | Inicia o servidor, se ainda não estiver ativo. Exibe a notificação com a URL.                                                                                                                                                       |
 | `TOTVS: Parar servidor MCP`                                      | Finaliza o servidor.                                                                                                                                                                                                                |
-| `TOTVS: Mostrar log do servidor MCP`                             | Abre o canal de saída `**TOTVS MCP**`.                                                                                                                                                                                              |
+| `TOTVS: Mostrar log do servidor MCP`                             | Abre o canal de saída `TOTVS MCP`.                                                                                                                                                                                              |
 | `TOTVS: Reiniciar estado do contexto de IA (instruções e skill)` | Apaga o contexto de IA da área de trabalho (no VS Code: instruções do Copilot; no Kiro: _steering_, _skill_ e a entrada `totvs-mcp` do `mcp.json`) e refaz as perguntas. Veja [Contexto de IA](#contexto-de-ia-instruções-e-skill). |
 
 Normalmente os comandos de iniciar e parar não são necessários: o servidor é iniciado automaticamente, pois a configuração `mcp.enable` vem ligada.
@@ -308,9 +308,9 @@ Quando informado, o arquivo recebe **sempre o log completo** (equivalente a `deb
 
 | Sintoma                                    | O que verificar                                                                                                                            |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| O servidor `**TOTVS MCP**` não aparece     | `totvsLanguageServer.mcp.enable` está `true`? Recarregue a janela. Veja o canal `**TOTVS MCP**` e o `MCP: List Servers`.                   |
+| O servidor `TOTVS MCP` não aparece     | `totvsLanguageServer.mcp.enable` está `true`? Recarregue a janela. Veja o canal `TOTVS MCP` e o `MCP: List Servers`.                   |
 | As ferramentas não aparecem no _chat_      | O _chat_ está em modo _Agent_? As ferramentas `tds_*` estão marcadas no ícone de ferramentas? Reinicie o servidor em `MCP: List Servers`.  |
-| O modelo não usa a ferramenta              | Cite o nome da ferramenta no pedido (ex.: "use `tds_document_symbols`"). Se houver outra extensão com ferramenta equivalente, desmarque-a. |
+| O modelo não usa a ferramenta              | Cite o nome da ferramenta no pedido (ex.: "use `tds_document_symbols`"). Se houver outra extensão com ferramenta equivalente (por exemplo, uma "ponte" de _Language Server_), desmarque-a. |
 | `tds_compile` não encontra o fonte         | Informe o caminho em `target`. O editor ativo pode não ser o esperado se o foco estiver no _chat_.                                         |
 | `tds_compile` retorna resultados antigos   | Veja o aviso "Diagnostics were not updated before timeout". Verifique a conexão com o servidor e tente novamente.                          |
 | `tds_fix` informa "No problems found"      | Execute antes `tds_syntax_only` (ou compile) para atualizar `Problemas`.                                                                   |
@@ -322,7 +322,7 @@ Para investigar, ative `"totvsLanguageServer.mcp.log": "debug"` e/ou informe um 
 
 ## MCP na extensão TDS-VSCode: integrações complementares
 
-Além do _**TOTVS MCP**_, é possível usar extensões "ponte" (_bridge_) que expõem os recursos do _Language Server_ (navegação, definição, referências, _hover_ etc.) via MCP, para que o assistente de IA compreenda melhor a área de trabalho:
+O **TOTVS MCP** já incorpora as ferramentas de linguagem (navegação, definição, referências, _hover_ etc.). As extensões "ponte" (_bridge_) `sehejjain.lsp-mcp-bridge` (VS Code) e _Kiro LSP MCP_ (Kiro) não são mais necessárias. Se estiverem instaladas, desinstale-as (ou desabilite-as) para evitar ferramentas duplicadas no _chat_.
 
 ### GitHub Copilot
 
@@ -347,8 +347,6 @@ O **Kiro** lê os servidores MCP do arquivo `.kiro/settings/mcp.json` e não con
 ```
 
 > **Atenção:** o arquivo contém o _token_ de acesso, que muda a cada início do servidor. **Não o versione** (inclua `.kiro/settings/mcp.json` no `.gitignore`). Se o arquivo não for um JSON válido, a extensão não o altera e registra o aviso no canal `TOTVS MCP`. Se o Kiro foi encerrado sem parar o servidor, a entrada pode ficar desatualizada até a próxima inicialização.
-
-> Algumas dessas extensões possuem ferramentas equivalentes às do **TOTVS MCP** (por exemplo, símbolos de documento). Havendo duplicidade, o modelo escolhe uma delas; desmarque a que não deseja utilizar na lista de ferramentas do _chat_.
 
 ### Contexto de IA (instruções e skill)
 
@@ -405,7 +403,7 @@ Use o comando quando:
 
 Para que o assistente de IA tenha o melhor contexto da área de trabalho, recomenda-se ajustar as seguintes configurações da extensão (chaves `totvsLanguageServer`):
 
-- **`totvsLanguageServer.editor.index.cache`** (cache de navegação): deve estar ligado, ao menos como `onMemory`. O valor padrão é `off`, o que pode deixar indisponíveis alguns recursos de navegação (DSS) usados pela IA. Valores possíveis:
+- **`totvsLanguageServer.editor.index.cache`** (cache de navegação): deve estar ligado, ao menos como `onMemory`. O valor padrão é `onMemory`; com `off`, alguns recursos de navegação (DSS) usados pela IA podem ficar indisponíveis. Valores possíveis:
 
   - `off`: desliga o cache (não recomendado para uso com IA).
   - `onMemory` (recomendado): cache mantido em memória.

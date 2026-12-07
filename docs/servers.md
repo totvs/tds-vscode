@@ -96,7 +96,7 @@ Pode-se acessá-lo acionando o ícone semelhante a uma engrenagem.
 | --------------------- | --------------------------------------------------------------------------------------- |
 | `version`             | Versão do arquivo. Não editar.                                                          |
 | `includes`           | Lista de pastas global para busca de arquivos de definição. |
-|                       | Utilizada quando não informada na definição do servidor e para o [linter](docs/linter). |
+|                       | Utilizada quando não informada na definição do servidor e para o [linter](./linter.md). |
 | `permissions`        | Lista de permissões.                                                                    |
 | `authorizationtoken`  | Chave de compilação com as permissões.                                                  |
 | `configurations`     | Configurações de servidores registrados para uso.                                       |
