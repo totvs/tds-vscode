@@ -61,7 +61,6 @@ A extensão utiliza os protocolos de comunicação LSP (_Language Server Protoco
 - [Navegação em código](docs/dss.md)
 - [Configurações](docs/configuration.md) da extensão (chaves `totvsLanguageServer`)
 - [API](docs/api.md)
-- [TOTVS MCP](docs/mcp.md)
 
 ## SOBRE O USO DE CHAVES E TOKENS DE COMPILAÇÃO
 

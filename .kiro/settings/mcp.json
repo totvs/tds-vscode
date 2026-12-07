@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "totvs-mcp": {
+      "url": "http://127.0.0.1:58582/mcp",
+      "headers": {
+        "Authorization": "Bearer 4e03daa2131e76462a244157d0993812dee950885a5d9eb3"
+      },
+      "autoApprove": [
+        "tds_ping",
+        "tds_compile",
+        "tds_syntax_only",
+        "tds_fix",
+        "tds_validate_patch",
+        "tds_apply_patch",
+        "tds_document_symbols",
+        "tds_definition",
+        "tds_references",
+        "tds_hover",
+        "tds_completion",
+        "tds_workspace_symbols",
+        "tds_rename_symbol",
+        "tds_format_document",
+        "tds_signature_help",
+        "tds_help"
+      ]
+    }
+  }
+}

@@ -93,14 +93,12 @@
     "@material-ui/data-grid": "4.0.0-alpha.2",
     "@material-ui/icons": "^4.11.3",
     "@material-ui/lab": "^4.11.3-deprecations.1",
-    "@modelcontextprotocol/sdk": "^1.17.5",
     "@totvs/tds-da": "1.4.3",
     "@totvs/tds-ls": "2.2.8",
     "@types/react": "^16.14.20",
     "@types/vscode": "^1.97.2",
     "@vscode/debugadapter": "^1.51.1",
     "@vscode/l10n": "^0.0.16",
-    "zod": "4.6.2",
     "@vscode/webview-ui-toolkit": "^1.2.1",
     "cheerio": "1.0.0-rc.10",
     "core-js": "^3.25.2",
@@ -173,12 +171,6 @@
     "workspaceContains:**/*.tlpp"
   ],
   "contributes": {
-    "mcpServerDefinitionProviders": [
-      {
-        "id": "tds-vscode.mcp",
-        "label": "TOTVS MCP"
-      }
-    ],
     "iconThemes": [
       {
         "id": "tds",
@@ -424,32 +416,6 @@
       "type": "object",
       "title": "TOTVS",
       "properties": {
-        "totvsLanguageServer.mcp.enable": {
-          "scope": "window",
-          "type": "boolean",
-          "default": true,
-          "tags": ["experimental"],
-          "description": "%tds.package.mcp.enable%"
-        },
-        "totvsLanguageServer.mcp.log": {
-          "scope": "window",
-          "type": "string",
-          "enum": ["off", "message", "verbose", "debug"],
-          "enumDescriptions": [
-            "%tds.package.mcp.log.off%",
-            "%tds.package.mcp.log.message%",
-            "%tds.package.mcp.log.verbose%",
-            "%tds.package.mcp.log.debug%"
-          ],
-          "default": "message",
-          "description": "%tds.package.mcp.log%"
-        },
-        "totvsLanguageServer.mcp.logFile": {
-          "scope": "window",
-          "type": "string",
-          "default": "",
-          "description": "%tds.package.mcp.logFile%"
-        },
         "totvsLanguageServer.launch.args": {
           "type": "array",
           "default": [],
@@ -1033,21 +999,6 @@
     },
     "commands": [
       {
-        "command": "totvs-developer-studio.mcp.start",
-        "title": "%tds.package.mcp.start%",
-        "category": "TOTVS"
-      },
-      {
-        "command": "totvs-developer-studio.mcp.showLog",
-        "title": "%tds.package.mcp.showLog%",
-        "category": "TOTVS"
-      },
-      {
-        "command": "totvs-developer-studio.mcp.stop",
-        "title": "%tds.package.mcp.stop%",
-        "category": "TOTVS"
-      },
-      {
         "command": "totvs-developer-studio.cst.sendSource.grapho",
         "title": "Graphic",
         "description": "Sends the active editor content to CST analysis",
@@ -1366,11 +1317,6 @@
       {
         "command": "totvs-developer-studio.welcomePage",
         "title": "%tds.package.welcomePage%",
-        "category": "TOTVS"
-      },
-      {
-        "command": "totvsLanguageServer.iacontext.reset",
-        "title": "%tds.package.iacontext.reset%",
         "category": "TOTVS"
       },
       {
