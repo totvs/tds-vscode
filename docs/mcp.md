@@ -352,6 +352,21 @@ O **Kiro** lê os servidores MCP do arquivo `.kiro/settings/mcp.json` e não con
 
 ### Contexto de IA (instruções e skill)
 
+> No **VS Code** em determinadas organizações da área de trabalho (_workspace_), as instruções podem não ser carregadas.
+>
+> Caso isso aconteça, experimente informar a chave abaixo no `settings.json`:
+
+```json
+"chat.instructionsFilesLocations": {
+    ".github/instructions": true
+}
+```
+
+> Ou criar uma memória do usuário, executando o _prompt_:
+>
+> Sempre leia as instruções (.github/instructions/\*.md) ANTES de qualquer
+> ação com código AdvPL/TLPP/4GL.
+
 Ao abrir a área de trabalho, a extensão oferece gravar arquivos de contexto que orientam o assistente de IA a usar o _Language Server_ e o **TOTVS MCP**:
 
 | Editor      | Arquivo gravado                                            |
