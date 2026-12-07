@@ -770,7 +770,7 @@ export class ServersConfig {
     const localIncludes: string[] = []; //ServersConfig._localIncludes;
     const result: string[] = Array.from(new Set([...localIncludes, ...includes]));
 
-    console.log("Includes list: " + JSON.stringify(result));
+    //console.log("Includes list: " + JSON.stringify(result));
     return result;
   }
 

@@ -60,7 +60,7 @@
     "totvsLanguageServer.mcp.enable": true,
     "totvsLanguageServer.mcp.log": "verbose",
     "totvsLanguageServer.mcp.logFile": "mcp.log",
-    "totvsLanguageServer.linter.callTreeSitter": false,
+    "totvsLanguageServer.linter.callTreeSitter": true,
     "_files.exclude": {
         "**/.tds": true
     },
