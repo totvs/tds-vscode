@@ -74,6 +74,7 @@ Extensões permitidas padrão:
 | `totvsLanguageServer.editor.signatureHelp`     | boolean | `true`                | Controla a ativação da ajuda de assinatura.                                                                                                  |
 | `totvsLanguageServer.editor.codeLens`          | boolean | `true`                | Controla a ativação do CodeLens.                                                                                                             |
 | `totvsLanguageServer.editor.linter.behavior`   | string  | `enableOnlyOpenFiles` | Habilitar o Linter. Valores: `enable` (todos os arquivos da área de trabalho), `enableOnlyOpenFiles` (apenas arquivos em edição), `disable`. |
+| `totvsLanguageServer.linter.callTreeSitter`    | boolean | `true`                | **Experimental.** Novo motor de análise do Linter (_Tree-sitter_). Em caso de problemas, abra um chamado e desligue (`false`).               |
 | `totvsLanguageServer.editor.index.cache`       | string  | `onMemory`            | Persistência do cache de navegação. Valores: `off` (alguns recursos de DSS podem ficar indisponíveis), `onMemory`, `onDisk`.                 |
 
 ### Formatação

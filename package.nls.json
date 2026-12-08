@@ -186,6 +186,7 @@
   "tds.package.editor.linter.behavior.enableOnlyOpenFiles": "Applies only to files being edited.",
   "tds.package.editor.linter.behavior.disable": "Disable the process.",
   "tds.package.dontEdit": "(Don't edit. It can be overwritten.)",
+  "tds.package.linter.callTreeSitter": "Enable call to Tree-sitter for linter analysis. EXPERIMENTAL.",
   "tds.package.formatter.4gl": "4GL formatting",
   "tds.package.formatter.advpl": "AdvPL formatting",
   "tds.package.formatter.maxConsecutiveBlankLines": "Maximum number of consecutive blank lines. Accepted values: from 0 (ignore) to 5.",

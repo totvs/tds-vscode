@@ -26,6 +26,18 @@ Onde:
 - `enableOnlyOpenFiles`: habilita o processo somente nos arquivos em edição e mantém o comportamento como nas versões anteriores.
 - `disable`: desabilita o processo.
 
+## Análise com motor _Tree-sitter_
+
+O _Linter_ passou a contar com um novo motor de análise baseado no [_Tree-sitter_](https://tree-sitter.github.io/), habilitado pela propriedade `totvsLanguageServer.linter.callTreeSitter`.
+
+> **Recurso experimental, ativado por padrão.** Caso apresente problemas (por exemplo, na visão _Estrutura_, na navegação ou no _hover_ em símbolos), abra um chamado relatando o ocorrido e desligue o _Tree-sitter_ no `settings.json`:
+
+```json
+{
+  "totvsLanguageServer.linter.callTreeSitter": false
+}
+```
+
 ## Includes
 
 Como em qualquer compilação de um fonte AdvPL/4GL é necessário que o diretório de _Includes_ esteja configurado corretamente para que o processo funcione como esperado.
