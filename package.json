@@ -721,6 +721,15 @@
           "description": "",
           "markdownDeprecationMessage": "%tds.package.dontEdit%"
         },
+        "totvsLanguageServer.linter.callTreeSitter": {
+          "scope": "window",
+          "type": "boolean",
+          "default": true,
+          "tags": [
+            "experimental"
+          ],
+          "description": "%tds.package.linter.callTreeSitter%"
+        },
         "totvsLanguageServer.editor.index.cache": {
           "scope": "window",
           "type": "string",

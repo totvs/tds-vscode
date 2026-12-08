@@ -186,6 +186,7 @@
   "tds.package.editor.linter.behavior.enableOnlyOpenFiles": "Применяется только к редактируемым файлам.",
   "tds.package.editor.linter.behavior.disable": "Отключает процесс.",
   "tds.package.dontEdit": "(Не редактируйте. Может быть перезаписано.)",
+  "tds.package.linter.callTreeSitter": "Включает использование Tree-sitter для анализа linter. ЭКСПЕРИМЕНТАЛЬНО.",
   "tds.package.formatter.4gl": "Форматирование 4GL",
   "tds.package.formatter.advpl": "Форматирование AdvPL",
   "tds.package.formatter.maxConsecutiveBlankLines": "Максимальное число пустых строк подряд. Допустимые значения: от 0 (игнорировать) до 5.",

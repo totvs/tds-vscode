@@ -186,6 +186,7 @@
   "tds.package.editor.linter.behavior.enableOnlyOpenFiles": "Aplica-se somente aos arquivos em edição.",
   "tds.package.editor.linter.behavior.disable": "Desabilita o processo.",
   "tds.package.dontEdit": "(Não edite. Pode ser sobrescrito.)",
+  "tds.package.linter.callTreeSitter": "Habilita o uso do Tree-sitter na análise do linter. EXPERIMENTAL.",
   "tds.package.formatter.4gl": "Formatação 4GL",
   "tds.package.formatter.advpl": "Formatação AdvPL",
   "tds.package.formatter.maxConsecutiveBlankLines": "Máximo de linhas em branco em sequência. Valores aceitos: de 0 (ignora) a 5.",
