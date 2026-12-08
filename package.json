@@ -100,7 +100,7 @@
     "@types/vscode": "^1.97.2",
     "@vscode/debugadapter": "^1.51.1",
     "@vscode/l10n": "^0.0.16",
-    "zod": "4.6.2",
+    "zod": "4.6.6",
     "@vscode/webview-ui-toolkit": "^1.2.1",
     "cheerio": "1.0.0-rc.10",
     "core-js": "^3.25.2",
