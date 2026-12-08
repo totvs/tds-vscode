@@ -1,0 +1,103 @@
+---
+applyTo: "**/*.{prw,prx,prg,ppx,ppp,tlpp,apw,aph,apl,ahu,th,4gl}"
+name: "AdvPL/TLPP MCP-First"
+description: "TOTVS MCP priority"
+version: "1.0.56"
+---
+
+# Instruções
+
+- Responda em portugues, de forma objetiva.
+- Para tarefas de origem AdvPL/TLPP/4GL neste repositório, utilize a ferramenta TOTVS MCP apropriada (`tds_*`) como sua primeira ação. Para correções de diagnóstico, use `tds_fix` antes de considerar edições manuais de origem.
+- Não comece com pesquisa de texto, leitura manual ou edição manual quando uma ferramenta `tds_*` atender à necessidade. Nenhuma ferramenta `tds_*` retorna o corpo de origem; após localizar um símbolo com `tds_definition` ou `tds_workspace_symbols`, `read_file` é permitido apenas para o intervalo localizado.
+- Se você não tiver certeza de quais ferramentas estão disponíveis, use `tds_help`. Caso a ferramenta MCP esteja indisponível, falhe, retorne resultado vazio ou não cubra a operação, explique o motivo antes de utilizar uma alternativa: "TOTVS MCP indisponível ou sem cobertura (`<ferramenta>`: `<erro>`); procedendo com `<alternativa>`."
+- Antes do resultado, informe quais ferramentas `tds_*` foram utilizadas e o que elas retornaram. Se o MCP não foi usado primeiro sem um motivo válido, corrija a abordagem na mesma resposta.
+
+## Ferramentas e fluxo de trabalho
+
+| Necessidade | Ferramenta |
+| --- | --- |
+| Verifique a conexão MCP | `tds_ping` |
+| Localize um símbolo de espaço de trabalho | `tds_workspace_symbols` |
+| Liste os símbolos em um arquivo | `tds_document_symbols` |
+| Ir para uma definição | `tds_definição` |
+| Mapear usos e impacto | `tds_referências` |
+| Ver tipo, assinatura ou documentação | `tds_hover`, `tds_signature_help`, `tds_completion` |
+| Verifique a sintaxe sem gerar um RPO | `tds_syntax_only` |
+| Compilar | `tds_compile` |
+| Liste ou aplique correções para um diagnóstico | `tds_fix` (`apply=false` apenas lista correções) |
+| Pré-visualizar edições de renomeação ou formatação | `tds_rename_symbol`, `tds_format_document` |
+| Validar e aplicar um patch | `tds_validate_patch`, então `tds_apply_patch` |
+
+- Para investigação, prefira `tds_workspace_symbols`, `tds_definition` e `tds_references`. Use `tds_document_symbols` quando precisar da estrutura de um arquivo.
+- Para corrigir um diagnóstico, obtenha-o com `tds_syntax_only` antes de chamar `tds_fix`; `tds_fix` funciona apenas em diagnósticos existentes.
+- Se algum problema retornar `needs-choice`, interrompa o fluxo de trabalho: pergunte explicitamente no chat qual opção o usuário deseja, listando as opções exatamente como retornadas e identificando a linha. Não escolha sozinho, finalize a resposta ou prossiga para outra validação antes de receber a escolha do usuário. Em seguida, chame `tds_fix` novamente com o mesmo arquivo, `line` e `choice` (número de opção baseado em 1). Se houver opções pendentes em várias linhas, peça uma escolha para cada linha e aplique cada uma com sua chamada correspondente.
+- `tds_rename_symbol` e `tds_format_document` retornam visualizações e não alteram arquivos. Aplique suas edições usando o procedimento de codificação abaixo.
+- Depois de aplicar `tds_fix`, `tds_apply_patch` ou edições manuais (incluindo renomeação e formatação de visualizações), execute `tds_syntax_only` e relate o resultado. Se a validação falhar, corrija e valide novamente, no máximo três vezes; em seguida, relate os diagnósticos restantes.
+- `tds_compile` e `tds_syntax_only` salvam todos os arquivos abertos com alterações pendentes. Avise o usuário antes de executá-los se outros arquivos tiverem edições não salvas e informe quais arquivos foram salvos.
+- `tds_compile` requer um servidor conectado. Sem conexão, informe ao usuário e use `tds_syntax_only`.
+- Editar manualmente as fontes somente se a ferramenta TOTVS correspondente retornar erro, resultado vazio ou não suportar a operação. Explique o porquê antes de usar uma alternativa de edição manual e indique que as opções de correção do MCP não foram consultadas e por quê.
+
+## Codificação
+
+- Fontes AdvPL/TLPP/4GL usam Windows-1252 (cp1252). Nunca salve-os como UTF-8.
+- Não use `str_replace`, `fs_write` ou `fs_append` nessas fontes: eles podem corromper caracteres acentuados ou reescrever o arquivo como UTF-8. `tds_fix` é seguro porque edita o buffer do editor, que preserva a codificação do arquivo configurada.
+- Para edições manuais, leia e grave explicitamente o arquivo como cp1252 no PowerShell:
+
+```PowerShell
+$p = '<caminho absoluto>'
+$enc = [Texto.Encoding]::GetEncoding(1252)
+$s = $enc.GetString([IO.File]::ReadAllBytes($p))
+$old = '<texto antigo>'
+if (-not $s.Contains($old)) { throw 'texto antigo não encontrado' }
+$s = $s.Replace($old, '<novo texto>')
+[IO.File]::WriteAllBytes($p, $enc.GetBytes($s))
+```
+
+- Escreva novo texto apenas com ASCII. Para acentos inevitáveis, use códigos de caracteres, por exemplo `[char]0xE7` para `ç`. Preservar os finais de linha existentes.
+- Após cada edição manual, verifique os bytes:
+
+```PowerShell
+$h = [BitConverter]::ToString([IO.File]::ReadAllBytes($p))
+$h -match 'EF-BF-BD|C3-[89AB][0-9A-F]'
+```
+
+`True` indica sequências de acentos U+FFFD ou UTF-8; restaure o arquivo e informe o usuário.
+
+## Instruções para ajustes de código AdvPL/TLPP
+
+### Usando a ferramenta tds_fix
+
+#### Quando existem múltiplas opções de correção
+
+Quando `tds_fix` retorna múltiplas opções de correção para um problema, **sempre solicite ao usuário que escolha qual opção deseja aplicar** usando a ferramenta `ask_user`, em vez de assumir automaticamente uma das opções.
+
+##### Exemplo de comportamento esperado:
+
+```
+Problema encontrado na linha 6:
+  - Código: W0003
+  - Mensagem: "Variável local XX nunca usada"
+
+Opções disponíveis:
+  1. Remova a variável não utilizada 'xx'
+  2. Comente a variável não utilizada 'xx'
+  3. Remova todas as variáveis não utilizadas do arquivo
+  4. Comente todas as variáveis não utilizadas no arquivo
+
+Qual opção você deseja aplicar?
+```
+
+#### Implementação:
+
+Use `ask_user` com um esquema `enum` para apresentar as opções ao usuário, aguarde sua escolha e então aplique `tds_fix` com `choice` apontando para o índice (baseado em 1) da opção escolhida.
+
+### Vantagens
+
+- Respeita a intenção do usuário
+- Evite aplicar correções indesejadas
+- Diferentes opções podem ter diferentes implicações no código
+
+## Antes de terminar
+
+Relate as ferramentas `tds_*` usadas e seus resultados, o resultado final `tds_syntax_only`, quaisquer falhas e alternativas usadas, escolhas do usuário entre correções e quais arquivos foram salvos ou não salvos.
