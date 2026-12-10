@@ -162,15 +162,19 @@ export function getLanguageClient(
 
       // O language server pode reiniciar sozinho ("Connection to server got
       // closed. Server will restart."), o que derruba a conexao com o AppServer.
-      // Ao voltar ao estado Running, aplica a mesma regra de reconexao.
+      // Ao voltar ao estado Running, aplica a mesma regra de reconexao, mas
+      // somente com "reconnectWorkspaceServer" ligada: com ela desligada (padrao)
+      // o comportamento anterior da extensao fica inalterado.
       context.subscriptions.push(
         languageClient.onDidChangeState((event) => {
-          if (event.newState === State.Running && event.oldState !== State.Running) {
+          const config = vscode.workspace.getConfiguration("totvsLanguageServer");
+          if (
+            config.get("reconnectWorkspaceServer") &&
+            event.newState === State.Running &&
+            event.oldState !== State.Running
+          ) {
             languageClient.outputChannel.appendLine("Language Server restarted: applying reconnection settings.");
-            doStartupReconnect(
-              context,
-              vscode.workspace.getConfiguration("totvsLanguageServer")
-            );
+            doStartupReconnect(context, config);
           }
         })
       );
