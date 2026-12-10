@@ -673,7 +673,31 @@ export function reconnectWorkspaceServer(memento: vscode.Memento): boolean {
     return false;
   }
 
-  reconnectServer(serverItem, value.environment, ConnTypeIds.CONNT_DEBUGGER);
+  vscode.window.withProgress(
+    {
+      location: vscode.ProgressLocation.Window,
+      title: vscode.l10n.t("Reconnecting to the server {0}", serverItem.name),
+    },
+    async () => {
+      const ok = await doReconnect(
+        serverItem,
+        value.environment,
+        ConnTypeIds.CONNT_DEBUGGER
+      ).then(
+        (result) => result,
+        () => false
+      );
+      if (!ok) {
+        vscode.window.showWarningMessage(
+          vscode.l10n.t(
+            "Could not reconnect to the server {0} ({1}) used in this folder. Connect manually.",
+            serverItem.name,
+            value.environment
+          )
+        );
+      }
+    }
+  );
   return true;
 }
 
