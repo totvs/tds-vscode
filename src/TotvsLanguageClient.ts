@@ -9,7 +9,7 @@ import {
 } from "vscode-languageclient/node";
 
 import { chmodSync, statSync } from "fs";
-import { reconnectLastServer } from "./serversView";
+import { reconnectLastServer, reconnectWorkspaceServer } from "./serversView";
 import { TotvsLanguageClientA } from "./TotvsLanguageClientA";
 import { IServerNotificationInfo, IUsageStatusInfo, ILoginWithOIDCInfo } from './protocolMessages';
 import { updateUsageBarItem } from "./statusBar";
@@ -157,8 +157,16 @@ export function getLanguageClient(
       //languageClient.outputChannel.appendLine("**** initializeResult");
       //languageClient.outputChannel.appendLine(JSON.stringify(languageClient.initializeResult, undefined, "  "));
 
+      // Servidor da pasta/workspace tem precedencia; sem registro para a pasta,
+      // vale a configuracao "reconnectLastServer".
+      let isReconnectWorkspaceServer = configADVPL.get("reconnectWorkspaceServer");
+      let reconnected = false;
+      if (isReconnectWorkspaceServer) {
+        reconnected = reconnectWorkspaceServer(context.workspaceState);
+      }
+
       let isReconnectLastServer = configADVPL.get("reconnectLastServer");
-      if (isReconnectLastServer) {
+      if (!reconnected && isReconnectLastServer) {
         reconnectLastServer();
       }
     })
