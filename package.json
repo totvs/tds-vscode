@@ -556,6 +556,11 @@
           "default": true,
           "description": "%tds.package.reconnectLastServer%"
         },
+        "totvsLanguageServer.reconnectWorkspaceServer": {
+          "type": "boolean",
+          "default": false,
+          "description": "%tds.package.reconnectWorkspaceServer%"
+        },
         "totvsLanguageServer.compilation.generatePpoFile": {
           "type": "boolean",
           "default": false,

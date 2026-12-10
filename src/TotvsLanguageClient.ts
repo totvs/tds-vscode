@@ -5,11 +5,12 @@ import {
 } from "vscode-languageclient";
 
 import {
-  ServerOptions
+  ServerOptions,
+  State
 } from "vscode-languageclient/node";
 
 import { chmodSync, statSync } from "fs";
-import { reconnectLastServer } from "./serversView";
+import { reconnectLastServer, reconnectWorkspaceServer } from "./serversView";
 import { TotvsLanguageClientA } from "./TotvsLanguageClientA";
 import { IServerNotificationInfo, IUsageStatusInfo, ILoginWithOIDCInfo } from './protocolMessages';
 import { updateUsageBarItem } from "./statusBar";
@@ -157,10 +158,26 @@ export function getLanguageClient(
       //languageClient.outputChannel.appendLine("**** initializeResult");
       //languageClient.outputChannel.appendLine(JSON.stringify(languageClient.initializeResult, undefined, "  "));
 
-      let isReconnectLastServer = configADVPL.get("reconnectLastServer");
-      if (isReconnectLastServer) {
-        reconnectLastServer();
-      }
+      doStartupReconnect(context, configADVPL);
+
+      // O language server pode reiniciar sozinho ("Connection to server got
+      // closed. Server will restart."), o que derruba a conexao com o AppServer.
+      // Ao voltar ao estado Running, aplica a mesma regra de reconexao, mas
+      // somente com "reconnectWorkspaceServer" ligada: com ela desligada (padrao)
+      // o comportamento anterior da extensao fica inalterado.
+      context.subscriptions.push(
+        languageClient.onDidChangeState((event) => {
+          const config = vscode.workspace.getConfiguration("totvsLanguageServer");
+          if (
+            config.get("reconnectWorkspaceServer") &&
+            event.newState === State.Running &&
+            event.oldState !== State.Running
+          ) {
+            languageClient.outputChannel.appendLine("Language Server restarted: applying reconnection settings.");
+            doStartupReconnect(context, config);
+          }
+        })
+      );
     })
     .catch((e: any) => {
       console.error(e);
@@ -168,6 +185,25 @@ export function getLanguageClient(
     });
 
   return languageClient;
+}
+
+/**
+ * Reconexao automatica na inicializacao (e apos reinicio do language server).
+ * Servidor da pasta/workspace tem precedencia; sem registro para a pasta,
+ * vale a configuracao "reconnectLastServer".
+ */
+function doStartupReconnect(
+  context: vscode.ExtensionContext,
+  configADVPL: vscode.WorkspaceConfiguration
+) {
+  let reconnected = false;
+  if (configADVPL.get("reconnectWorkspaceServer")) {
+    reconnected = reconnectWorkspaceServer(context.workspaceState);
+  }
+
+  if (!reconnected && configADVPL.get("reconnectLastServer")) {
+    reconnectLastServer();
+  }
 }
 
 function loginWithOidc(params: ILoginWithOIDCInfo): void {
