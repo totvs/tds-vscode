@@ -8,6 +8,3 @@ User Function ContaDeUmADez()
 	Next
 
 Return Nil
-
-user function ContaDeUmADez()
-
