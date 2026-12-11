@@ -11,7 +11,7 @@ assignees: ''
 ## Before opening an issue
 
 - Make sure the extension is up to date.
-- See [Resolução de Problemas](TROUBLESHOOTING.md#problemas-gerais), with common and/or known occurrences.
+- See [Resolução de Problemas](https://github.com/totvs/tds-vscode/blob/master/TROUBLESHOOTING.md#problemas-gerais), with common and/or known occurrences.
 
 ## Enter the data below
 

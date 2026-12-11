@@ -60,7 +60,7 @@ Quando o identificador aparece mais de uma vez na mesma linha, a correção atua
 
 ## Variável do comando FOR não declarada como `Local`
 
-Problema `For variable is not Local` (código 4: C0004, erro, no modo _Tree-sitter_; W0004, aviso, no modo padrão).
+Problema `For variable is not Local` (código C0004, erro, no modo _Tree-sitter_; código W0004, aviso, no modo padrão).
 
 Correção oferecida:
 
