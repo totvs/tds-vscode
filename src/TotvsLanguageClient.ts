@@ -14,6 +14,7 @@ import { TotvsLanguageClientA } from "./TotvsLanguageClientA";
 import { IServerNotificationInfo, IUsageStatusInfo, ILoginWithOIDCInfo } from './protocolMessages';
 import { updateUsageBarItem } from "./statusBar";
 import { getLanguageServerSettings } from './server/languageServerSettings';
+import { openTabSources } from "./openedDocuments";
 
 export function getLanguageClient(
   context: vscode.ExtensionContext
@@ -153,6 +154,10 @@ export function getLanguageClient(
       if (serverInfo) {
         languageClient.outputChannel.appendLine(`                     Version: ${serverInfo.name} ${serverInfo.version}`);
       }
+
+      openTabSources(languageClient).then(() => {
+        languageClient.outputChannel.appendLine(`Notificação de fontes abertas com sucesso`);
+      });
 
       //languageClient.outputChannel.appendLine("**** initializeResult");
       //languageClient.outputChannel.appendLine(JSON.stringify(languageClient.initializeResult, undefined, "  "));

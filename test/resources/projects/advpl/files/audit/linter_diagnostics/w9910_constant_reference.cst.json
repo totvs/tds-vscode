@@ -1,0 +1,521 @@
+{
+  "type": "source_file",
+  "startLine": 0,
+  "startColumn": 0,
+  "endLine": 9,
+  "endColumn": 0,
+  "isNamed": true,
+  "children": [
+    {
+      "type": "line_comment",
+      "startLine": 0,
+      "startColumn": 0,
+      "endLine": 0,
+      "endColumn": 73,
+      "isNamed": true,
+      "text": "// Do not submit this file to the repository if any corrections are made."
+    },
+    {
+      "type": "FunctionDef",
+      "startLine": 1,
+      "startColumn": 0,
+      "endLine": 7,
+      "endColumn": 0,
+      "isNamed": true,
+      "children": [
+        {
+          "type": "kw_function",
+          "startLine": 1,
+          "startColumn": 0,
+          "endLine": 1,
+          "endColumn": 8,
+          "isNamed": true,
+          "text": "Function"
+        },
+        {
+          "type": "identifier",
+          "fieldName": "name",
+          "startLine": 1,
+          "startColumn": 9,
+          "endLine": 1,
+          "endColumn": 14,
+          "isNamed": true,
+          "text": "W9910"
+        },
+        {
+          "type": "parmDef",
+          "fieldName": "parameters",
+          "startLine": 1,
+          "startColumn": 14,
+          "endLine": 1,
+          "endColumn": 16,
+          "isNamed": true,
+          "text": "()"
+        },
+        {
+          "type": "function_body",
+          "fieldName": "body",
+          "startLine": 3,
+          "startColumn": 1,
+          "endLine": 7,
+          "endColumn": 0,
+          "isNamed": true,
+          "children": [
+            {
+              "type": "MainExprStat",
+              "startLine": 3,
+              "startColumn": 1,
+              "endLine": 4,
+              "endColumn": 0,
+              "isNamed": true,
+              "children": [
+                {
+                  "type": "mainExpression",
+                  "startLine": 3,
+                  "startColumn": 1,
+                  "endLine": 3,
+                  "endColumn": 20,
+                  "isNamed": true,
+                  "children": [
+                    {
+                      "type": "Expression",
+                      "startLine": 3,
+                      "startColumn": 1,
+                      "endLine": 3,
+                      "endColumn": 20,
+                      "isNamed": true,
+                      "children": [
+                        {
+                          "type": "FunctionCall",
+                          "startLine": 3,
+                          "startColumn": 1,
+                          "endLine": 3,
+                          "endColumn": 20,
+                          "isNamed": true,
+                          "children": [
+                            {
+                              "type": "identifier",
+                              "fieldName": "function",
+                              "startLine": 3,
+                              "startColumn": 1,
+                              "endLine": 3,
+                              "endColumn": 11,
+                              "isNamed": true,
+                              "text": "ByRefParam"
+                            },
+                            {
+                              "type": "parmList",
+                              "fieldName": "arguments",
+                              "startLine": 3,
+                              "startColumn": 11,
+                              "endLine": 3,
+                              "endColumn": 20,
+                              "isNamed": true,
+                              "children": [
+                                {
+                                  "type": "mainExpression",
+                                  "startLine": 3,
+                                  "startColumn": 12,
+                                  "endLine": 3,
+                                  "endColumn": 19,
+                                  "isNamed": true,
+                                  "children": [
+                                    {
+                                      "type": "Expression",
+                                      "startLine": 3,
+                                      "startColumn": 12,
+                                      "endLine": 3,
+                                      "endColumn": 19,
+                                      "isNamed": true,
+                                      "children": [
+                                        {
+                                          "type": "RefExpression",
+                                          "startLine": 3,
+                                          "startColumn": 12,
+                                          "endLine": 3,
+                                          "endColumn": 19,
+                                          "isNamed": true,
+                                          "children": [
+                                            {
+                                              "type": "varRef",
+                                              "startLine": 3,
+                                              "startColumn": 12,
+                                              "endLine": 3,
+                                              "endColumn": 13,
+                                              "isNamed": true,
+                                              "text": "@"
+                                            },
+                                            {
+                                              "type": "factorBase",
+                                              "fieldName": "argument",
+                                              "startLine": 3,
+                                              "startColumn": 13,
+                                              "endLine": 3,
+                                              "endColumn": 19,
+                                              "isNamed": true,
+                                              "children": [
+                                                {
+                                                  "type": "string",
+                                                  "startLine": 3,
+                                                  "startColumn": 13,
+                                                  "endLine": 3,
+                                                  "endColumn": 19,
+                                                  "isNamed": true,
+                                                  "text": "\"text\""
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "line_comment",
+                  "startLine": 3,
+                  "startColumn": 42,
+                  "endLine": 3,
+                  "endColumn": 103,
+                  "isNamed": true,
+                  "text": "// W9910: invalid constant argument as reference ( @<const> )"
+                }
+              ]
+            },
+            {
+              "type": "MainExprStat",
+              "startLine": 4,
+              "startColumn": 1,
+              "endLine": 5,
+              "endColumn": 0,
+              "isNamed": true,
+              "children": [
+                {
+                  "type": "mainExpression",
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4,
+                  "endColumn": 29,
+                  "isNamed": true,
+                  "children": [
+                    {
+                      "type": "Expression",
+                      "startLine": 4,
+                      "startColumn": 1,
+                      "endLine": 4,
+                      "endColumn": 29,
+                      "isNamed": true,
+                      "children": [
+                        {
+                          "type": "FunctionCall",
+                          "startLine": 4,
+                          "startColumn": 1,
+                          "endLine": 4,
+                          "endColumn": 29,
+                          "isNamed": true,
+                          "children": [
+                            {
+                              "type": "identifier",
+                              "fieldName": "function",
+                              "startLine": 4,
+                              "startColumn": 1,
+                              "endLine": 4,
+                              "endColumn": 11,
+                              "isNamed": true,
+                              "text": "__CopyFile"
+                            },
+                            {
+                              "type": "parmList",
+                              "fieldName": "arguments",
+                              "startLine": 4,
+                              "startColumn": 11,
+                              "endLine": 4,
+                              "endColumn": 29,
+                              "isNamed": true,
+                              "children": [
+                                {
+                                  "type": "mainExpression",
+                                  "startLine": 4,
+                                  "startColumn": 12,
+                                  "endLine": 4,
+                                  "endColumn": 19,
+                                  "isNamed": true,
+                                  "children": [
+                                    {
+                                      "type": "Expression",
+                                      "startLine": 4,
+                                      "startColumn": 12,
+                                      "endLine": 4,
+                                      "endColumn": 19,
+                                      "isNamed": true,
+                                      "children": [
+                                        {
+                                          "type": "string",
+                                          "startLine": 4,
+                                          "startColumn": 12,
+                                          "endLine": 4,
+                                          "endColumn": 19,
+                                          "isNamed": true,
+                                          "text": "\"a.txt\""
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "mainExpression",
+                                  "startLine": 4,
+                                  "startColumn": 21,
+                                  "endLine": 4,
+                                  "endColumn": 28,
+                                  "isNamed": true,
+                                  "children": [
+                                    {
+                                      "type": "Expression",
+                                      "startLine": 4,
+                                      "startColumn": 21,
+                                      "endLine": 4,
+                                      "endColumn": 28,
+                                      "isNamed": true,
+                                      "children": [
+                                        {
+                                          "type": "string",
+                                          "startLine": 4,
+                                          "startColumn": 21,
+                                          "endLine": 4,
+                                          "endColumn": 28,
+                                          "isNamed": true,
+                                          "text": "\"b.txt\""
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "line_comment",
+                  "startLine": 4,
+                  "startColumn": 42,
+                  "endLine": 4,
+                  "endColumn": 85,
+                  "isNamed": true,
+                  "text": "// W9910: Copyfile is for internal use only"
+                }
+              ]
+            },
+            {
+              "type": "Return1",
+              "startLine": 5,
+              "startColumn": 0,
+              "endLine": 7,
+              "endColumn": 0,
+              "isNamed": true,
+              "children": [
+                {
+                  "type": "kw_return",
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "endLine": 5,
+                  "endColumn": 6,
+                  "isNamed": true,
+                  "text": "Return"
+                },
+                {
+                  "type": "mainExpression",
+                  "startLine": 5,
+                  "startColumn": 7,
+                  "endLine": 5,
+                  "endColumn": 10,
+                  "isNamed": true,
+                  "children": [
+                    {
+                      "type": "Expression",
+                      "startLine": 5,
+                      "startColumn": 7,
+                      "endLine": 5,
+                      "endColumn": 10,
+                      "isNamed": true,
+                      "children": [
+                        {
+                          "type": "nil",
+                          "startLine": 5,
+                          "startColumn": 7,
+                          "endLine": 5,
+                          "endColumn": 10,
+                          "isNamed": true,
+                          "children": [
+                            {
+                              "type": "kw_nil",
+                              "startLine": 5,
+                              "startColumn": 7,
+                              "endLine": 5,
+                              "endColumn": 10,
+                              "isNamed": true,
+                              "text": "Nil"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FunctionDef",
+      "startLine": 7,
+      "startColumn": 0,
+      "endLine": 9,
+      "endColumn": 0,
+      "isNamed": true,
+      "children": [
+        {
+          "type": "kw_static",
+          "startLine": 7,
+          "startColumn": 0,
+          "endLine": 7,
+          "endColumn": 6,
+          "isNamed": true,
+          "text": "Static"
+        },
+        {
+          "type": "kw_function",
+          "startLine": 7,
+          "startColumn": 7,
+          "endLine": 7,
+          "endColumn": 15,
+          "isNamed": true,
+          "text": "Function"
+        },
+        {
+          "type": "identifier",
+          "fieldName": "name",
+          "startLine": 7,
+          "startColumn": 16,
+          "endLine": 7,
+          "endColumn": 26,
+          "isNamed": true,
+          "text": "ByRefParam"
+        },
+        {
+          "type": "parmDef",
+          "fieldName": "parameters",
+          "startLine": 7,
+          "startColumn": 26,
+          "endLine": 7,
+          "endColumn": 34,
+          "isNamed": true,
+          "children": [
+            {
+              "type": "identList",
+              "startLine": 7,
+              "startColumn": 27,
+              "endLine": 7,
+              "endColumn": 33,
+              "isNamed": true,
+              "children": [
+                {
+                  "type": "identEle",
+                  "startLine": 7,
+                  "startColumn": 27,
+                  "endLine": 7,
+                  "endColumn": 33,
+                  "isNamed": true,
+                  "children": [
+                    {
+                      "type": "identifier",
+                      "startLine": 7,
+                      "startColumn": 27,
+                      "endLine": 7,
+                      "endColumn": 33,
+                      "isNamed": true,
+                      "text": "cValue"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "function_body",
+          "fieldName": "body",
+          "startLine": 8,
+          "startColumn": 0,
+          "endLine": 9,
+          "endColumn": 0,
+          "isNamed": true,
+          "children": [
+            {
+              "type": "Return1",
+              "startLine": 8,
+              "startColumn": 0,
+              "endLine": 9,
+              "endColumn": 0,
+              "isNamed": true,
+              "children": [
+                {
+                  "type": "kw_return",
+                  "startLine": 8,
+                  "startColumn": 0,
+                  "endLine": 8,
+                  "endColumn": 6,
+                  "isNamed": true,
+                  "text": "Return"
+                },
+                {
+                  "type": "mainExpression",
+                  "startLine": 8,
+                  "startColumn": 7,
+                  "endLine": 8,
+                  "endColumn": 13,
+                  "isNamed": true,
+                  "children": [
+                    {
+                      "type": "Expression",
+                      "startLine": 8,
+                      "startColumn": 7,
+                      "endLine": 8,
+                      "endColumn": 13,
+                      "isNamed": true,
+                      "children": [
+                        {
+                          "type": "identifier",
+                          "startLine": 8,
+                          "startColumn": 7,
+                          "endLine": 8,
+                          "endColumn": 13,
+                          "isNamed": true,
+                          "text": "cValue"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+// Do not submit this file to the repository if any corrections are made.
+// C9901: em fonte TLPP o compilador publica "More parameters used in function call than expected at line N"
+// como erro (codigo C9901); no AdvPL (.prw) o mesmo caso e o aviso W0016.
+Function C9901()
+	TwoParams(1, 2, 3)                       // C9901: more parameters used in function call than expected
+Return Nil
+
+Static Function TwoParams(nA, nB)
+Return nA + nB

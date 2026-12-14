@@ -33,9 +33,9 @@ Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP
 - [Inspeção](docs/rpo-inspector.md) do _RPO_
 - [Geração de cliente de serviço web](docs/ws-client-generation.md) (_Web Service_)
 - [Monitoramento](docs/monitor.md) de servidores
-- [RPO Seguro](docs/rpo.md#Token_de_RPO)
+- [RPO Seguro](docs/rpo.md#token-de-rpo)
 - [TDS-Cli](https://github.com/totvs/tds-ls/blob/master/TDS-CLi.md) compilação por linha de comando. Da mesma forma que o Eclipse, essa extensão do VSCode possui uma ferramenta de compilação em linha de comando.
-- [Navegação em código](docs/navigator.md)
+- [Navegação em código](docs/dss.md)
 
 ## Guia rápido
 
@@ -58,7 +58,7 @@ No primeiro uso da extensão em um projeto, lhe será apresentada as [Boas Vinda
 - Abra (ou crie) o arquivo para edição e faça o desenvolvimento necessário
 - [Compile](docs/compilation.md) acionando o atalho `ctrl+F9` ou o menu de contexto sobre o arquivo ou recurso
 - Corrija eventuais erros de compilação apresentados na visão `Problems`
-- [Execute/depure](docs/debugging.md) o `Smartclient` configurado na página de `Boas vindas` ou direto no arquivo `.vscode\launch.json`
+- [Execute/depure](docs/debugger.md) o `Smartclient` configurado na página de `Boas vindas` ou direto no arquivo `.vscode\launch.json`
 
 > Para detalhes dos processos, acesse as ligações (_links_).\
 > A visualização ou não das `Boas Vindas` pode ser efetuada em `File | Preferences | Settings | Extensions | TOTVS | Welcome Page`.
