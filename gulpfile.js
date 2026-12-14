@@ -10,7 +10,7 @@ const vsce = require("@vscode/vsce");
 const ts = require("gulp-typescript");
 const typescript = require("typescript");
 const sourcemaps = require("gulp-sourcemaps");
-const del = require("del");
+const { deleteAsync: del } = require("del");
 
 const es = require("event-stream");
 const nls = require("@vscode/l10n-dev");
