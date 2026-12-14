@@ -15,6 +15,7 @@
   "tds.package.show.console.on.compile": "Отображать консоль после компиляции",
   "tds.package.show.banner": "Отображает баннер при запуске",
   "tds.package.reconnectLastServer": "Повторно подключиться при запуске к последнему подключенному серверу.",
+  "tds.package.reconnectWorkspaceServer": "When opening a folder/workspace, reconnect to the server and environment last used in it. Takes precedence over 'Reconnect Last Server'. Disconnecting manually stops the reconnection for that folder.",
   "tds.package.generate.ppo": "Сгенерировать файл PPO.",
   "tds.package.show.precompile": "Показать команду предварительной компиляции.",
   "tds.package.compilation.commit": "Подтверждать компиляцию с ошибками/предупреждениями",

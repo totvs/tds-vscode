@@ -373,6 +373,7 @@
   "Connecting to the server {0}": "Подключение к серверу {0}",
   "Authenticating user [{0}] in server [{1}]": "Аутентификация пользователя [{0}] на сервере [{1}]",
   "Reconnecting to the server {0}": "Повторное подключение к серверу {0}",
+  "Could not reconnect to the server {0} ({1}) used in this folder. Connect manually.": "Could not reconnect to the server {0} ({1}) used in this folder. Connect manually.",
   "Select server/environment": "Выберите сервер/среду",
   "Select a server and environment in the server view": "Выберите сервер и среду в представлении сервера.",
   "Input RPO token": "Введите токен RPO",

@@ -15,6 +15,7 @@
   "tds.package.show.console.on.compile": "Exibir console na compilação",
   "tds.package.show.banner": "Apresenta banner na inicialização",
   "tds.package.reconnectLastServer": "Reconectar ao último servidor conectado na inicialização.",
+  "tds.package.reconnectWorkspaceServer": "Ao abrir uma pasta/workspace, reconectar ao servidor e ambiente usados por último nela. Tem precedência sobre 'Reconnect Last Server'. Desconectar manualmente encerra a reconexão para aquela pasta.",
   "tds.package.generate.ppo": "Gere arquivo PPO.",
   "tds.package.show.precompile": "Mostrar comando pré compilador.",
   "tds.package.compilation.commit": "Comitar a compilação com erros/alertas",
