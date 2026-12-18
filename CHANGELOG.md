@@ -1,6 +1,6 @@
 # Changelog
 
-## Versão [2.2.0]
+## Versão [2.2.1]
 
 ### Depreciado
 
@@ -15,7 +15,11 @@ As ferramentas de modelo de linguagem (_LM Tools_) foram removidas devido a desc
 
 Essas extensões não são mais necessária e seu uso foi descontinuado, pois suas funcionalidades agora fazem parte do _TOTVS MCP_. Caso a tenha instalado, desinstale-as (ou desabilite) para evitar ferramentas duplicadas no _chat_.
 
-### Novidades
+### Melhorias
+
+#### Remoção do QT
+
+Foi removido o framework de desenvolvimento do QT nos binários do LS e DA. Com isso passamos a gerar um binário sem esse framework deixando o código mais simples e enxuto.
 
 #### Servidor TOTVS MCP
 
