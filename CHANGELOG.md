@@ -19,7 +19,7 @@ Essas extensões não são mais necessária e seu uso foi descontinuado, pois su
 
 #### Remoção do QT
 
-Foi removido o framework de desenvolvimento do QT nos binários do LS e DA. Com isso passamos a gerar um binário sem esse framework deixando o código mais simples e enxuto.
+Foi realizada a modernização das ferramentas LSP (Language Server) e DAP (Debug Adapter), eliminando a dependência da biblioteca Qt e do qmake.
 
 #### Servidor TOTVS MCP
 
