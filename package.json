@@ -94,7 +94,7 @@
     "@material-ui/icons": "^4.11.3",
     "@material-ui/lab": "^4.11.3-deprecations.1",
     "@modelcontextprotocol/sdk": "^1.17.5",
-    "@totvs/tds-da": "1.4.8",
+    "@totvs/tds-da": "1.4.10",
     "@totvs/tds-ls": "2.2.13",
     "@types/react": "^16.14.20",
     "@types/vscode": "^1.97.2",
