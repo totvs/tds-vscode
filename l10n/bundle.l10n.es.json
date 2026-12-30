@@ -373,6 +373,7 @@
   "Connecting to the server {0}": "Conectando al servidor {0}",
   "Authenticating user [{0}] in server [{1}]": "Usuario de autenticación [{0}] en el servidor [{1}]",
   "Reconnecting to the server {0}": "Reconectar con el servidor {0}",
+  "Could not reconnect to the server {0} ({1}) used in this folder. Connect manually.": "No fue posible volver a conectar al servidor {0} ({1}) usado en esta carpeta. Conéctese manualmente.",
   "Select server/environment": "***[ Seleccionar servidor/ambiente ]",
   "Select a server and environment in the server view": "Seleccione un servidor y un entorno en la vista del servidor",
   "Input RPO token": "Entrada token RPO",

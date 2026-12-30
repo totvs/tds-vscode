@@ -426,6 +426,7 @@
   "Connecting to the server {0}": "Connecting to the server {0}",
   "Authenticating user [{0}] in server [{1}]": "Authenticating user [{0}] in server [{1}]",
   "Reconnecting to the server {0}": "Reconnecting to the server {0}",
+  "Could not reconnect to the server {0} ({1}) used in this folder. Connect manually.": "Could not reconnect to the server {0} ({1}) used in this folder. Connect manually.",
   "Select server/environment": "Select server/environment",
   "Select a server and environment in the server view": "Select a server and environment in the server view",
   "Input RPO token": "Input RPO token",

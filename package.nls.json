@@ -15,6 +15,7 @@
   "tds.package.show.console.on.compile": "Show console on compile",
   "tds.package.show.banner": "Displays banner when starting",
   "tds.package.reconnectLastServer": "Reconnect last connected server on startup.",
+  "tds.package.reconnectWorkspaceServer": "When opening a folder/workspace, reconnect to the server and environment last used in it. Takes precedence over 'Reconnect Last Server'. Disconnecting manually stops the reconnection for that folder.",
   "tds.package.generate.ppo": "Generate PPO file.",
   "tds.package.show.precompile": "Show pre compiler command.",
   "tds.package.compilation.commit": "Commit compilation with errors/warnings",

@@ -44,6 +44,7 @@ const localizeHTML = {
 export class ServersExplorer {
   constructor(context: vscode.ExtensionContext) {
     let currentPanel: vscode.WebviewPanel | undefined = undefined;
+    setWorkspaceState(context.workspaceState);
 
     vscode.commands.registerCommand("totvs-developer-studio.add", () => {
       if (vscode.workspace.workspaceFolders === undefined) {
@@ -221,6 +222,8 @@ export class ServersExplorer {
     vscode.commands.registerCommand(
       "totvs-developer-studio.disconnect",
       (serverItem: ServerItem) => {
+        // Desconexao explicita: a pasta deixa de reconectar neste servidor/ambiente.
+        forgetWorkspaceServer(serverItem.id, serverItem.environment);
         if (serverItem.isConnected) {
           vscode.window.withProgress(
             {
@@ -429,6 +432,7 @@ export function doFinishConnectProcess(
     environment,
     serverItem.username
   );
+  rememberWorkspaceServer(serverItem.id, environment);
 
   runCommandUpdateMonitor();
   //let isSafeRPO = serverItem.isSafeRPO; // this is not working returning => undefined
@@ -599,6 +603,102 @@ export function reconnectLastServer() {
       ConnTypeIds.CONNT_DEBUGGER
     );
   }
+}
+
+/*
+ * Servidor por pasta/workspace.
+ * O VS Code reinicia o "extension host" ao trocar de pasta, o que encerra a
+ * conexao. Guardamos no workspaceState o servidor e o ambiente usados em cada
+ * pasta, para reconectar neles ao reabri-la (configuracao
+ * "totvsLanguageServer.reconnectWorkspaceServer").
+ */
+const WORKSPACE_SERVER_KEY = "tds-vscode.workspaceServer";
+
+interface IWorkspaceServer {
+  serverId: string;
+  environment: string;
+}
+
+let workspaceState: vscode.Memento | undefined = undefined;
+
+export function setWorkspaceState(memento: vscode.Memento) {
+  workspaceState = memento;
+}
+
+function hasWorkspace(): boolean {
+  return (
+    vscode.workspace.workspaceFolders !== undefined &&
+    vscode.workspace.workspaceFolders.length > 0
+  );
+}
+
+function rememberWorkspaceServer(serverId: string, environment: string) {
+  if (workspaceState && hasWorkspace() && serverId && environment) {
+    const value: IWorkspaceServer = { serverId: serverId, environment: environment };
+    workspaceState.update(WORKSPACE_SERVER_KEY, value);
+  }
+}
+
+function forgetWorkspaceServer(serverId: string, environment: string) {
+  if (workspaceState && hasWorkspace()) {
+    const value = workspaceState.get<IWorkspaceServer>(WORKSPACE_SERVER_KEY);
+    if (
+      value &&
+      value.serverId === serverId &&
+      value.environment === environment
+    ) {
+      workspaceState.update(WORKSPACE_SERVER_KEY, undefined);
+    }
+  }
+}
+
+/**
+ * Reconecta ao servidor/ambiente usado por ultimo na pasta/workspace aberta.
+ * @returns true se havia servidor registrado para a pasta e a reconexao foi disparada.
+ */
+export function reconnectWorkspaceServer(memento: vscode.Memento): boolean {
+  setWorkspaceState(memento);
+  if (!hasWorkspace()) {
+    return false;
+  }
+
+  const value = memento.get<IWorkspaceServer>(WORKSPACE_SERVER_KEY);
+  if (!value || !value.serverId || !value.environment) {
+    return false;
+  }
+
+  const serverItem: ServerItem = ServersConfig.getServerById(value.serverId);
+  if (!serverItem) {
+    memento.update(WORKSPACE_SERVER_KEY, undefined);
+    return false;
+  }
+
+  vscode.window.withProgress(
+    {
+      location: vscode.ProgressLocation.Window,
+      title: vscode.l10n.t("Reconnecting to the server {0}", serverItem.name),
+    },
+    async () => {
+      const ok = await doReconnect(
+        serverItem,
+        value.environment,
+        ConnTypeIds.CONNT_DEBUGGER
+      ).then(
+        (result) => result,
+        () => false
+      );
+      if (!ok) {
+        vscode.window.showWarningMessage(
+          vscode.l10n.t(
+            "Could not reconnect to the server {0} ({1}) used in this folder. Connect manually.",
+            serverItem.name,
+            value.environment
+          )
+        );
+      }
+    }
+  );
+  return true;
 }
 
 class NodeError {
