@@ -1,6 +1,6 @@
 # Changelog
 
-## Versão [2.2.0]
+## Versão [2.2.2]
 
 ### Depreciado
 
@@ -15,7 +15,11 @@ As ferramentas de modelo de linguagem (_LM Tools_) foram removidas devido a desc
 
 Essas extensões não são mais necessária e seu uso foi descontinuado, pois suas funcionalidades agora fazem parte do _TOTVS MCP_. Caso a tenha instalado, desinstale-as (ou desabilite) para evitar ferramentas duplicadas no _chat_.
 
-### Novidades
+### Melhorias
+
+#### Remoção do QT
+
+Foi realizada a modernização das ferramentas LSP (Language Server) e DAP (Debug Adapter), eliminando a dependência da biblioteca Qt e do qmake.
 
 #### Servidor TOTVS MCP
 
