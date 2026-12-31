@@ -1,0 +1,20 @@
+name: Publish Extension Open-VSX
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write   # needed for OIDC
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx ovsx publish --trusted-publishing
